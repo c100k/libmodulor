@@ -18,6 +18,7 @@ import { UCOutputReader } from '../helpers/UCOutputReader.js';
 import { rInput } from '../utils/rInput.js';
 import { UCExecChecker } from '../workers/UCExecChecker.js';
 import { UCInputFilesProcessor } from '../workers/UCInputFilesProcessor.js';
+import { UCInputOptionsChecker } from '../workers/UCInputOptionsChecker.js';
 import { UCInputValidator } from '../workers/UCInputValidator.js';
 let SimpleUCManager = class SimpleUCManager {
     ucClientConfirmManager;
@@ -27,12 +28,13 @@ let SimpleUCManager = class SimpleUCManager {
     ucDataStore;
     ucExecChecker;
     ucInputFilesProcessor;
+    ucInputOptionsChecker;
     ucInputValidator;
     ucInitFactory;
     ucMainFactory;
     // WARNING : This property makes this class "thread unsafe". Be careful how you inject it into your components.
     tx;
-    constructor(ucClientConfirmManager, clockManager, cryptoManager, logger, ucDataStore, ucExecChecker, ucInputFilesProcessor, ucInputValidator, ucInitFactory, ucMainFactory) {
+    constructor(ucClientConfirmManager, clockManager, cryptoManager, logger, ucDataStore, ucExecChecker, ucInputFilesProcessor, ucInputOptionsChecker, ucInputValidator, ucInitFactory, ucMainFactory) {
         this.ucClientConfirmManager = ucClientConfirmManager;
         this.clockManager = clockManager;
         this.cryptoManager = cryptoManager;
@@ -40,6 +42,7 @@ let SimpleUCManager = class SimpleUCManager {
         this.ucDataStore = ucDataStore;
         this.ucExecChecker = ucExecChecker;
         this.ucInputFilesProcessor = ucInputFilesProcessor;
+        this.ucInputOptionsChecker = ucInputOptionsChecker;
         this.ucInputValidator = ucInputValidator;
         this.ucInitFactory = ucInitFactory;
         this.ucMainFactory = ucMainFactory;
@@ -74,6 +77,10 @@ let SimpleUCManager = class SimpleUCManager {
             throw new ForbiddenError();
         }
         this.ucInputValidator.exec({ uc });
+        await this.ucInputOptionsChecker.exec({
+            lifecycle: 'client',
+            uc,
+        });
         // Process the file client side only if it is not sent to the server
         // Be careful with some edge cases where the file needs to be uploaded somewhere else.
         // Note that we cannot check server !== true because in some cases, the server is not stripped (e.g. tests, node cli client, etc.).
@@ -112,6 +119,10 @@ let SimpleUCManager = class SimpleUCManager {
             throw new ForbiddenError();
         }
         this.ucInputValidator.exec({ uc });
+        await this.ucInputOptionsChecker.exec({
+            lifecycle: 'server',
+            uc,
+        });
         await this.ucInputFilesProcessor.exec({ uc });
         const main = (await this.ucMainFactory(server.main));
         const output = main.exec({
@@ -178,11 +189,13 @@ SimpleUCManager = __decorate([
     __param(4, inject('UCDataStore')),
     __param(5, inject(UCExecChecker)),
     __param(6, inject(UCInputFilesProcessor)),
-    __param(7, inject(UCInputValidator)),
-    __param(8, inject('Factory<UCInit>')),
-    __param(9, inject('Factory<UCMain>')),
+    __param(7, inject(UCInputOptionsChecker)),
+    __param(8, inject(UCInputValidator)),
+    __param(9, inject('Factory<UCInit>')),
+    __param(10, inject('Factory<UCMain>')),
     __metadata("design:paramtypes", [Object, Object, Object, Object, Object, UCExecChecker,
         UCInputFilesProcessor,
+        UCInputOptionsChecker,
         UCInputValidator, Function, Function])
 ], SimpleUCManager);
 export { SimpleUCManager };

@@ -48,11 +48,17 @@ export class TBase {
     getOptions() {
         return this.options;
     }
+    getOptionsFromUC() {
+        return this.optionsOpts?.fromUC;
+    }
     getSemanticsMapping() {
         return this.semanticsMapping;
     }
     getSemanticsPredicate() {
         return this.semanticsPredicate;
+    }
+    hasOptionsFromUC() {
+        return this.optionsOpts?.fromUC !== undefined;
     }
     hasOptions() {
         return !isBlank(this.options);
@@ -94,9 +100,9 @@ export class TBase {
         return this;
     }
     setOptions(options, opts) {
-        this.options = options;
+        this.options = opts?.fromUC ? undefined : options;
         this.optionsOpts = opts;
-        if (this.options.length > 0 && this.options[0]) {
+        if (this.options && this.options.length > 0 && this.options[0]) {
             this.setExamples([this.options[0].value]);
         }
         return this;

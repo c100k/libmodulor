@@ -22,11 +22,12 @@ exports[`Run > Flows > should execute flow 'Buy, List, Cancel' 1`] = `
         "inputFillerName": "ALL_WITH_EXAMPLES",
       },
       "err": null,
-      "hash": "6e248a8072185616c7d1593c1675d445a9b126a53f9839ed87f89b6927cf5e86",
+      "hash": "14cf5fe0d8c99369d8c8a0e7aa4683433ebe00a5185c6ad299f47d4640f332ad",
       "io": {
         "i": {
           "isin": "US02079K3059",
           "limit": 999.99,
+          "market": "NASDAQ",
           "qty": 10,
         },
         "o": {
@@ -70,11 +71,12 @@ exports[`Run > Flows > should execute flow 'Buy, List, Cancel' 1`] = `
         "inputFillerName": "ALL_WITH_EXAMPLES",
       },
       "err": null,
-      "hash": "6e248a8072185616c7d1593c1675d445a9b126a53f9839ed87f89b6927cf5e86",
+      "hash": "14cf5fe0d8c99369d8c8a0e7aa4683433ebe00a5185c6ad299f47d4640f332ad",
       "io": {
         "i": {
           "isin": "US02079K3059",
           "limit": 999.99,
+          "market": "NASDAQ",
           "qty": 10,
         },
         "o": {
@@ -118,11 +120,12 @@ exports[`Run > Flows > should execute flow 'Buy, List, Cancel' 1`] = `
         "inputFillerName": "ALL_WITH_EXAMPLES",
       },
       "err": null,
-      "hash": "6e248a8072185616c7d1593c1675d445a9b126a53f9839ed87f89b6927cf5e86",
+      "hash": "14cf5fe0d8c99369d8c8a0e7aa4683433ebe00a5185c6ad299f47d4640f332ad",
       "io": {
         "i": {
           "isin": "US02079K3059",
           "limit": 999.99,
+          "market": "NASDAQ",
           "qty": 10,
         },
         "o": {
@@ -618,7 +621,7 @@ exports[`Run > Use Cases > 'AskQuestion' > should execute with auth 'REGULAR' an
 }
 `;
 
-exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and input 'ALL_WITH_EXAMPLES' > hash = 6e248a8072185616c7d1593c1675d445a9b126a53f9839ed87f89b6927cf5e86 1`] = `
+exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and input 'ALL_WITH_EXAMPLES' > hash = 14cf5fe0d8c99369d8c8a0e7aa4683433ebe00a5185c6ad299f47d4640f332ad 1`] = `
 {
   "args": {
     "auth": {
@@ -637,11 +640,12 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and inp
     "inputFillerName": "ALL_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "6e248a8072185616c7d1593c1675d445a9b126a53f9839ed87f89b6927cf5e86",
+  "hash": "14cf5fe0d8c99369d8c8a0e7aa4683433ebe00a5185c6ad299f47d4640f332ad",
   "io": {
     "i": {
       "isin": "US02079K3059",
       "limit": 999.99,
+      "market": "NASDAQ",
       "qty": 10,
     },
     "o": {
@@ -666,7 +670,7 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and inp
 }
 `;
 
-exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 4b956c5532a3dbe1bbbe1c6d128c3c3cff25d2ffca20c4f5fe0ea941a07a7489 1`] = `
+exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 591c70edbed90e7d68d90ed138fe3dfec7145a88b2e38e1ab8b0263ce4e22089 1`] = `
 {
   "args": {
     "auth": {
@@ -685,11 +689,12 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and inp
     "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "4b956c5532a3dbe1bbbe1c6d128c3c3cff25d2ffca20c4f5fe0ea941a07a7489",
+  "hash": "591c70edbed90e7d68d90ed138fe3dfec7145a88b2e38e1ab8b0263ce4e22089",
   "io": {
     "i": {
       "isin": "US02079K3059",
       "limit": 999.99,
+      "market": "NASDAQ",
       "qty": 10,
     },
     "o": {
@@ -732,12 +737,13 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and inp
     "inputFiller": [Function],
     "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
   },
-  "err": [IllegalArgumentError: ISIN must be filled],
+  "err": [IllegalArgumentError: Market must be filled],
   "hash": "e11ba862a2667bc551291b9686480b2532558a74c09d9ad52061b9818ce331c4",
   "io": {
     "i": {
       "isin": undefined,
       "limit": undefined,
+      "market": undefined,
       "qty": undefined,
     },
     "o": null,
@@ -747,7 +753,7 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ADMIN' and inp
 }
 `;
 
-exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = 2b81275f63642328148b6a0eeac158efe8706c0a61bee2be4d5082b8897326ef 1`] = `
+exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = 3f6593ab519e432c6697741bfd06b271c272569ea4d68ac9f4580ff30311eb51 1`] = `
 {
   "args": {
     "auth": null,
@@ -756,11 +762,12 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and
     "inputFillerName": "ALL_WITH_EXAMPLES",
   },
   "err": [ForbiddenError: err_forbidden],
-  "hash": "2b81275f63642328148b6a0eeac158efe8706c0a61bee2be4d5082b8897326ef",
+  "hash": "3f6593ab519e432c6697741bfd06b271c272569ea4d68ac9f4580ff30311eb51",
   "io": {
     "i": {
       "isin": "US02079K3059",
       "limit": 999.99,
+      "market": "NASDAQ",
       "qty": 10,
     },
     "o": null,
@@ -770,7 +777,7 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and
 }
 `;
 
-exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 2fb4944c258f3a46fbe6b87cf346534be2ce850a2deec284ba92db32c215c59d 1`] = `
+exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 9e297420a6c3c1618b760a145d837df5a96c0523021cbacb610c8d9b8bf166fc 1`] = `
 {
   "args": {
     "auth": null,
@@ -779,11 +786,12 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and
     "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
   },
   "err": [ForbiddenError: err_forbidden],
-  "hash": "2fb4944c258f3a46fbe6b87cf346534be2ce850a2deec284ba92db32c215c59d",
+  "hash": "9e297420a6c3c1618b760a145d837df5a96c0523021cbacb610c8d9b8bf166fc",
   "io": {
     "i": {
       "isin": "US02079K3059",
       "limit": 999.99,
+      "market": "NASDAQ",
       "qty": 10,
     },
     "o": null,
@@ -807,6 +815,7 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and
     "i": {
       "isin": undefined,
       "limit": undefined,
+      "market": undefined,
       "qty": undefined,
     },
     "o": null,
@@ -816,7 +825,7 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'ANONYMOUS' and
 }
 `;
 
-exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'REGULAR' and input 'ALL_WITH_EXAMPLES' > hash = 05630c7228d77d884497e485972553285963c6d7ec1a2344bc2757bd051f7e87 1`] = `
+exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'REGULAR' and input 'ALL_WITH_EXAMPLES' > hash = 1280773ef154972943010ace85560e339a3617966e2ac6bc53475e4e9cf41bd1 1`] = `
 {
   "args": {
     "auth": {
@@ -835,11 +844,12 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'REGULAR' and i
     "inputFillerName": "ALL_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "05630c7228d77d884497e485972553285963c6d7ec1a2344bc2757bd051f7e87",
+  "hash": "1280773ef154972943010ace85560e339a3617966e2ac6bc53475e4e9cf41bd1",
   "io": {
     "i": {
       "isin": "US02079K3059",
       "limit": 999.99,
+      "market": "NASDAQ",
       "qty": 10,
     },
     "o": {
@@ -864,7 +874,7 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'REGULAR' and i
 }
 `;
 
-exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'REGULAR' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 6e04d55836b2c174d08a81a0e4befa6b950058856944949384056adfceb5ce85 1`] = `
+exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'REGULAR' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 56d93fb7765652f1405b464734fd4a1af620afd9c97901e514c8f6253e0aaf2d 1`] = `
 {
   "args": {
     "auth": {
@@ -883,11 +893,12 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'REGULAR' and i
     "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "6e04d55836b2c174d08a81a0e4befa6b950058856944949384056adfceb5ce85",
+  "hash": "56d93fb7765652f1405b464734fd4a1af620afd9c97901e514c8f6253e0aaf2d",
   "io": {
     "i": {
       "isin": "US02079K3059",
       "limit": 999.99,
+      "market": "NASDAQ",
       "qty": 10,
     },
     "o": {
@@ -930,12 +941,13 @@ exports[`Run > Use Cases > 'BuyAsset' > should execute with auth 'REGULAR' and i
     "inputFiller": [Function],
     "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
   },
-  "err": [IllegalArgumentError: ISIN must be filled],
+  "err": [IllegalArgumentError: Market must be filled],
   "hash": "4a618e2f6516dfbd2cf8c60b745a0e9100b83a7a29aff4cc8181911dbfbcc3bb",
   "io": {
     "i": {
       "isin": undefined,
       "limit": undefined,
+      "market": undefined,
       "qty": undefined,
     },
     "o": null,
@@ -1191,6 +1203,766 @@ exports[`Run > Use Cases > 'CancelOrder' > should execute with auth 'REGULAR' an
   },
   "sideEffects": null,
   "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'ADMIN' and input 'ALL_WITH_EXAMPLES' > hash = 3a0f9a0319e14c1c479a2f469badf9ce0f5723cc9c197cb83d41e57cb9d970d5 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "3a0f9a0319e14c1c479a2f469badf9ce0f5723cc9c197cb83d41e57cb9d970d5",
+  "io": {
+    "i": {
+      "market": "NASDAQ",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "398cddf7-ece9-4b83-b44e-3c1a080384f7",
+              "isin": "US02079K3059",
+              "name": "Alphabet",
+            },
+            {
+              "id": "52dc5e35-997c-41aa-832a-898752df286c",
+              "isin": "US0231351067",
+              "name": "Amazon",
+            },
+            {
+              "id": "f4a7e14d-3c05-46df-9d52-4ab2a90060c2",
+              "isin": "US0378331005",
+              "name": "Apple",
+            },
+            {
+              "id": "b0997524-d988-4c15-82da-e38dbb411f84",
+              "isin": "US30303M1027",
+              "name": "Meta Platforms",
+            },
+            {
+              "id": "68d2a12d-e1ce-437f-8418-ec9b783438be",
+              "isin": "US5949181045",
+              "name": "Microsoft",
+            },
+            {
+              "id": "ea59c21c-4cfc-459c-b2be-8fdda4a7c65c",
+              "isin": "US67066G1040",
+              "name": "NVIDIA",
+            },
+            {
+              "id": "b94f3c8a-df9d-4d1b-8acf-f06aa4040fe7",
+              "isin": "US88160R1014",
+              "name": "Tesla",
+            },
+          ],
+          "total": 7,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'ADMIN' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = b7c0ef92770b2337238e9be4bb12b6273ec5cdc6f940d18c956147e22b5d6b93 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "b7c0ef92770b2337238e9be4bb12b6273ec5cdc6f940d18c956147e22b5d6b93",
+  "io": {
+    "i": {
+      "market": "NASDAQ",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "398cddf7-ece9-4b83-b44e-3c1a080384f7",
+              "isin": "US02079K3059",
+              "name": "Alphabet",
+            },
+            {
+              "id": "52dc5e35-997c-41aa-832a-898752df286c",
+              "isin": "US0231351067",
+              "name": "Amazon",
+            },
+            {
+              "id": "f4a7e14d-3c05-46df-9d52-4ab2a90060c2",
+              "isin": "US0378331005",
+              "name": "Apple",
+            },
+            {
+              "id": "b0997524-d988-4c15-82da-e38dbb411f84",
+              "isin": "US30303M1027",
+              "name": "Meta Platforms",
+            },
+            {
+              "id": "68d2a12d-e1ce-437f-8418-ec9b783438be",
+              "isin": "US5949181045",
+              "name": "Microsoft",
+            },
+            {
+              "id": "ea59c21c-4cfc-459c-b2be-8fdda4a7c65c",
+              "isin": "US67066G1040",
+              "name": "NVIDIA",
+            },
+            {
+              "id": "b94f3c8a-df9d-4d1b-8acf-f06aa4040fe7",
+              "isin": "US88160R1014",
+              "name": "Tesla",
+            },
+          ],
+          "total": 7,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'ADMIN' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = d7bcf0f47a562d673628d9f2a878f61bb0017cd202c0ff7cee7f7bf88da0dc25 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": [IllegalArgumentError: Market must be filled],
+  "hash": "d7bcf0f47a562d673628d9f2a878f61bb0017cd202c0ff7cee7f7bf88da0dc25",
+  "io": {
+    "i": {
+      "market": undefined,
+    },
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = 4250592cae13e5ba5efeb4e4577a22ef8ba323d0c676dc1653401cae70c3c240 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": [ForbiddenError: err_forbidden],
+  "hash": "4250592cae13e5ba5efeb4e4577a22ef8ba323d0c676dc1653401cae70c3c240",
+  "io": {
+    "i": {
+      "market": "NASDAQ",
+    },
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'ANONYMOUS' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = fbec1ace00ac28c2ca40846b416e151a0e6ec2512fc141876f6b103568fb48fd 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": [ForbiddenError: err_forbidden],
+  "hash": "fbec1ace00ac28c2ca40846b416e151a0e6ec2512fc141876f6b103568fb48fd",
+  "io": {
+    "i": {
+      "market": "NASDAQ",
+    },
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'ANONYMOUS' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = 38fb9a627f90e034c42297cb643afcaf26c24672e0cf39559588dfc9081342a9 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": [ForbiddenError: err_forbidden],
+  "hash": "38fb9a627f90e034c42297cb643afcaf26c24672e0cf39559588dfc9081342a9",
+  "io": {
+    "i": {
+      "market": undefined,
+    },
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'REGULAR' and input 'ALL_WITH_EXAMPLES' > hash = 8a738941867901a4efa4d21deed58834e579132af294723deac2f30b5b526114 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "8a738941867901a4efa4d21deed58834e579132af294723deac2f30b5b526114",
+  "io": {
+    "i": {
+      "market": "NASDAQ",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "398cddf7-ece9-4b83-b44e-3c1a080384f7",
+              "isin": "US02079K3059",
+              "name": "Alphabet",
+            },
+            {
+              "id": "52dc5e35-997c-41aa-832a-898752df286c",
+              "isin": "US0231351067",
+              "name": "Amazon",
+            },
+            {
+              "id": "f4a7e14d-3c05-46df-9d52-4ab2a90060c2",
+              "isin": "US0378331005",
+              "name": "Apple",
+            },
+            {
+              "id": "b0997524-d988-4c15-82da-e38dbb411f84",
+              "isin": "US30303M1027",
+              "name": "Meta Platforms",
+            },
+            {
+              "id": "68d2a12d-e1ce-437f-8418-ec9b783438be",
+              "isin": "US5949181045",
+              "name": "Microsoft",
+            },
+            {
+              "id": "ea59c21c-4cfc-459c-b2be-8fdda4a7c65c",
+              "isin": "US67066G1040",
+              "name": "NVIDIA",
+            },
+            {
+              "id": "b94f3c8a-df9d-4d1b-8acf-f06aa4040fe7",
+              "isin": "US88160R1014",
+              "name": "Tesla",
+            },
+          ],
+          "total": 7,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'REGULAR' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 8985beae7694cb16bd3595ebb40041af3c5d2726c4aefcab1af13dbd2444a360 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "8985beae7694cb16bd3595ebb40041af3c5d2726c4aefcab1af13dbd2444a360",
+  "io": {
+    "i": {
+      "market": "NASDAQ",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "398cddf7-ece9-4b83-b44e-3c1a080384f7",
+              "isin": "US02079K3059",
+              "name": "Alphabet",
+            },
+            {
+              "id": "52dc5e35-997c-41aa-832a-898752df286c",
+              "isin": "US0231351067",
+              "name": "Amazon",
+            },
+            {
+              "id": "f4a7e14d-3c05-46df-9d52-4ab2a90060c2",
+              "isin": "US0378331005",
+              "name": "Apple",
+            },
+            {
+              "id": "b0997524-d988-4c15-82da-e38dbb411f84",
+              "isin": "US30303M1027",
+              "name": "Meta Platforms",
+            },
+            {
+              "id": "68d2a12d-e1ce-437f-8418-ec9b783438be",
+              "isin": "US5949181045",
+              "name": "Microsoft",
+            },
+            {
+              "id": "ea59c21c-4cfc-459c-b2be-8fdda4a7c65c",
+              "isin": "US67066G1040",
+              "name": "NVIDIA",
+            },
+            {
+              "id": "b94f3c8a-df9d-4d1b-8acf-f06aa4040fe7",
+              "isin": "US88160R1014",
+              "name": "Tesla",
+            },
+          ],
+          "total": 7,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarketAssets' > should execute with auth 'REGULAR' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = e9c6cf7ecad83a5c105fa4311df921c5e0deb325cf6bf79b187a3c19951ba99d 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": [IllegalArgumentError: Market must be filled],
+  "hash": "e9c6cf7ecad83a5c105fa4311df921c5e0deb325cf6bf79b187a3c19951ba99d",
+  "io": {
+    "i": {
+      "market": undefined,
+    },
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'ADMIN' and input 'ALL_WITH_EXAMPLES' > hash = 5656c2e523489f18d136e5b75b044e0a7df01ba989c218d37bb09264636bab1f 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "5656c2e523489f18d136e5b75b044e0a7df01ba989c218d37bb09264636bab1f",
+  "io": {
+    "i": {},
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "code": "NASDAQ",
+              "id": "c3e8a1f5-6b2d-4a9c-8e7f-1d4b6a2c9e5f",
+              "name": "NASDAQ",
+            },
+            {
+              "code": "NYSE",
+              "id": "7d2c4b9e-1f3a-4e8b-9c6d-2a5f8e1b3c7d",
+              "name": "NYSE",
+            },
+          ],
+          "total": 2,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'ADMIN' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 50bb442ffd9db6384ba3614aff9ed12b5bef4ca33fba63f3ac9d98485d060adf 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "50bb442ffd9db6384ba3614aff9ed12b5bef4ca33fba63f3ac9d98485d060adf",
+  "io": {
+    "i": {},
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "code": "NASDAQ",
+              "id": "c3e8a1f5-6b2d-4a9c-8e7f-1d4b6a2c9e5f",
+              "name": "NASDAQ",
+            },
+            {
+              "code": "NYSE",
+              "id": "7d2c4b9e-1f3a-4e8b-9c6d-2a5f8e1b3c7d",
+              "name": "NYSE",
+            },
+          ],
+          "total": 2,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'ADMIN' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = 80eb0334b5c030ec67cc2545e0e42d57eed6f55f8a9cf501a60e304c5e4e583e 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "80eb0334b5c030ec67cc2545e0e42d57eed6f55f8a9cf501a60e304c5e4e583e",
+  "io": {
+    "i": {},
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "code": "NASDAQ",
+              "id": "c3e8a1f5-6b2d-4a9c-8e7f-1d4b6a2c9e5f",
+              "name": "NASDAQ",
+            },
+            {
+              "code": "NYSE",
+              "id": "7d2c4b9e-1f3a-4e8b-9c6d-2a5f8e1b3c7d",
+              "name": "NYSE",
+            },
+          ],
+          "total": 2,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = 324b7b381bb81665fd68ad53e02379b2c1cfce55f50ff992af1dd0ff807bd936 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": [ForbiddenError: err_forbidden],
+  "hash": "324b7b381bb81665fd68ad53e02379b2c1cfce55f50ff992af1dd0ff807bd936",
+  "io": {
+    "i": {},
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'ANONYMOUS' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 38b3cf7ff9d6f152156f2a3c794c2b8cf7025d3339f6a5bd231e699fb80a4761 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": [ForbiddenError: err_forbidden],
+  "hash": "38b3cf7ff9d6f152156f2a3c794c2b8cf7025d3339f6a5bd231e699fb80a4761",
+  "io": {
+    "i": {},
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'ANONYMOUS' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = 4dd5a2a6ef44c5ebbeb86b3c44eaea8561014ffed5cf2d79a2159783908e058b 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": [ForbiddenError: err_forbidden],
+  "hash": "4dd5a2a6ef44c5ebbeb86b3c44eaea8561014ffed5cf2d79a2159783908e058b",
+  "io": {
+    "i": {},
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'REGULAR' and input 'ALL_WITH_EXAMPLES' > hash = 52b4fd2782ac3681c496a3d5ae4badb1acaca45be73ed1b183ae72d8e4419035 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "52b4fd2782ac3681c496a3d5ae4badb1acaca45be73ed1b183ae72d8e4419035",
+  "io": {
+    "i": {},
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "code": "NASDAQ",
+              "id": "c3e8a1f5-6b2d-4a9c-8e7f-1d4b6a2c9e5f",
+              "name": "NASDAQ",
+            },
+            {
+              "code": "NYSE",
+              "id": "7d2c4b9e-1f3a-4e8b-9c6d-2a5f8e1b3c7d",
+              "name": "NYSE",
+            },
+          ],
+          "total": 2,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'REGULAR' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = b65e10b2ee3e27ba154a153696a201974b501ce026ff2609edf92b44d8aed32e 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "b65e10b2ee3e27ba154a153696a201974b501ce026ff2609edf92b44d8aed32e",
+  "io": {
+    "i": {},
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "code": "NASDAQ",
+              "id": "c3e8a1f5-6b2d-4a9c-8e7f-1d4b6a2c9e5f",
+              "name": "NASDAQ",
+            },
+            {
+              "code": "NYSE",
+              "id": "7d2c4b9e-1f3a-4e8b-9c6d-2a5f8e1b3c7d",
+              "name": "NYSE",
+            },
+          ],
+          "total": 2,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListMarkets' > should execute with auth 'REGULAR' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = 3566068fe63dafd57ae791ca71f0aec06d56e2e0d447c7afce38538f2ea9b114 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "3566068fe63dafd57ae791ca71f0aec06d56e2e0d447c7afce38538f2ea9b114",
+  "io": {
+    "i": {},
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "code": "NASDAQ",
+              "id": "c3e8a1f5-6b2d-4a9c-8e7f-1d4b6a2c9e5f",
+              "name": "NASDAQ",
+            },
+            {
+              "code": "NYSE",
+              "id": "7d2c4b9e-1f3a-4e8b-9c6d-2a5f8e1b3c7d",
+              "name": "NYSE",
+            },
+          ],
+          "total": 2,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
 }
 `;
 

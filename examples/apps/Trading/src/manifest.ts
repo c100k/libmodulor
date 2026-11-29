@@ -20,6 +20,16 @@ export const Manifest = {
             name: 'CancelOrder',
             sensitive: true,
         },
+        ListMarketAssets: {
+            action: 'List',
+            icon: 'list',
+            name: 'ListMarketAssets',
+        },
+        ListMarkets: {
+            action: 'List',
+            icon: 'list',
+            name: 'ListMarkets',
+        },
         ListOrders: {
             action: 'List',
             icon: 'list',

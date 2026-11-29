@@ -18,6 +18,8 @@ const TRACABLES = {
         ],
         UCExecChecker: ['exec'],
         UCInputFilesProcessor: ['exec'],
+        UCInputOptionsChecker: ['exec'],
+        UCInputOptionsLoader: ['exec'],
         UCInputValidator: ['exec'],
         UCOutputFilesProcessor: ['exec'],
     },

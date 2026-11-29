@@ -13,6 +13,7 @@ import type { UCOutputOrNothing } from '../output.js';
 import type { UC } from '../UC.js';
 import { UCExecChecker } from '../workers/UCExecChecker.js';
 import { UCInputFilesProcessor } from '../workers/UCInputFilesProcessor.js';
+import { UCInputOptionsChecker } from '../workers/UCInputOptionsChecker.js';
 import { UCInputValidator } from '../workers/UCInputValidator.js';
 export declare class SimpleUCManager implements UCManager {
     private ucClientConfirmManager;
@@ -22,11 +23,12 @@ export declare class SimpleUCManager implements UCManager {
     private ucDataStore;
     private ucExecChecker;
     private ucInputFilesProcessor;
+    private ucInputOptionsChecker;
     private ucInputValidator;
     private ucInitFactory;
     private ucMainFactory;
     private tx?;
-    constructor(ucClientConfirmManager: UCClientConfirmManager, clockManager: ClockManager, cryptoManager: CryptoManager, logger: Logger, ucDataStore: UCDataStore, ucExecChecker: UCExecChecker, ucInputFilesProcessor: UCInputFilesProcessor, ucInputValidator: UCInputValidator, ucInitFactory: Factory<UCInit>, ucMainFactory: Factory<UCMain>);
+    constructor(ucClientConfirmManager: UCClientConfirmManager, clockManager: ClockManager, cryptoManager: CryptoManager, logger: Logger, ucDataStore: UCDataStore, ucExecChecker: UCExecChecker, ucInputFilesProcessor: UCInputFilesProcessor, ucInputOptionsChecker: UCInputOptionsChecker, ucInputValidator: UCInputValidator, ucInitFactory: Factory<UCInit>, ucMainFactory: Factory<UCMain>);
     commitTx(): Promise<void>;
     confirmClient<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(uc: UC<I, OPI0, OPI1>): Promise<boolean>;
     execClient<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(uc: UC<I, OPI0, OPI1>, opts?: UCManagerExecClientOpts<I, OPI0, OPI1>): Promise<UCOutputReader<I, OPI0, OPI1>>;

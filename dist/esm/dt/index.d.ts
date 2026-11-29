@@ -1,4 +1,4 @@
-export { type SemanticsMapping, type SemanticsPredicate, type SemanticsValue, type SemanticsVariant, TBase, type TName, } from './base/TBase.js';
+export { type Option, type OptionsFromUC, type OptionsOpts, type SemanticsMapping, type SemanticsPredicate, type SemanticsValue, type SemanticsVariant, TBase, type TName, } from './base/TBase.js';
 export { TBoolean } from './base/TBoolean.js';
 export { TInt, type TIntConstraints } from './base/TInt.js';
 export { TNumber, type TNumberConstraints } from './base/TNumber.js';

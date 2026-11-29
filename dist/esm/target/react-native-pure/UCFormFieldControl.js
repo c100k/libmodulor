@@ -1,15 +1,20 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { useEffect, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Switch, Text, TextInput, } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Switch, Text, TextInput, } from 'react-native';
 import { TBoolean, TFile } from '../../dt/index.js';
 import { ucifRepeatability } from '../../uc/index.js';
 import { isBlank } from '../../utils/index.js';
 import { styleDef, useStyleContext, } from '../lib/react/StyleContextProvider.js';
+import { useOptions } from '../lib/react/useOptions.js';
 import { rnInputDef } from '../lib/rn/input.js';
 const MULTIPLE_VALUES_SEPARATOR = ',';
 // TODO : Split this into smaller components
-export function UCFormFieldControl({ disabled, errMsg = null, execState, f, onChange: onChangeBase, }) {
+export function UCFormFieldControl({ disabled, errMsg = null, execState, f, onChange: onChangeBase, uc, }) {
     const { colors, formFieldControl, renderFormFieldControl } = useStyleContext();
+    const { loading: optionsLoading, options } = useOptions(f, {
+        onCleared: onChangeBase,
+        uc,
+    });
     const [internalValue, setInternalValue] = useState(f.getValue());
     useEffect(() => {
         setInternalValue(f.getValue());
@@ -20,6 +25,7 @@ export function UCFormFieldControl({ disabled, errMsg = null, execState, f, onCh
         execState,
         f,
         onChange: onChangeBase,
+        uc,
     });
     if (component) {
         return component;
@@ -61,7 +67,9 @@ export function UCFormFieldControl({ disabled, errMsg = null, execState, f, onCh
         setInternalValue(value);
     };
     const attrs = rnInputDef(f, disabled, errMsg);
-    const options = type.getOptions();
+    if (optionsLoading && options === undefined) {
+        return _jsx(ActivityIndicator, { color: colors?.primary });
+    }
     if (options) {
         // TODO : Handle type.hasStrictOptions() => display an input text alongside the options
         // TODO : Consider using a picker when the options count > X

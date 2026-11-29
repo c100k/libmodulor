@@ -57,5 +57,7 @@ export * from './workers/SimpleAggregateOwnershipChecker.js';
 export * from './workers/UCBuilder.js';
 export * from './workers/UCExecChecker.js';
 export * from './workers/UCInputFilesProcessor.js';
+export * from './workers/UCInputOptionsChecker.js';
+export * from './workers/UCInputOptionsLoader.js';
 export * from './workers/UCInputValidator.js';
 export * from './workers/UCOutputFilesProcessor.js';

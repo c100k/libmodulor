@@ -151,6 +151,11 @@ export class UCInputField {
     updateDynamicWording(dynamicWording) {
         this.dynamicWording = dynamicWording;
     }
+    /**
+     * Use it only in a single user, client side context for now.
+     *
+     * It mutates `def`, which is shared by all the instances of the use case (e.g. across requests on a server).
+     */
     updateType(type) {
         this.def.type = type;
     }

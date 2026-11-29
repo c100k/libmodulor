@@ -4,6 +4,7 @@ export const I18n = {
     en: {
         dt_ISIN_constr_format:
             '2 uppercase letters, followed by 9 alphanumeric characters and 1 digit',
+        dt_Market_constr_format: 'Uppercase letters and digits',
         err_isin_price_not_found: 'Cannot find the price of this ISIN',
         err_order_uncancellable: 'Cannot cancel an order that is not pending',
         uc_AskQuestion_i_submit_idle: 'Ask',
@@ -14,20 +15,25 @@ export const I18n = {
         uc_CancelOrder_i_submit_idle: 'Cancel',
         uc_CancelOrder_i_submit_submitting: 'Cancelling',
         uc_CancelOrder_label: 'Cancel',
+        uc_ListMarketAssets_label: 'Market assets',
+        uc_ListMarkets_label: 'Markets',
         uc_ListOrders_label: 'Orders',
         uc_ListOrders_op_0_empty:
             'Buy your first asset and start making big $$$',
         ucif_isin_label: 'ISIN',
+        ucif_market_label: 'Market',
         ucif_qty_label: 'Quantity',
         ucof_id_label: 'Identifier',
         ucof_isin_label: 'ISIN',
         ucof_qty_label: 'Quantity',
         validation_format_ISIN:
             'Must be 2 uppercase letters, followed by 9 alphanumeric characters and 1 digit',
+        validation_format_Market: 'Must be uppercase letters and digits',
     },
     fr: {
         dt_ISIN_constr_format:
             '2 lettres majuscules, suivies de 9 caractères alphanumériques et 1 chiffre',
+        dt_Market_constr_format: 'Lettres majuscules et chiffres',
         err_isin_price_not_found: 'Impossible de trouver le prix de cet ISIN',
         err_order_uncancellable:
             "Impossible d'annuler un ordre qui n'est pas en attente",
@@ -40,6 +46,8 @@ export const I18n = {
         uc_CancelOrder_i_submit_idle: 'Annuler',
         uc_CancelOrder_i_submit_submitting: 'Annulation',
         uc_CancelOrder_label: 'Annuler',
+        uc_ListMarketAssets_label: 'Titres du marché',
+        uc_ListMarkets_label: 'Marchés',
         uc_ListOrders_label: 'Ordres',
         uc_ListOrders_op_0_empty:
             'Achetez votre premier actif et commencez à gagner gros $$$',
@@ -47,19 +55,24 @@ export const I18n = {
         ucif_id_label: 'Identifiant',
         ucif_isin_label: 'ISIN',
         ucif_limit_label: 'Limite',
+        ucif_market_label: 'Marché',
         ucif_offset_label: 'Offset',
         ucif_prompt_label: 'Question',
         ucif_q_label: 'Recherche',
         ucif_qty_label: 'Quantité',
+        ucof_code_label: 'Code',
         ucof_evol_label: 'Évolution',
         ucof_id_label: 'Identifiant',
         ucof_isin_label: 'ISIN',
         ucof_limit_label: 'Limite',
+        ucof_name_label: 'Nom',
         ucof_price_label: 'Prix',
         ucof_qty_label: 'Quantité',
         ucof_res_label: 'Résulat',
         ucof_status_label: 'Statut',
         validation_format_ISIN:
             'Doit contenir 2 lettres majuscules, suivies de 9 caractères alphanumériques et 1 chiffre',
+        validation_format_Market:
+            'Doit contenir des lettres majuscules et des chiffres',
     },
 } satisfies AppI18n;

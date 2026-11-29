@@ -60,6 +60,10 @@ export function bindCommon(container) {
     bindFactory(container, 'UCInit');
     bindFactory(container, 'UCMain');
     bindFactory(container, 'UCPolicy');
+    // Lazy to avoid the cycle SimpleUCManager -> UCInputOptionsChecker -> UCInputOptionsLoader -> UCManager
+    container
+        .bind('Factory<UCManager>')
+        .toFactory((context) => () => context.get('UCManager'));
     container
         .bind('UCClientConfirmManager')
         .to(StaticUCClientConfirmManager);

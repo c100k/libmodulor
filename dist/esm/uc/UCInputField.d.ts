@@ -48,6 +48,11 @@ export declare class UCInputField<T extends DataType> {
     setVal(value: UCInputFieldValue<T>): void;
     updateDef(def: UCInputFieldDef<T>): void;
     updateDynamicWording(dynamicWording: Partial<UCWording> | undefined): void;
+    /**
+     * Use it only in a single user, client side context for now.
+     *
+     * It mutates `def`, which is shared by all the instances of the use case (e.g. across requests on a server).
+     */
     updateType(type: UCInputFieldDef<T>['type']): void;
     validateMandatoriness(): Validation;
     validate(): Validation;

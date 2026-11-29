@@ -1,4 +1,5 @@
 import type { IconCode } from '../../icon/index.js';
+import type { UCDef, UCOPIBase } from '../../uc/index.js';
 import type { DataType } from '../DataType.js';
 import type { Color } from '../final/TColor.js';
 import type { JSONSchemaType } from '../targets/json-schema.js';
@@ -8,7 +9,7 @@ import type { HTMLInputType } from '../targets/web.js';
 import { Validation } from '../Validation.js';
 type AutoCapitalizeBehavior = 'characters' | 'sentences' | 'words';
 export type OptionLabel = string;
-type Option<T> = {
+export type Option<T> = {
     imgSrc?: number;
     icon?: IconCode;
     label: OptionLabel;
@@ -24,18 +25,23 @@ export interface SemanticsValue {
 export type SemanticsMapping = Record<string, // corresponds to T.toString()
 SemanticsValue>;
 export type SemanticsPredicate<T> = (value: T) => SemanticsValue;
-export interface OptionsOpts {
+export interface OptionsFromUC<T, OPI0 extends UCOPIBase = any> {
+    map: (item: OPI0) => Option<T>;
+    ucd: UCDef<any, OPI0, any>;
+}
+export interface OptionsOpts<T = DataType, OPI0 extends UCOPIBase = any> {
+    fromUC?: OptionsFromUC<T, OPI0>;
     shouldTranslateLabels?: boolean;
     strict?: boolean;
 }
 export type ConstraintsForHuman = Record<string, string>;
 export declare abstract class TBase<T extends DataType> {
-    static DEFAULT_OPTIONS: Required<OptionsOpts>;
+    static DEFAULT_OPTIONS: Required<Pick<OptionsOpts, 'shouldTranslateLabels' | 'strict'>>;
     protected defaultValue: T | undefined;
     protected examples: T[] | undefined;
     protected initialValue: T | undefined;
     protected options: Option<T>[] | undefined;
-    protected optionsOpts: OptionsOpts | undefined;
+    protected optionsOpts: OptionsOpts<T> | undefined;
     protected raw: unknown | undefined;
     protected semanticsMapping: SemanticsMapping | undefined;
     protected semanticsPredicate: SemanticsPredicate<T> | undefined;
@@ -50,8 +56,10 @@ export declare abstract class TBase<T extends DataType> {
     getConstraintsForHuman(): ConstraintsForHuman | null;
     getInitialValue(): T | undefined;
     getOptions(): Option<T>[] | undefined;
+    getOptionsFromUC(): OptionsFromUC<T> | undefined;
     getSemanticsMapping(): SemanticsMapping | undefined;
     getSemanticsPredicate(): SemanticsPredicate<T> | undefined;
+    hasOptionsFromUC(): boolean;
     hasOptions(): boolean;
     hasStrictOptions(): boolean;
     htmlInputType(): HTMLInputType;
@@ -63,7 +71,7 @@ export declare abstract class TBase<T extends DataType> {
     setExamples(examples: T[]): this;
     setInitialValue(initialValue: T): this;
     restrictOptions(v: T[]): this;
-    setOptions(options: Option<T>[], opts?: OptionsOpts): this;
+    setOptions<OPI0 extends UCOPIBase>(options: Option<T>[], opts?: OptionsOpts<T, OPI0>): this;
     setSemanticsMapping(semanticsMapping: SemanticsMapping): this;
     setSemanticsPredicate(semanticsPredicate: SemanticsPredicate<T>): this;
     shouldTranslateOptions(): boolean;

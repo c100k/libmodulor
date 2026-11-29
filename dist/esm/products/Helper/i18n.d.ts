@@ -45,6 +45,7 @@ export declare const I18n: {
         err_uc_data_store_not_readable: string;
         err_uc_data_store_not_writable: string;
         err_invalid_file: string;
+        validation_oneOf: string;
         validation_fieldsOr: string;
         validation_mandatory: string;
         validation_max: string;
@@ -55,7 +56,6 @@ export declare const I18n: {
         validation_minCount: string;
         validation_minLength: string;
         validation_minSize: string;
-        validation_oneOf: string;
         validation_shape: string;
         validation_format_ColorRGBA: string;
         validation_format_DateISO8601: string;
@@ -101,8 +101,8 @@ export declare const I18n: {
         uc_client_confirm_message: string;
         uc_client_confirm_title: string;
         uc_client_confirm_cancel: string;
-        uc_i_submit_changing: string;
         uc_i_submit_idle: string;
+        uc_i_submit_changing: string;
         uc_i_submit_initializing: string;
         uc_i_submit_submitting: string;
         err_unreachable: string;
