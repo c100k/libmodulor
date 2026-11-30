@@ -73,14 +73,16 @@ export function UCFormFieldControl({ disabled, errMsg = null, execState, f, onCh
     if (options) {
         // TODO : Handle type.hasStrictOptions() => display an input text alongside the options
         // TODO : Consider using a picker when the options count > X
-        return (_jsx(FlatList, { data: options, horizontal: true, keyExtractor: (item) => item.value.toString(), renderItem: ({ item }) => (_jsx(Pressable, { disabled: !attrs.spec?.editable, onPress: () => onSelect(item.value), style: [
-                    styles.selectOption,
-                    {
-                        borderColor: item.value === internalValue
-                            ? colors?.primary
-                            : 'transparent',
-                    },
-                ], children: _jsx(Text, { children: item.label }) })), showsHorizontalScrollIndicator: false, style: styles.select }));
+        return (_jsx(FlatList, { contentContainerStyle: styles.selectOptions, data: options, horizontal: true, keyExtractor: (item) => item.value.toString(), renderItem: ({ item }) => {
+                const selected = item.value === internalValue;
+                return (_jsx(Pressable, { disabled: !attrs.spec?.editable, onPress: () => onSelect(item.value), style: [
+                        styles.selectOption,
+                        selected && {
+                            backgroundColor: colors?.primary,
+                            borderColor: colors?.primary,
+                        },
+                    ], children: _jsx(Text, { style: selected && { color: colors?.onPrimary }, children: item.label }) }));
+            }, showsHorizontalScrollIndicator: false, style: styles.select }));
     }
     if (type instanceof TBoolean) {
         const { style } = styleDef(formFieldControl, 'Switch');
@@ -103,7 +105,12 @@ const styles = StyleSheet.create({
         flexGrow: 0, // Prevent the list from extending full height
     },
     selectOption: {
+        borderColor: '#8f8f9c',
         borderWidth: 1,
-        padding: 2,
+        paddingHorizontal: 10,
+        paddingVertical: 4,
+    },
+    selectOptions: {
+        gap: 8,
     },
 });
