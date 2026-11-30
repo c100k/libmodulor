@@ -111,19 +111,25 @@ export function mountHandler(contract, router, handler) {
         router[routeKey] = handler;
     }
 }
+const PUBLIC_FILE_CONTENT_TYPES = {
+    '.css': 'text/css',
+    '.html': 'text/html',
+    '.ico': 'image/x-icon',
+    '.js': 'text/javascript',
+    '.json': 'application/json',
+    '.png': 'image/png',
+    '.svg': 'image/svg+xml',
+    '.woff': 'font/woff',
+    '.woff2': 'font/woff2',
+};
 export async function mountStaticDir(dirPath, router) {
     // This is obviously very hacky.
     // TODO : Improve static dir mounting
     const publicFiles = await readPublicFiles(dirPath);
     for (const f of publicFiles) {
         const handler = async (_req, res) => {
-            let contentType = 'text/html';
-            if (f.endsWith('.js')) {
-                contentType = 'text/javascript';
-            }
-            else if (f.endsWith('.png')) {
-                contentType = 'image/png';
-            }
+            const ext = f.slice(f.lastIndexOf('.'));
+            const contentType = PUBLIC_FILE_CONTENT_TYPES[ext] ?? 'text/html';
             res.writeHead(200, {
                 ...DEFAULT_RES_HEADERS,
                 'Content-Type': contentType,
