@@ -81,8 +81,12 @@ let SimpleMapI18nManager = class SimpleMapI18nManager {
             }
         }
     }
-    tOrNull(key, _opts) {
-        return this.current().get(key) || null;
+    tOrNull(key, opts) {
+        const v = this.current().get(key);
+        if (!v) {
+            return null;
+        }
+        return this.replacePlaceholders(v, opts);
     }
     current() {
         const entry = this.entries.get(this.currentLang);

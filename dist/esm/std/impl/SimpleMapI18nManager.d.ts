@@ -17,7 +17,7 @@ export declare class SimpleMapI18nManager implements I18nManager {
     l(): I18nLanguageCode;
     t<K extends I18nTranslationKey>(key: K, opts?: I18nManagerTOpts): string;
     private initCommon;
-    tOrNull<K extends I18nTranslationKey>(key: K, _opts?: I18nManagerTOpts): string | null;
+    tOrNull<K extends I18nTranslationKey>(key: K, opts?: I18nManagerTOpts): string | null;
     private current;
     private replacePlaceholders;
 }
