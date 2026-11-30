@@ -12,7 +12,7 @@ export default function RootLayout({
             <head>
                 <title>Playground</title>
 
-                <link href="/favicon.png" rel="icon" type="image/png" />
+                <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
 
                 <link
                     href="https://libmodulor.c100k.eu/styles/index.css"
