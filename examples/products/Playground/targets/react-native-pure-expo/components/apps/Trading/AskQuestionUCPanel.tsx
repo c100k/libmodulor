@@ -1,10 +1,7 @@
 import { type ReactElement, useState } from 'react';
 import { Text, View } from 'react-native';
 
-import {
-    useDIContext,
-    useUC,
-} from '../../../../../../../../dist/esm/index.react.js';
+import { useUC } from '../../../../../../../../dist/esm/index.react.js';
 import {
     AskQuestionUCD,
     Manifest,
@@ -13,7 +10,6 @@ import { useGlobalContext } from '../../GlobalContext.js';
 import UCPanel from '../../UCPanel.js';
 
 export default function AskQuestionUCPanel(): ReactElement {
-    const { i18nManager } = useDIContext();
     const { auth } = useGlobalContext();
 
     const [uc] = useUC(Manifest, AskQuestionUCD, auth);
@@ -41,10 +37,6 @@ export default function AskQuestionUCPanel(): ReactElement {
                 }}
                 uc={uc}
             />
-
-            <Text style={{ color: 'gray' }}>
-                {i18nManager.t('sse_unavailable')}
-            </Text>
 
             {stream && (
                 <Text>

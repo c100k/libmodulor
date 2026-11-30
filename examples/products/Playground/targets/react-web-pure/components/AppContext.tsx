@@ -16,6 +16,7 @@ import {
     type UCPanelOnStartSubmitting,
 } from '../../../../../../dist/esm/index.react.js';
 import { UCEntrypointTouchable } from '../../../../../../dist/esm/index.react-web-pure.js';
+import Block from './Block.js';
 import ErrMessage from './ErrMessage.js';
 
 export interface AppContextT {
@@ -53,26 +54,16 @@ export function AppContextProvider({
 
     return (
         <AppContext.Provider value={{ errCode, onError, onStartSubmitting }}>
-            <div
-                style={{
-                    alignItems: 'flex-start',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 8,
-                }}
-            >
-                <h2>{manifest.name}</h2>
-
-                <div
-                    style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 8,
-                        paddingLeft: 48,
-                    }}
-                >
-                    {menu.length > 0 && (
-                        <div style={{ display: 'inline-flex', gap: 8 }}>
+            <Block
+                actions={
+                    menu.length > 0 && (
+                        <div
+                            style={{
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                gap: 16,
+                            }}
+                        >
                             {menu.map((uc) => (
                                 <UCEntrypoint
                                     key={uc.def.metadata.name}
@@ -82,13 +73,15 @@ export function AppContextProvider({
                                 />
                             ))}
                         </div>
-                    )}
+                    )
+                }
+                level={1}
+                title={manifest.name}
+            >
+                {errCode && <ErrMessage errCode={errCode} />}
 
-                    {errCode && <ErrMessage errCode={errCode} />}
-
-                    {children}
-                </div>
-            </div>
+                {children}
+            </Block>
         </AppContext.Provider>
     );
 }

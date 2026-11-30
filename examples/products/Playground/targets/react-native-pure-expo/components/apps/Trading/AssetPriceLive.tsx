@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { View } from 'react-native';
+import { Text } from 'react-native';
 
 import type {
     ErrorCode,
@@ -45,11 +45,11 @@ export default function AssetPriceLive({
     const { evol, price } = opi;
 
     return (
-        <View>
+        <Text>
             <UCOutputFieldValue f={priceField} value={price} />
             {' ('}
             <UCOutputFieldValue f={evolField} value={evol} />
             {')'}
-        </View>
+        </Text>
     );
 }

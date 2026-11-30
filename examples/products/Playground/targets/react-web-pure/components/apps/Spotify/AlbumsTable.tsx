@@ -1,4 +1,4 @@
-import { type ReactElement, useState } from 'react';
+import { type CSSProperties, type ReactElement, useState } from 'react';
 
 import {
     UC,
@@ -19,6 +19,12 @@ import {
 } from '../../../../../../../apps/Spotify/index.js';
 import UCPanel from '../../UCPanel.js';
 
+const WRAP: CSSProperties = {
+    minWidth: 0,
+    paddingRight: 10,
+    whiteSpace: 'normal',
+};
+
 interface Props {
     listAlbumsPart0: UCOutputReaderPart<AlbumOPI0>;
     remove0: RemoveFunc<AlbumOPI0>;
@@ -36,21 +42,17 @@ export default function AlbumsTable({
     const { fields, items } = listAlbumsPart0;
 
     return (
-        <table>
+        <table style={{ width: '100%' }}>
             <thead>
                 <tr>
                     <th>#️⃣</th>
                     {fields.map((f) => (
-                        <th key={f.key}>{wordingManager.ucof(f.key).label}</th>
+                        <th key={f.key} style={WRAP}>
+                            {wordingManager.ucof(f.key).label}
+                        </th>
                     ))}
-                    <th
-                        style={{
-                            minWidth: 150,
-                        }}
-                    >
-                        🛠️
-                    </th>
-                    <th>▶️</th>
+                    <th style={WRAP}>🛠️</th>
+                    <th style={WRAP}>▶️</th>
                 </tr>
             </thead>
             <tbody>
@@ -58,12 +60,18 @@ export default function AlbumsTable({
                     <tr key={item.id}>
                         <td>{idx + 1}</td>
                         {fields.map((f) => (
-                            <td key={f.key}>
+                            <td key={f.key} style={WRAP}>
                                 <UCOutputFieldValue f={f} value={item[f.key]} />
                             </td>
                         ))}
                         <td>
-                            <div style={{ display: 'inline-flex', gap: 4 }}>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+                                    gap: 4,
+                                }}
+                            >
                                 <UCPanel
                                     onDone={async () => {
                                         if (playingSongId === item.id) {

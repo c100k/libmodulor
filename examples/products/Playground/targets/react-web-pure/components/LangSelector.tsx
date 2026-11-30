@@ -5,7 +5,6 @@ import type {
     I18nLanguageCode,
 } from '../../../../../../dist/esm/index.js';
 import { useDIContext } from '../../../../../../dist/esm/index.react.js';
-import { style } from '../style.js';
 import { useGlobalContext } from './GlobalContext.js';
 
 const FLAGS: Record<I18nLanguageCode, Emoji> = {
@@ -35,8 +34,7 @@ export default function LangSelector(): ReactElement {
                     key={l}
                     onClick={onClick}
                     style={{
-                        borderColor:
-                            l === lang ? style.colors?.primary : undefined,
+                        backgroundColor: l === lang ? 'var(--pop)' : undefined,
                         minWidth: 48,
                     }}
                     type="button"

@@ -1,11 +1,8 @@
 import type { Dispatch, ReactElement, SetStateAction } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { UCOutputReader } from '../../../../../../../../dist/esm/index.js';
-import {
-    useDIContext,
-    useUC,
-} from '../../../../../../../../dist/esm/index.react.js';
+import { useUC } from '../../../../../../../../dist/esm/index.react.js';
 import {
     type ISIN,
     type ListOrdersOPI0,
@@ -32,8 +29,6 @@ export default function ViewAssetPriceUCPanel({
     setPrices,
     ucor,
 }: Props): ReactElement {
-    const { i18nManager } = useDIContext();
-
     const { isin } = item;
 
     const [uc] = useUC(Manifest, ViewAssetPriceUCD, null, {
@@ -73,9 +68,6 @@ export default function ViewAssetPriceUCPanel({
                 priceField={ucor.field0('price')}
                 value={prices[isin]}
             />
-            <Text style={{ color: 'gray' }}>
-                {i18nManager.t('sse_unavailable')}
-            </Text>
         </View>
     );
 }

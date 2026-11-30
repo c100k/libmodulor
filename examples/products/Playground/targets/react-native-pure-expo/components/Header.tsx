@@ -3,8 +3,8 @@ import { Text, View } from 'react-native';
 
 import type { ProductManifest } from '../../../../../../dist/esm/index.js';
 import { useDIContext } from '../../../../../../dist/esm/index.react.js';
+import { COLORS } from '../style.js';
 import H1 from './base/H1.js';
-import H2 from './base/H2.js';
 import { useGlobalContext } from './GlobalContext.js';
 import LangSelector from './LangSelector.js';
 
@@ -23,14 +23,24 @@ export default function Header(): ReactElement {
     }, [lang, wordingManager]);
 
     return (
-        <View>
-            <View style={{ alignItems: 'flex-end' }}>
-                <LangSelector />
-            </View>
-            <View style={{ gap: 16 }}>
+        <View
+            style={{
+                backgroundColor: COLORS.paper,
+                borderBottomColor: COLORS.ink,
+                borderBottomWidth: 1,
+                gap: 16,
+                padding: 16,
+            }}
+        >
+            <LangSelector />
+            <View style={{ gap: 4 }}>
                 <H1 value={productManifest.name} />
-                {slogan && <H2 value={slogan} />}
-                {desc && <Text>{desc}</Text>}
+                {slogan && (
+                    <Text style={{ color: COLORS.ink, fontSize: 17 }}>
+                        {slogan}
+                    </Text>
+                )}
+                {desc && <Text style={{ color: COLORS.ink3 }}>{desc}</Text>}
             </View>
         </View>
     );

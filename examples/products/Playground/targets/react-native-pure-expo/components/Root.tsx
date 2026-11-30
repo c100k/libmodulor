@@ -1,13 +1,12 @@
 import { type ReactElement, useEffect, useState } from 'react';
-// import TradingApp from './trading/TradingApp.js';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 
 import type { Logger } from '../../../../../../dist/esm/index.js';
 import { useDIContext } from '../../../../../../dist/esm/index.react.js';
+import { COLORS } from '../style.js';
 import AuthApp from './apps/Auth/AuthApp.js';
 import SpotifyApp from './apps/Spotify/SpotifyApp.js';
 import TradingApp from './apps/Trading/TradingApp.js';
-import Hr from './base/Hr.js';
 import { GlobalContextProvider } from './GlobalContext.js';
 import Header from './Header.js';
 import Loader from './Loader.js';
@@ -30,27 +29,29 @@ export default function Root(): ReactElement {
     }, [i18nManager, logger]);
 
     return (
-        <ScrollView
-            contentContainerStyle={{
-                gap: 8,
-                padding: 8,
-            }}
-        >
-            <View>
-                {initializing && <Loader />}
+        <ScrollView style={{ backgroundColor: COLORS.paper }}>
+            {initializing && <Loader />}
 
-                {!initializing && (
-                    <GlobalContextProvider>
-                        <Header />
-                        <Hr />
+            {!initializing && (
+                <GlobalContextProvider>
+                    <Header />
+                    <View style={{ gap: 16, padding: 16 }}>
+                        <Text
+                            style={{
+                                color: COLORS.ink3,
+                                fontSize: 11,
+                                letterSpacing: 0.9,
+                                textTransform: 'uppercase',
+                            }}
+                        >
+                            Apps
+                        </Text>
                         <AuthApp />
-                        <Hr />
                         <SpotifyApp />
-                        <Hr />
                         <TradingApp />
-                    </GlobalContextProvider>
-                )}
-            </View>
+                    </View>
+                </GlobalContextProvider>
+            )}
         </ScrollView>
     );
 }

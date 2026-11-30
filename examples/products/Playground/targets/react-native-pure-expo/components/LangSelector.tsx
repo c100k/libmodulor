@@ -1,20 +1,10 @@
 import type { ReactElement } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import type {
-    Emoji,
-    I18nLanguageCode,
-} from '../../../../../../dist/esm/index.js';
+import type { I18nLanguageCode } from '../../../../../../dist/esm/index.js';
 import { useDIContext } from '../../../../../../dist/esm/index.react.js';
-import { style } from '../style.js';
+import { COLORS } from '../style.js';
 import { useGlobalContext } from './GlobalContext.js';
-
-const FLAGS: Record<I18nLanguageCode, Emoji> = {
-    de: '🇩🇪',
-    en: '🇬🇧',
-    es: '🇪🇸',
-    fr: '🇫🇷',
-};
 
 export default function LangSelector(): ReactElement {
     const { i18nManager } = useDIContext();
@@ -25,21 +15,32 @@ export default function LangSelector(): ReactElement {
     };
 
     return (
-        <View style={{ flexDirection: 'row', gap: 4 }}>
-            {i18nManager.availableLangs().map((l) => (
-                <TouchableOpacity
-                    data-value={l}
-                    key={l}
-                    onPress={() => onPress(l)}
-                    style={{
-                        borderColor:
-                            l === lang ? style.colors?.primary : undefined,
-                        minWidth: 48,
-                    }}
-                >
-                    <Text>{FLAGS[l]}</Text>
-                </TouchableOpacity>
-            ))}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
+            {i18nManager.availableLangs().map((l) => {
+                const selected = l === lang;
+                return (
+                    <TouchableOpacity
+                        key={l}
+                        onPress={() => onPress(l)}
+                        style={{
+                            backgroundColor: selected ? COLORS.pop : COLORS.ink,
+                            borderColor: COLORS.ink,
+                            borderWidth: 1,
+                            paddingHorizontal: 10,
+                            paddingVertical: 4,
+                        }}
+                    >
+                        <Text
+                            style={{
+                                color: selected ? COLORS.ink : COLORS.paper,
+                                fontSize: 13,
+                            }}
+                        >
+                            {l.toUpperCase()}
+                        </Text>
+                    </TouchableOpacity>
+                );
+            })}
         </View>
     );
 }

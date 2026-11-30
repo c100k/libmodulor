@@ -4,10 +4,8 @@ import type { ProductManifest } from '../../../../../../dist/esm/index.js';
 import { useDIContext } from '../../../../../../dist/esm/index.react.js';
 import { useGlobalContext } from './GlobalContext.js';
 import LangSelector from './LangSelector.js';
-import OpenAPICard from './OpenAPICard.js';
-import OTLCard from './OTLCard.js';
 
-export default function Menu(): ReactElement {
+export default function Header(): ReactElement {
     const { container, wordingManager } = useDIContext();
     const { lang } = useGlobalContext();
 
@@ -22,32 +20,28 @@ export default function Menu(): ReactElement {
     }, [lang, wordingManager]);
 
     return (
-        <div
+        <header
             style={{
+                alignItems: 'flex-start',
+                backgroundColor: 'var(--paper)',
+                borderBottom: '1px solid var(--ink)',
                 display: 'flex',
-                flexDirection: 'column',
-                gap: 16,
-                padding: 8,
+                flexWrap: 'wrap',
+                gap: 27,
+                justifyContent: 'space-between',
+                padding: 27,
             }}
         >
+            <div>
+                <h1 style={{ margin: 0 }}>{productManifest.name}</h1>
+                <p style={{ fontSize: 17, margin: '10px 0 0' }}>{slogan}</p>
+                {desc && (
+                    <p style={{ color: 'var(--ink-3)', margin: '4px 0 0' }}>
+                        {desc}
+                    </p>
+                )}
+            </div>
             <LangSelector />
-
-            <div>
-                <h1>{productManifest.name}</h1>
-                <h4>{slogan}</h4>
-
-                {desc && <p>{desc}</p>}
-            </div>
-
-            <div>
-                <h4>OpenAPI</h4>
-                <OpenAPICard />
-            </div>
-
-            <div>
-                <h4>OpenTelemetry (OTL)</h4>
-                <OTLCard />
-            </div>
-        </div>
+        </header>
     );
 }

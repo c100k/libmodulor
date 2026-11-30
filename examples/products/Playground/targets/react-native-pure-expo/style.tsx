@@ -3,35 +3,45 @@ import { StyleSheet } from 'react-native';
 import type { StyleContextT } from '../../../../../dist/esm/index.react.js';
 import UCFormFieldControl from './components/UCFormFieldControl.js';
 
-const PRIMARY = '#3478f7';
-const ON_PRIMARY = '#ffffff';
-const GREY_500 = '#d1d1d1';
+export const COLORS = {
+    accent: '#2d5bff',
+    danger: '#b3261e',
+    ink: '#111111',
+    ink3: '#595959',
+    ink4: '#737373',
+    paper: '#ffffff',
+    paper2: '#f2f2f2',
+    pop: '#c6f432',
+    rule: '#e0e0e0',
+} as const;
 
-// Just to make it look like the same as the web target
-const WEB_DEFAULT_BTN_STYLE = {
-    backgroundColor: '#e9e9ed',
-    borderColor: '#8f8f9c',
-    borderRadius: 5,
+const BTN_STYLE = {
+    backgroundColor: COLORS.ink,
+    borderColor: COLORS.ink,
     borderWidth: 1,
-    padding: 2,
+    color: COLORS.paper,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
     textAlign: 'center',
 } as const;
-const WEB_DEFAULT_INPUT_STYLE = {
-    backgroundColor: '#ffffff',
-    borderColor: WEB_DEFAULT_BTN_STYLE.borderColor,
-    borderWidth: WEB_DEFAULT_BTN_STYLE.borderWidth,
-    padding: 2,
-};
+const INPUT_STYLE = {
+    backgroundColor: COLORS.paper,
+    borderColor: COLORS.ink,
+    borderWidth: 1,
+    color: COLORS.ink,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+} as const;
 
 const styles = StyleSheet.create({
     autoExecLoader: {},
     entrypointTouchable: {
-        color: PRIMARY,
+        color: COLORS.accent,
         textAlign: 'center',
         textDecorationLine: 'underline',
     },
     execTouchable: {
-        ...WEB_DEFAULT_BTN_STYLE,
+        ...BTN_STYLE,
     },
     form: {
         alignItems: 'flex-start',
@@ -41,8 +51,8 @@ const styles = StyleSheet.create({
         gap: 4,
     },
     formFieldControl: {
-        ...WEB_DEFAULT_INPUT_STYLE,
-        width: 230,
+        ...INPUT_STYLE,
+        width: 280,
     },
     formFieldControlRange: {
         width: 200,
@@ -53,13 +63,13 @@ const styles = StyleSheet.create({
         gap: 4,
     },
     formFieldDesc: {
-        color: GREY_500,
+        color: COLORS.ink4,
     },
     formFieldErr: {
-        color: 'red',
+        color: COLORS.danger,
     },
     formFieldHelp: {
-        color: GREY_500,
+        color: COLORS.ink4,
         fontSize: 10,
     },
     formFieldLabel: {
@@ -67,7 +77,7 @@ const styles = StyleSheet.create({
         minWidth: 90,
     },
     formSubmitControl: {
-        ...WEB_DEFAULT_BTN_STYLE,
+        ...BTN_STYLE,
     },
 });
 
@@ -76,8 +86,8 @@ export const style: StyleContextT = {
         style: styles.autoExecLoader,
     },
     colors: {
-        onPrimary: ON_PRIMARY,
-        primary: PRIMARY,
+        onPrimary: COLORS.paper,
+        primary: COLORS.accent,
     },
     entrypointTouchable: {
         style: styles.entrypointTouchable,

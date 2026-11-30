@@ -10,5 +10,5 @@ interface Props {
 export default function ErrMessage({ errCode }: Props): ReactElement {
     const { i18nManager } = useDIContext();
 
-    return <span style={{ color: 'red' }}>{i18nManager.t(errCode)}</span>;
+    return <span style={{ color: '#b3261e' }}>{i18nManager.t(errCode)}</span>;
 }

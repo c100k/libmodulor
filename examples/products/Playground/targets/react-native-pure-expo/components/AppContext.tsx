@@ -17,7 +17,7 @@ import {
     type UCPanelOnStartSubmitting,
 } from '../../../../../../dist/esm/index.react.js';
 import { UCEntrypointTouchable } from '../../../../../../dist/esm/index.react-native-pure.js';
-import H2 from './base/H2.js';
+import Block from './Block.js';
 import ErrMessage from './ErrMessage.js';
 
 export interface AppContextT {
@@ -55,32 +55,34 @@ export function AppContextProvider({
 
     return (
         <AppContext.Provider value={{ errCode, onError, onStartSubmitting }}>
-            <View
-                style={{
-                    alignItems: 'flex-start',
-                    gap: 8,
-                    padding: 8,
-                }}
+            <Block
+                actions={
+                    menu.length > 0 && (
+                        <View
+                            style={{
+                                flexDirection: 'row',
+                                flexWrap: 'wrap',
+                                gap: 16,
+                            }}
+                        >
+                            {menu.map((uc) => (
+                                <UCEntrypoint
+                                    key={uc.def.metadata.name}
+                                    path={`#${uc.def.metadata.name}`}
+                                    renderTouchable={UCEntrypointTouchable}
+                                    uc={uc}
+                                />
+                            ))}
+                        </View>
+                    )
+                }
+                level={1}
+                title={manifest.name}
             >
-                <H2 value={manifest.name} />
-
-                {menu.length > 0 && (
-                    <View style={{ flexDirection: 'row', gap: 8 }}>
-                        {menu.map((uc) => (
-                            <UCEntrypoint
-                                key={uc.def.metadata.name}
-                                path={`#${uc.def.metadata.name}`}
-                                renderTouchable={UCEntrypointTouchable}
-                                uc={uc}
-                            />
-                        ))}
-                    </View>
-                )}
-
                 {errCode && <ErrMessage errCode={errCode} />}
 
                 {children}
-            </View>
+            </Block>
         </AppContext.Provider>
     );
 }

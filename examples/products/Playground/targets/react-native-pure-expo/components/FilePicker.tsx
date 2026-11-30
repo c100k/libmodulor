@@ -8,6 +8,7 @@ import { Alert, Image, Text, TouchableOpacity, View } from 'react-native';
 
 import { type File, TFile } from '../../../../../../dist/esm/index.js';
 import type { UCFormFieldControlProps } from '../../../../../../dist/esm/index.react.js';
+import { COLORS } from '../style.js';
 
 export default function FilePicker({
     disabled,
@@ -104,8 +105,19 @@ export default function FilePicker({
 
     return (
         <View style={{ gap: 16 }}>
-            <TouchableOpacity disabled={disabled} onPress={onPress}>
-                <Text style={{ fontSize: 32 }}>{isImage ? '🖼️' : '📂'}</Text>
+            <TouchableOpacity
+                disabled={disabled}
+                onPress={onPress}
+                style={{
+                    alignSelf: 'flex-start',
+                    backgroundColor: COLORS.ink,
+                    paddingHorizontal: 10,
+                    paddingVertical: 4,
+                }}
+            >
+                <Text style={{ color: COLORS.paper }}>
+                    {isImage ? 'Choose image' : 'Choose file'}
+                </Text>
             </TouchableOpacity>
 
             {/* Image works also for PDFs (e.g. it creates a thumbnail) */}

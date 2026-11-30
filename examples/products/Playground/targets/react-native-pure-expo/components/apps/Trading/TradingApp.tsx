@@ -42,7 +42,7 @@ export default function TradingApp(): ReactElement {
                 <BuyAssetUCPanel append0={append0} />
             </AppSection>
 
-            <AppSection uc={buyAssetUC}>
+            <AppSection uc={listOrdersUC}>
                 <ListOrdersUCPanel
                     append0={append0}
                     part0={part0}

@@ -23,7 +23,6 @@ export const I18n = {
         openapi_swagger_online: 'Swagger Editor (Online)',
         p_desc: 'Drei Apps, die zeigen, wie libmodulor unter der Haube funktioniert.',
         p_slogan: 'Die libmodulor-Sandbox',
-        sse_unavailable: 'SSE ist auf RN noch nicht verfügbar',
         total: 'Gesamt',
     },
     en: {
@@ -39,7 +38,6 @@ export const I18n = {
         openapi_swagger_online: 'Swagger Editor (Online)',
         p_desc: 'Three Apps showing how libmodulor works under the hood.',
         p_slogan: 'The libmodulor sandbox',
-        sse_unavailable: 'SSE is not available yet on RN',
         total: 'Total',
     },
     es: {
@@ -56,7 +54,6 @@ export const I18n = {
         openapi_swagger_online: 'Swagger Editor (En línea)',
         p_desc: 'Tres aplicaciones que muestran cómo funciona libmodulor internamente.',
         p_slogan: 'El entorno de pruebas de libmodulor',
-        sse_unavailable: 'SSE aún no está disponible en RN',
         total: 'Total',
     },
     fr: {
@@ -72,7 +69,6 @@ export const I18n = {
         openapi_swagger_online: 'Swagger Editor (En ligne)',
         p_desc: 'Trois apps montrant comment libmodulor fonctionne sous le capot.',
         p_slogan: 'Le bac à sable libmodulor',
-        sse_unavailable: "SSE n'est pas encore disponible sur RN",
         total: 'Total',
     },
 } satisfies ProductI18n;

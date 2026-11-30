@@ -1,12 +1,15 @@
 import type { PropsWithChildren, ReactElement } from 'react';
-import { View } from 'react-native';
 
 import type {
     UC,
     UCInput,
     UCOPIBase,
 } from '../../../../../../dist/esm/index.js';
-import UCTitle from './UCTitle.js';
+import {
+    UCContainer,
+    useDIContext,
+} from '../../../../../../dist/esm/index.react.js';
+import Block from './Block.js';
 
 interface Props<
     I extends UCInput | undefined = undefined,
@@ -21,10 +24,13 @@ export default function AppSection<
     OPI0 extends UCOPIBase | undefined = undefined,
     OPI1 extends UCOPIBase | undefined = undefined,
 >({ children, uc }: PropsWithChildren<Props<I, OPI0, OPI1>>): ReactElement {
+    const { wordingManager } = useDIContext();
+
     return (
-        <View style={{ gap: 4 }}>
-            <UCTitle uc={uc} />
-            {children}
-        </View>
+        <UCContainer uc={uc}>
+            <Block level={2} title={wordingManager.uc(uc.def).label}>
+                {children}
+            </Block>
+        </UCContainer>
     );
 }

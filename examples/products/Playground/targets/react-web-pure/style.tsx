@@ -1,9 +1,10 @@
 import type { StyleContextT } from '../../../../../dist/esm/index.react.js';
 import UCFormFieldControl from './components/UCFormFieldControl.js';
 
-const PRIMARY = '#3478f7';
+const PRIMARY = '#2d5bff';
+const DANGER = '#b3261e';
 const ON_PRIMARY = '#ffffff';
-const GREY_500 = '#d1d1d1';
+const GREY = '#737373';
 
 export const style: StyleContextT = {
     autoExecLoader: {},
@@ -38,8 +39,7 @@ export const style: StyleContextT = {
     formFieldControl: {
         default: {
             style: {
-                padding: 2,
-                width: 230,
+                width: 280,
             },
         },
         range: {
@@ -53,17 +53,17 @@ export const style: StyleContextT = {
     },
     formFieldDesc: {
         style: {
-            color: GREY_500,
+            color: GREY,
         },
     },
     formFieldErr: {
         style: {
-            color: 'red',
+            color: DANGER,
         },
     },
     formFieldHelp: {
         style: {
-            color: GREY_500,
+            color: GREY,
             fontSize: '0.8em',
         },
     },

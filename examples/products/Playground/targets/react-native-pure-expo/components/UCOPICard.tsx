@@ -1,10 +1,11 @@
 import type { ReactElement } from 'react';
 import { Text, View } from 'react-native';
 
-import type {
-    NumIndex,
-    UCOPIBase,
-    UCOutputReaderPart,
+import {
+    type NumIndex,
+    TUUID,
+    type UCOPIBase,
+    type UCOutputReaderPart,
 } from '../../../../../../dist/esm/index.js';
 import { useDIContext } from '../../../../../../dist/esm/index.react.js';
 import UCOutputFieldValue from './UCOutputFieldValue.js';
@@ -57,7 +58,19 @@ export default function UCOPICard<OPI extends UCOPIBase>({
                     >
                         {wordingManager.ucof(f.key).label}
                     </Text>
-                    <UCOutputFieldValue f={f} value={item[f.key]} />
+                    {f.def.type instanceof TUUID ? (
+                        <Text
+                            ellipsizeMode="middle"
+                            numberOfLines={1}
+                            style={{ flexShrink: 1 }}
+                        >
+                            {String(item[f.key])}
+                        </Text>
+                    ) : (
+                        <View style={{ alignItems: 'flex-end', flexShrink: 1 }}>
+                            <UCOutputFieldValue f={f} value={item[f.key]} />
+                        </View>
+                    )}
                 </View>
             ))}
         </View>
