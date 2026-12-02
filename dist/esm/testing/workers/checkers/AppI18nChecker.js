@@ -13,10 +13,12 @@ import { I18N_DEFAULT_LANG, } from '../../../i18n/index.js';
 const ERR_I18N_MISMATCH = () => 'The languageCodes in app manifest must match with the keys in i18n';
 const ERR_I18N_KEY_INVALID = (key) => `The i18n key '${key}' must respect the i18n key pattern`;
 const ERR_I18N_LABEL_NO_DOT = (key) => `The i18n key '${key}' is a label, thus it should not end with a dot`;
+const ERR_I18N_UNKNOWN_UC = (key, lang) => `The i18n key '${key}' for lang '${lang}' references a use case that is not in the app manifest`;
 const ERR_I18N_MISSING_TRANS = (key, lang) => `The i18n key '${key}' is missing for lang '${lang}'`;
 let AppI18nChecker = class AppI18nChecker {
     static { AppI18nChecker_1 = this; }
     static I18N_KEY_PATTERN = /(dt_([A-Z][A-Za-z0-9]+)_constr_format)|(dt_([A-Z][A-Za-z0-9]+)_([A-Za-z0-9]+)_(desc|label))|(err_([A-Za-z_]+))|(uc_([A-Z][A-Za-z0-9]+)_(client_confirm_(cancel|confirm|message|title)|desc|label|i_submit_(changing|idle|initializing|submitting)|op_(0|1)_(empty|label)))|(ucif_([a-z]([A-Za-z0-9_]+)?)_(desc|label))|(ucof_([a-z]([A-Za-z0-9_]+)?)_(desc|label))|(validation_([a-z]+)_([A-Z][A-Za-z0-9]+))/;
+    static UC_KEY_PATTERN = /^uc_([A-Z][A-Za-z0-9]+)_/;
     output;
     constructor() {
         this.output = { errors: [] };
@@ -24,6 +26,7 @@ let AppI18nChecker = class AppI18nChecker {
     async exec({ appI18n, appManifest, ucDefSourcesCheckerOutput, }) {
         this.makeSureLanguagesAreConsistent(appI18n, appManifest);
         this.makeSureKeysAndLabelsAreValid(appI18n);
+        this.makeSureUCKeysReferenceKnownUCs(appI18n, appManifest);
         this.makeSureNonDefaultLanguagesAreFullyTranslated(appI18n, ucDefSourcesCheckerOutput);
         return this.output;
     }
@@ -45,6 +48,16 @@ let AppI18nChecker = class AppI18nChecker {
                     translation.endsWith('.') &&
                     !translation.endsWith('...')) {
                     this.output.errors.push(ERR_I18N_LABEL_NO_DOT(key));
+                }
+            }
+        }
+    }
+    makeSureUCKeysReferenceKnownUCs(i18n, appManifest) {
+        for (const [lang, translations] of Object.entries(i18n)) {
+            for (const key of Object.keys(translations)) {
+                const ucName = key.match(AppI18nChecker_1.UC_KEY_PATTERN)?.[1];
+                if (ucName && !(ucName in appManifest.ucReg)) {
+                    this.output.errors.push(ERR_I18N_UNKNOWN_UC(key, lang));
                 }
             }
         }

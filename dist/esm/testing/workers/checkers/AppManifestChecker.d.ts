@@ -4,6 +4,7 @@ import type { Worker } from '../../../std/index.js';
 import type { AppTesterCtx } from '../../ctx.js';
 export interface Input {
     appManifest: AppManifest;
+    appPath: AppTesterCtx['appPath'];
     ucdRefs: AppTesterCtx['ucdRefs'];
 }
 export interface Output {
@@ -12,6 +13,8 @@ export interface Output {
 export declare class AppManifestChecker implements Worker<Input, Promise<Output>> {
     private output;
     constructor();
-    exec({ appManifest, ucdRefs }: Input): Promise<Output>;
+    exec({ appManifest, appPath, ucdRefs, }: Input): Promise<Output>;
+    private makeSureNameIsConsistent;
     private makeSureUCsAreConsistent;
+    private makeSureUCsNamesAreConsistent;
 }

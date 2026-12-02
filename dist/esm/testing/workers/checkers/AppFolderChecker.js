@@ -29,6 +29,7 @@ let AppFolderChecker = class AppFolderChecker {
         this.output = { errors: [] };
     }
     async exec({ appPath }) {
+        this.output = { errors: [] };
         const srcPath = this.fsManager.path(appPath, APP_SRC_DIR_NAME);
         const contents = await this.fsManager.ls(srcPath);
         const items = contents.map((i) => i.path);

@@ -82,7 +82,7 @@ let AppTester = class AppTester {
             appPath: this.ctx.appPath,
         });
         if (errors.length > 0) {
-            throw new Error(errors[0]);
+            throw new Error(errors.join('\n'));
         }
     }
     async checkAppI18n() {
@@ -95,7 +95,7 @@ let AppTester = class AppTester {
             ucDefSourcesCheckerOutput: this.ucDefSourcesCheckerOutput,
         });
         if (errors.length > 0) {
-            throw new Error(errors[0]);
+            throw new Error(errors.join('\n'));
         }
     }
     async checkAppIndex() {
@@ -103,16 +103,17 @@ let AppTester = class AppTester {
             appPath: this.ctx.appPath,
         });
         if (errors.length > 0) {
-            throw new Error(errors[0]);
+            throw new Error(errors.join('\n'));
         }
     }
     async checkAppManifest() {
         const { errors } = await this.appManifestChecker.exec({
             appManifest: this.ctx.appManifest,
+            appPath: this.ctx.appPath,
             ucdRefs: this.ctx.ucdRefs,
         });
         if (errors.length > 0) {
-            throw new Error(errors[0]);
+            throw new Error(errors.join('\n'));
         }
     }
     async checkUCDSources() {
@@ -123,7 +124,7 @@ let AppTester = class AppTester {
     async checkUC(ucdRef) {
         const { errors, ucd } = await this.ucDefChecker.exec({ ucdRef });
         if (errors.length > 0) {
-            throw new Error(errors[0]);
+            throw new Error(errors.join('\n'));
         }
         if (ucd) {
             this.ucds.set(ucdRef.name, ucd);
