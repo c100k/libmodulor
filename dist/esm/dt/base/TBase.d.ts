@@ -63,6 +63,7 @@ export declare abstract class TBase<T extends DataType> {
     hasOptions(): boolean;
     hasStrictOptions(): boolean;
     htmlInputType(): HTMLInputType;
+    isLimitedToOptions(): boolean;
     isSensitive(): boolean;
     jsonSchemaType(): JSONSchemaType;
     protobufType(): ProtobufFieldType;

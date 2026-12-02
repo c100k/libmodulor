@@ -69,6 +69,10 @@ export class TBase {
     htmlInputType() {
         return 'text';
     }
+    isLimitedToOptions() {
+        return ((this.hasOptions() || this.hasOptionsFromUC()) &&
+            this.hasStrictOptions());
+    }
     isSensitive() {
         return false;
     }

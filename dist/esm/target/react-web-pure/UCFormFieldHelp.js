@@ -5,6 +5,9 @@ export function UCFormFieldHelp({ f, }) {
     const { wordingManager } = useDIContext();
     const { formFieldHelp } = useStyleContext();
     const { def: { type }, } = f;
+    if (type.isLimitedToOptions()) {
+        return null;
+    }
     const parts = wordingManager.dtConstr(type);
     if (!parts) {
         return null;
