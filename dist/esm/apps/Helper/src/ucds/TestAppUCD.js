@@ -11,19 +11,22 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
-import { APP_NAME_PLACEHOLDER } from '../../../../convention.js';
+import { APP_NAME_PLACEHOLDER, APP_TEST_DIR_NAME, APP_TEST_MAIN_FILE_NAME, } from '../../../../convention.js';
 import { TBoolean, TString } from '../../../../dt/index.js';
 import { IllegalArgumentError } from '../../../../error/index.js';
 import { SimpleHTMLAppTestReportEmitter } from '../../../../testing/impl/SimpleHTMLAppTestReportEmitter.js';
 import { EverybodyUCPolicy, } from '../../../../uc/index.js';
+import { TEST_SUITE_MONKEY_TESTING_TIMEOUT_IN_MS, TEST_SUITE_SERVER_PORT_RANGE_START, } from '../lib/consts.js';
 import { AppInputFieldsDef } from '../lib/io.js';
 import { Manifest } from '../manifest.js';
 let TestAppClientMain = class TestAppClientMain {
+    appTestSuiteEmitter;
     appTestSuiteRunner;
     fsManager;
     logger;
     simpleHTMLAppTestReportEmitter;
-    constructor(appTestSuiteRunner, fsManager, logger, simpleHTMLAppTestReportEmitter) {
+    constructor(appTestSuiteEmitter, appTestSuiteRunner, fsManager, logger, simpleHTMLAppTestReportEmitter) {
+        this.appTestSuiteEmitter = appTestSuiteEmitter;
         this.appTestSuiteRunner = appTestSuiteRunner;
         this.fsManager = fsManager;
         this.logger = logger;
@@ -38,6 +41,7 @@ let TestAppClientMain = class TestAppClientMain {
         if (!(await this.fsManager.exists(appPath))) {
             throw new IllegalArgumentError('err_unknown_app');
         }
+        await this.generateTestSuiteIfMissing(appPath);
         await this.appTestSuiteRunner.exec({
             appPath,
             only,
@@ -59,14 +63,28 @@ let TestAppClientMain = class TestAppClientMain {
             }
         }
     }
+    async generateTestSuiteIfMissing(appPath) {
+        const testFilePath = this.fsManager.path(appPath, APP_TEST_DIR_NAME, APP_TEST_MAIN_FILE_NAME);
+        if (await this.fsManager.exists(testFilePath)) {
+            return;
+        }
+        this.logger.info('Generating the test suite : %s', testFilePath);
+        await this.appTestSuiteEmitter.exec({
+            appPath,
+            idx: 0,
+            monkeyTestingTimeoutInMs: TEST_SUITE_MONKEY_TESTING_TIMEOUT_IN_MS,
+            serverPortRangeStart: TEST_SUITE_SERVER_PORT_RANGE_START,
+        });
+    }
 };
 TestAppClientMain = __decorate([
     injectable(),
-    __param(0, inject('AppTestSuiteRunner')),
-    __param(1, inject('FSManager')),
-    __param(2, inject('Logger')),
-    __param(3, inject(SimpleHTMLAppTestReportEmitter)),
-    __metadata("design:paramtypes", [Object, Object, Object, SimpleHTMLAppTestReportEmitter])
+    __param(0, inject('AppTestSuiteEmitter')),
+    __param(1, inject('AppTestSuiteRunner')),
+    __param(2, inject('FSManager')),
+    __param(3, inject('Logger')),
+    __param(4, inject(SimpleHTMLAppTestReportEmitter)),
+    __metadata("design:paramtypes", [Object, Object, Object, Object, SimpleHTMLAppTestReportEmitter])
 ], TestAppClientMain);
 export const TestAppUCD = {
     ext: {

@@ -1,5 +1,6 @@
 import { Container } from 'inversify';
 import { NodeSpawnShellCommandExecutor } from '../../../../std/impl/NodeSpawnShellCommandExecutor.js';
+import { TypeScriptLibUCDefASTParser } from '../../../../testing/impl/TypeScriptLibUCDefASTParser.js';
 import { VitestAppTestSuiteEmitter } from '../../../../testing/impl/VitestAppTestSuiteEmitter.js';
 import { VitestAppTestSuiteRunner } from '../../../../testing/impl/VitestAppTestSuiteRunner.js';
 import { CONTAINER_OPTS } from '../../../../utils/index.js';
@@ -9,6 +10,7 @@ import { bindNodeCore } from '../../../../utils/ioc/bindNodeCore.js';
 import { bindProduct } from '../../../../utils/ioc/bindProduct.js';
 import { I18n } from '../../i18n.js';
 import { Manifest } from '../../manifest.js';
+import { TypeScriptLibSrcCodeEditor } from './TypeScriptLibSrcCodeEditor.js';
 const container = new Container(CONTAINER_OPTS);
 bindCommon(container);
 bindNodeCore(container);
@@ -23,4 +25,8 @@ container
 container
     .bind('ShellCommandExecutor')
     .to(NodeSpawnShellCommandExecutor);
+container.bind('SrcCodeEditor').to(TypeScriptLibSrcCodeEditor);
+container
+    .bind('UCDefASTParser')
+    .to(TypeScriptLibUCDefASTParser);
 export default container;

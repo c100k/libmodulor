@@ -1,1 +1,10 @@
+import type { I18nLanguageCode } from '../../../../i18n/index.js';
+import type { UCAction, UCMetadata } from '../../../../uc/index.js';
 export declare const GIT_KEEP_FILE_NAME = ".gitkeep";
+export declare const TEST_SUITE_MONKEY_TESTING_TIMEOUT_IN_MS = 20000;
+export declare const TEST_SUITE_SERVER_PORT_RANGE_START = 14000;
+export declare const UC_NAME_REGEX: RegExp;
+export declare const UC_ACTION_ICONS: Record<UCAction, UCMetadata['icon']>;
+export declare const UC_SUFFIXES: string[];
+export declare const UC_FILE_SUFFIXES: string[];
+export declare const LANGUAGE_CODES_EXAMPLES: I18nLanguageCode[];

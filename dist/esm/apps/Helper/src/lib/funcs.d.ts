@@ -1,4 +1,10 @@
 import type { FileName } from '../../../../dt/index.js';
+import type { UCMetadata, UCName } from '../../../../uc/index.js';
 import type { Creatable } from './types.js';
 export declare function fileImportName(name: FileName): FileName;
 export declare function successMessage(item: Creatable): string;
+export declare function defaultUCMetadata(name: UCName): UCMetadata;
+export declare function ucRefPattern(name: UCName): RegExp;
+export declare function ucNamePattern(name: UCName): RegExp;
+export declare function ucOwnFileNames(name: UCName): string[];
+export declare function ucI18nKeyPrefix(name: UCName): string;

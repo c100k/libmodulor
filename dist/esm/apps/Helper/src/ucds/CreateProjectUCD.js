@@ -167,7 +167,7 @@ export const CreateProjectUCD = {
                         .setExamples(['bun', 'npm', 'pnpm', 'yarn']),
                 },
                 projectName: {
-                    type: new TSlug(),
+                    type: new TSlug().setExamples(['my-super-project']),
                 },
                 scmBin: {
                     cardinality: {

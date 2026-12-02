@@ -14,6 +14,7 @@ import { inject, injectable } from 'inversify';
 import { AppSrcBrowser } from '../../../../app/index.js';
 import { THostPort, TUIntDuration, } from '../../../../dt/index.js';
 import { EverybodyUCPolicy, } from '../../../../uc/index.js';
+import { TEST_SUITE_MONKEY_TESTING_TIMEOUT_IN_MS, TEST_SUITE_SERVER_PORT_RANGE_START, } from '../lib/consts.js';
 import { AppInputFieldsDef } from '../lib/io.js';
 import { Manifest } from '../manifest.js';
 let GenerateAppsTestsClientMain = class GenerateAppsTestsClientMain {
@@ -67,16 +68,16 @@ export const GenerateAppsTestsUCD = {
                         min: 0,
                     },
                     type: new TUIntDuration({ min: 5_000 })
-                        .setDefaultValue(20_000)
-                        .setExamples([20_000]),
+                        .setDefaultValue(TEST_SUITE_MONKEY_TESTING_TIMEOUT_IN_MS)
+                        .setExamples([TEST_SUITE_MONKEY_TESTING_TIMEOUT_IN_MS]),
                 },
                 serverPortRangeStart: {
                     cardinality: {
                         min: 0,
                     },
                     type: new THostPort()
-                        .setDefaultValue(14_000)
-                        .setExamples([14_000]), // "Calvados ❤️"
+                        .setDefaultValue(TEST_SUITE_SERVER_PORT_RANGE_START)
+                        .setExamples([TEST_SUITE_SERVER_PORT_RANGE_START]),
                 },
             },
         },
