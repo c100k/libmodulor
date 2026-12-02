@@ -86,6 +86,9 @@ let CommandExecutor = class CommandExecutor {
                 state: 'error',
             });
             printError(this.i18nManager, err);
+            if (typeof process !== 'undefined') {
+                process.exitCode = 1;
+            }
         }
     }
     fieldsForFlags(uc) {
