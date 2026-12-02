@@ -58,6 +58,7 @@ const sdk = new NodeSDK({
             libPath: LIB_PATH,
         }),
     ],
+    metricReaders: [],
     resource,
     traceExporter,
 });
