@@ -39,6 +39,9 @@ let AppI18nChecker = class AppI18nChecker {
     }
     makeSureKeysAndLabelsAreValid(i18n) {
         for (const [_, translations] of Object.entries(i18n)) {
+            if (!translations) {
+                continue;
+            }
             for (const [key, translation] of Object.entries(translations)) {
                 const matches = key.match(AppI18nChecker_1.I18N_KEY_PATTERN);
                 if (!matches) {
@@ -54,6 +57,9 @@ let AppI18nChecker = class AppI18nChecker {
     }
     makeSureUCKeysReferenceKnownUCs(i18n, appManifest) {
         for (const [lang, translations] of Object.entries(i18n)) {
+            if (!translations) {
+                continue;
+            }
             for (const key of Object.keys(translations)) {
                 const ucName = key.match(AppI18nChecker_1.UC_KEY_PATTERN)?.[1];
                 if (ucName && !(ucName in appManifest.ucReg)) {
@@ -64,7 +70,7 @@ let AppI18nChecker = class AppI18nChecker {
     }
     makeSureNonDefaultLanguagesAreFullyTranslated(i18n, ucDefSourcesCheckerOutput) {
         for (const [lang, translations] of Object.entries(i18n)) {
-            if (lang === I18N_DEFAULT_LANG) {
+            if (!translations || lang === I18N_DEFAULT_LANG) {
                 // We assume the code is in English so it's fine not to have all the translations in this language.
                 // For instance, a field named "name" will be humanized as "Name", which is totally ok.
                 continue;
