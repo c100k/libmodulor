@@ -12,6 +12,9 @@ let NodeProcessOutputEmitter = class NodeProcessOutputEmitter {
     async emitRes(msg) {
         process.stdout.write(msg);
     }
+    async isInteractive() {
+        return process.stdout.isTTY === true;
+    }
 };
 NodeProcessOutputEmitter = __decorate([
     injectable()

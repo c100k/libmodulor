@@ -22,6 +22,9 @@ let OSC7501Reporter = class OSC7501Reporter {
         this.productManifest = productManifest;
     }
     async exec(input) {
+        if (!(await this.processOutputEmitter.isInteractive())) {
+            return;
+        }
         const app = this.productManifest.name.toLocaleLowerCase();
         if (!input.app) {
             input.app = app;
