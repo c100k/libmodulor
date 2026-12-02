@@ -2,9 +2,9 @@ export type { AppTesterConfigurator, AppTesterConfiguratorAuthSettersConfig, App
 export type { AppTesterCtx, AppTesterUCDRef } from './ctx.js';
 export type { AnyAppTesterExec, AppTesterExec, AppTesterExecArgs, AppTesterExecInput, AppTesterExecName, AppTesterExecOutput, AppTesterExecOutputSerialized, AppTesterExecStatus, } from './exec.js';
 export { type AnyAppTesterFlow, type AppTesterFlow, appTesterFlow, appTesterFlowRead00, appTesterFlowReadSideEffect, } from './flow.js';
-export { type AppTesterOpts, type AppTesterOptsAllSet, type AppTesterTypeScriptOpts, DEFAULT_APP_TESTER_OPTS, } from './opts.js';
+export { type AppTesterOpts, type AppTesterOptsAllSet, type AppTesterTypeScriptOpts, DEFAULT_APP_TESTER_OPTS, optsAllSet, } from './opts.js';
 export { UCDataStoreTester } from './UCDataStoreTester.js';
-export type { UCDefASTParser } from './UCDefASTParser.js';
+export type { OutputItemFieldIOField, UCDefASTParser, } from './UCDefASTParser.js';
 export { type CustomUCAuthSetter, DEFAULT_UC_AUTH_SETTERS, type DefaultUCAuthSetter, defaultUCAuthSetters, type UCAuthSetterName, type UCAuthSetterSet, } from './uc-auth.js';
 export { allWithExamples, allWithExamplesAnd, type CustomUCInputFiller, DEFAULT_UC_INPUT_FILLERS, type DefaultUCInputFiller, defaultUCInputFillers, inputFillersForUC, onlyMandatoryWithExamples, onlySetProgrammaticallyWithExamples, type UCInputFiller, type UCInputFillerName, type UCInputFillerSet, } from './uc-input.js';
 export { awaitForSrcImport, type TestData } from './utils.js';
