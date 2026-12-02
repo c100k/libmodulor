@@ -3,7 +3,6 @@ import type { AppTestSuiteEmitter, Input, Output } from '../workers/AppTestSuite
 export declare class VitestAppTestSuiteEmitter implements AppTestSuiteEmitter {
     private fsManager;
     constructor(fsManager: FSManager);
-    exec({ appPath, depsMapping, idx, monkeyTestingTimeoutInMs, serverPortRangeStart, }: Input): Promise<Output>;
+    exec({ appPath, idx, monkeyTestingTimeoutInMs, serverPortRangeStart, }: Input): Promise<Output>;
     private createConfiguratorIfNotExists;
-    private mapDeps;
 }

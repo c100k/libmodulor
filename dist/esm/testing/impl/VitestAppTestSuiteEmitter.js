@@ -17,32 +17,23 @@ let VitestAppTestSuiteEmitter = class VitestAppTestSuiteEmitter {
     constructor(fsManager) {
         this.fsManager = fsManager;
     }
-    async exec({ appPath, depsMapping, idx, monkeyTestingTimeoutInMs, serverPortRangeStart, }) {
+    async exec({ appPath, idx, monkeyTestingTimeoutInMs, serverPortRangeStart, }) {
         const testPath = this.fsManager.path(appPath, APP_TEST_DIR_NAME);
         // Since we're using 'recursive: true', there will be no error if the directory already exists
         await this.fsManager.mkdir(testPath, { recursive: true });
-        await this.createConfiguratorIfNotExists(testPath, depsMapping);
+        await this.createConfiguratorIfNotExists(testPath);
         const testFilePath = this.fsManager.path(testPath, APP_TEST_MAIN_FILE_NAME);
-        const tpl = this.mapDeps(depsMapping, template(serverPortRangeStart, idx, monkeyTestingTimeoutInMs));
-        await this.fsManager.touch(testFilePath, tpl);
+        await this.fsManager.touch(testFilePath, template(serverPortRangeStart, idx, monkeyTestingTimeoutInMs));
         return {
             outPath: testFilePath,
         };
     }
-    async createConfiguratorIfNotExists(testPath, depsMapping) {
+    async createConfiguratorIfNotExists(testPath) {
         const filePath = this.fsManager.path(testPath, APP_TEST_CONFIGURATOR_FILE_NAME);
         if (await this.fsManager.exists(filePath)) {
             return;
         }
-        const tpl = this.mapDeps(depsMapping, CONFIGURATOR_TS);
-        await this.fsManager.touch(filePath, tpl);
-    }
-    mapDeps(depsMapping, tpl) {
-        let res = tpl;
-        depsMapping?.forEach((to, from) => {
-            res = res.replaceAll(`from '${from}'`, `from '${to}'`);
-        });
-        return res;
+        await this.fsManager.touch(filePath, CONFIGURATOR_TS);
     }
 };
 VitestAppTestSuiteEmitter = __decorate([
@@ -79,12 +70,7 @@ import {
     type ModelRunSetup,
     record,
 } from 'fast-check';
-import {
-    CustomError,
-    type AnyUCDef,
-    type Logger,
-    type UCInput,
-} from '${LIB_NAME}';
+import { type AnyUCDef, CustomError, type Logger, type UCInput } from '${LIB_NAME}';
 import { newNodeAppTester } from '${LIB_NAME}/node-test';
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest';
 
@@ -192,9 +178,7 @@ describe('Run', async () => {
                         expect(err).toBeInstanceOf(CustomError);
                     }
                     expect(status).not.toBe('danger');
-                    expect(out).toMatchSnapshot(
-                        \`hash = \${hash}\`,
-                    );
+                    expect(out).toMatchSnapshot(\`hash = \${hash}\`);
                 },
             );
 

@@ -24,7 +24,6 @@ export declare const I18n: {
         ucif_appName_desc: string;
         ucif_appPath_desc: string;
         ucif_appsPath_desc: string;
-        ucif_depsMapping_desc: string;
         ucif_initialCommit_desc: string;
         ucif_monkeyTestingTimeoutInMs_desc: string;
         ucif_outPath_desc: string;

@@ -12,13 +12,10 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 import { inject, injectable } from 'inversify';
 import { AppSrcBrowser } from '../../../../app/index.js';
-import { THostPort, TString, TUIntDuration, } from '../../../../dt/index.js';
+import { THostPort, TUIntDuration, } from '../../../../dt/index.js';
 import { EverybodyUCPolicy, } from '../../../../uc/index.js';
 import { AppInputFieldsDef } from '../lib/io.js';
 import { Manifest } from '../manifest.js';
-const DEP_MAPPING_SEP = '::';
-class TDepMapping extends TString {
-}
 let GenerateAppsTestsClientMain = class GenerateAppsTestsClientMain {
     appSrcBrowser;
     appTestSuiteEmitter;
@@ -30,20 +27,16 @@ let GenerateAppsTestsClientMain = class GenerateAppsTestsClientMain {
     }
     async exec({ uc, }) {
         const appsPath = uc.reqVal0('appsPath');
-        const depsMapping = uc.rValArr('depsMapping');
         const monkeyTestingTimeoutInMs = uc.reqVal0('monkeyTestingTimeoutInMs');
         const serverPortRangeStart = uc.reqVal0('serverPortRangeStart');
         const { apps } = await this.appSrcBrowser.exec({
             appsPath,
         });
-        // Keeping it simple without any defensive programming. Be responsible !
-        const depsMappingParsed = new Map((depsMapping || []).map((dm) => dm.split(DEP_MAPPING_SEP)));
         let idx = 0;
         for await (const [appPath] of apps) {
             this.logger.info('Emitting test suite for app : %s', appPath);
             await this.appTestSuiteEmitter.exec({
                 appPath,
-                depsMapping: depsMappingParsed,
                 idx,
                 monkeyTestingTimeoutInMs,
                 serverPortRangeStart,
@@ -69,15 +62,6 @@ export const GenerateAppsTestsUCD = {
         i: {
             fields: {
                 ...AppInputFieldsDef,
-                depsMapping: {
-                    cardinality: {
-                        max: 20, // A totally arbitrary number
-                        min: 0,
-                    },
-                    type: new TDepMapping().setExamples([
-                        `Configurator.js${DEP_MAPPING_SEP}Configurator`,
-                    ]),
-                },
                 monkeyTestingTimeoutInMs: {
                     cardinality: {
                         min: 0,

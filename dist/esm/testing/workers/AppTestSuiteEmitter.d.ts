@@ -9,7 +9,6 @@ export type AppTestSnapshot = {
 };
 export interface Input {
     appPath: FilePath;
-    depsMapping?: Map<string, string>;
     idx: NumIndex;
     monkeyTestingTimeoutInMs: UIntDuration;
     serverPortRangeStart: HostPort;
