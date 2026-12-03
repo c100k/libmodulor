@@ -9,9 +9,14 @@ import {
     bindCommon,
     bindProduct,
     CONTAINER_OPTS,
+    type ShellCommandExecutor,
     updateSettings,
 } from '${LIB_NAME}';
-import { bindNodeCLI, bindNodeCore } from '${LIB_NAME}/node';
+import {
+    bindNodeCLI,
+    bindNodeCore,
+    NodeSpawnShellCommandExecutor,
+} from '${LIB_NAME}/node';
 
 ${COMMON_CONTAINER_IMPORTS}
 
@@ -22,6 +27,10 @@ updateSettings<S>(container, settings);
 bindNodeCore(container);
 bindNodeCLI(container);
 bindProduct(container, Manifest, I18n);
+
+(await container.rebind<ShellCommandExecutor>('ShellCommandExecutor')).to(
+    NodeSpawnShellCommandExecutor,
+);
 
 export default container;
 `;
@@ -173,9 +182,14 @@ export default container;
 `;
 const NODE_MCP_SERVER_STDIO_CONTAINER_TS = `import { Container } from 'inversify';
 import {
+    type AuthDataStore,
     bindCommon,
     bindProduct,
     CONTAINER_OPTS,
+    InMemoryAuthDataStore,
+    type JWTManager,
+    MixedServerClientManager,
+    type ServerClientManager,
     type ServerManager,
     type UCClientConfirmManager,
     updateSettings,
@@ -185,6 +199,7 @@ import {
     MCPStdioUCClientConfirmManager,
     NodeMCPStdioServerManager,
 } from '${LIB_NAME}/node-mcp';
+import { JoseJWTManager } from '${LIB_NAME}/std-jwt-manager-jose';
 
 ${COMMON_CONTAINER_IMPORTS}
 
@@ -199,7 +214,15 @@ bindProduct(container, Manifest, I18n);
     MCPStdioUCClientConfirmManager,
 );
 
+container
+    .bind<AuthDataStore>('AuthDataStore')
+    .to(InMemoryAuthDataStore)
+    .inSingletonScope();
+container.bind<JWTManager>('JWTManager').to(JoseJWTManager);
 container.bind<ServerManager>('ServerManager').to(NodeMCPStdioServerManager);
+container
+    .rebindSync<ServerClientManager>('ServerClientManager')
+    .to(MixedServerClientManager);
 
 export default container;
 `;
