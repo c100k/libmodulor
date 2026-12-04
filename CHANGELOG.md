@@ -1,6 +1,34 @@
 # CHANGELOG
 
-## v0.37.0 (unreleased)
+## v0.37.0 (2026-12-04)
+
+### 🚀 Features
+
+- **DT**: Introduce dynamic options via `setOptions([], { fromUC: { ucd, map } })` : the options of a field are loaded by executing another use case (with a `useOptions` hook in the React targets)
+- **DT**: Introduce `isLimitedToOptions()`, so form fields restricted to options (e.g. selects) don't display the help related to constraints
+- **Helper**: Add new commands : `AddLanguage`, `DeleteUC`, `InspectUC`, `ListApps`, `ListProducts`, `ListUCs`, `RegisterApp`, `RegisterUC`, `RenameUC` and `SetI18n`
+- **Testing**: Enhance app checks : the manifest name must match the app folder name, each use case name must match its key in `ucReg`, and i18n keys must reference use cases declared in the manifest
+- **Testing**: Expose `optsAllSet` and the `OutputItemFieldIOField` type
+- **I18n**: Accept any language code in `I18nLanguageCode` (not only `de`, `en`, `es` and `fr`)
+- **Target CLI**: Show a command example in `--help`
+- **Target RN**: Improve the display of options in use case input forms
+
+### ⚠️ Breaking changes
+
+- **Testing**: Remove the `depsMapping` input of `GenerateAppsTests` (and the `depsMapping` option of the test suite emitter). Configure module resolution in your Vitest config instead if needed
+
+### 🐛 Fixes
+
+- **Target CLI**: Exit with code `1` when a command fails
+- **Target CLI**: Emit OSC 7501 sequences only when stdout is a TTY
+- **Target server**: Serve public assets with the proper content type (`.css`, `.ico`, `.json`, `.svg`, `.woff`, `.woff2`, ...)
+- **Target server**: Log the request body as JSON only once
+- **Std**: `SimpleMapI18nManager.tOrNull()` now replaces placeholders
+- **Helper**: Add missing DI bindings
+
+### 📦 Dependencies
+
+- Bump minor and patch dependencies
 
 See all the changes here : https://github.com/c100k/libmodulor/compare/v0.36.0...master
 
