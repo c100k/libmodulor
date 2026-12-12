@@ -6,7 +6,7 @@ type Input = {};
 interface Output {
     creds: ServerCredentials;
 }
-type S = Pick<ServerManagerSettings, 'server_binding_port'>;
+type S = Pick<ServerManagerSettings, 'server_binding_port' | 'server_ssl_fullchain_path' | 'server_ssl_key_path'>;
 export declare class ServerCredentialsCreator implements Configurable<S>, Worker<Input, Promise<Output>> {
     private bufferManager;
     protected logger: Logger;

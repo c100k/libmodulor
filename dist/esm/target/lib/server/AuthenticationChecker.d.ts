@@ -1,6 +1,6 @@
 import { type Factory } from 'inversify';
 import type { AppManifest } from '../../../app/index.js';
-import type { Logger, Worker } from '../../../std/index.js';
+import type { EnvironmentManager, Logger, Worker } from '../../../std/index.js';
 import { type UC, type UCAuth, type UCDef, type UCInput, type UCOPIBase, type UCPolicy } from '../../../uc/index.js';
 import { BasicAuthenticationChecker } from './BasicAuthenticationChecker.js';
 import { JWTAuthenticationChecker } from './JWTAuthenticationChecker.js';
@@ -22,9 +22,10 @@ export declare class AuthenticationChecker implements Worker<Input, Promise<Outp
     private basicAuthenticationChecker;
     private jwtAuthenticationChecker;
     private privateApiKeyAuthenticationChecker;
+    private environmentManager;
     private logger;
     private ucPolicyFactory;
-    constructor(basicAuthenticationChecker: BasicAuthenticationChecker, jwtAuthenticationChecker: JWTAuthenticationChecker, privateApiKeyAuthenticationChecker: PrivateApiKeyAuthenticationChecker, logger: Logger, ucPolicyFactory: Factory<UCPolicy>);
+    constructor(basicAuthenticationChecker: BasicAuthenticationChecker, jwtAuthenticationChecker: JWTAuthenticationChecker, privateApiKeyAuthenticationChecker: PrivateApiKeyAuthenticationChecker, environmentManager: EnvironmentManager, logger: Logger, ucPolicyFactory: Factory<UCPolicy>);
     exec<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>({ authCookie, authorizationHeader, uc, }: Input<I, OPI0, OPI1>): Promise<Output>;
 }
 export {};

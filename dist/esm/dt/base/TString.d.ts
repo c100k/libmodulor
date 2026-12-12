@@ -18,6 +18,5 @@ export declare class TString<T extends string = string, VF extends ViolationForm
     getConstraintsForHuman(): ConstraintsForHuman | null;
     getConstraints(): TStringConstraints<VF> | undefined;
     isPotentiallyLong(): boolean;
-    protected removeFormatConstraint(): void;
     validate(): Validation;
 }

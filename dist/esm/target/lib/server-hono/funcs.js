@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { logger } from 'hono/logger';
 import { secureHeaders } from 'hono/secure-headers';
@@ -89,10 +90,11 @@ export function buildHandler(appManifest, ucd, contract, serverRequestHandler, u
     };
     return handler;
 }
-export function init(corsMB, customerFacingErrorBuilder) {
+export function init(corsMB, customerFacingErrorBuilder, serverReqBodyMaxBytes) {
     const app = new Hono();
     app.use(secureHeaders());
     app.use(corsMB.exec({}));
+    app.use(bodyLimit({ maxSize: serverReqBodyMaxBytes }));
     app.use(logger());
     app.notFound((c) => {
         const error = new NotFoundError();

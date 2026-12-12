@@ -20,23 +20,27 @@ let AuthenticationChecker = class AuthenticationChecker {
     basicAuthenticationChecker;
     jwtAuthenticationChecker;
     privateApiKeyAuthenticationChecker;
+    environmentManager;
     logger;
     ucPolicyFactory;
-    constructor(basicAuthenticationChecker, jwtAuthenticationChecker, privateApiKeyAuthenticationChecker, logger, ucPolicyFactory) {
+    constructor(basicAuthenticationChecker, jwtAuthenticationChecker, privateApiKeyAuthenticationChecker, environmentManager, logger, ucPolicyFactory) {
         this.basicAuthenticationChecker = basicAuthenticationChecker;
         this.jwtAuthenticationChecker = jwtAuthenticationChecker;
         this.privateApiKeyAuthenticationChecker = privateApiKeyAuthenticationChecker;
+        this.environmentManager = environmentManager;
         this.logger = logger;
         this.ucPolicyFactory = ucPolicyFactory;
     }
     async exec({ authCookie, authorizationHeader, uc, }) {
         const { lifecycle: { server }, sec, } = uc.def;
         const authType = sec?.authType ?? DEFAULT_UC_SEC_AT;
-        this.logger.trace('Checking auth', {
-            authCookie,
-            authorizationHeader,
-            authType,
-        });
+        this.logger.trace('Checking auth', this.environmentManager.isProd()
+            ? {
+                authType,
+                hasAuthCookie: authCookie !== undefined,
+                hasAuthorizationHeader: authorizationHeader !== undefined,
+            }
+            : { authCookie, authorizationHeader, authType });
         const output = {
             allowed: false, // By default it's not allowed
             auth: null,
@@ -105,10 +109,11 @@ AuthenticationChecker = __decorate([
     __param(0, inject(BasicAuthenticationChecker)),
     __param(1, inject(JWTAuthenticationChecker)),
     __param(2, inject(PrivateApiKeyAuthenticationChecker)),
-    __param(3, inject('Logger')),
-    __param(4, inject('Factory<UCPolicy>')),
+    __param(3, inject('EnvironmentManager')),
+    __param(4, inject('Logger')),
+    __param(5, inject('Factory<UCPolicy>')),
     __metadata("design:paramtypes", [BasicAuthenticationChecker,
         JWTAuthenticationChecker,
-        PrivateApiKeyAuthenticationChecker, Object, Function])
+        PrivateApiKeyAuthenticationChecker, Object, Object, Function])
 ], AuthenticationChecker);
 export { AuthenticationChecker };

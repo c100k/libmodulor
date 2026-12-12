@@ -27,6 +27,7 @@ export const TARGET_DEFAULT_SERVER_MANAGER_SETTINGS = {
     server_public_api_key_entries: [unsafeDefaultSetting()],
     server_public_api_key_header_name: 'X-API-Key',
     server_public_url: 'http://localhost:7443',
+    server_req_body_max_bytes: 10 * 1024 * 1024,
     server_ssl_fullchain_path: null,
     server_ssl_key_path: null,
     server_static_dir_path: null,

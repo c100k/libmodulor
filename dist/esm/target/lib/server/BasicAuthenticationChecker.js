@@ -11,13 +11,15 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
-import { capitalize } from '../../../utils/index.js';
+import { capitalize, safeEqual } from '../../../utils/index.js';
 let BasicAuthenticationChecker = class BasicAuthenticationChecker {
     bufferManager;
+    environmentManager;
     logger;
     settingsManager;
-    constructor(bufferManager, logger, settingsManager) {
+    constructor(bufferManager, environmentManager, logger, settingsManager) {
         this.bufferManager = bufferManager;
+        this.environmentManager = environmentManager;
         this.logger = logger;
         this.settingsManager = settingsManager;
     }
@@ -31,18 +33,25 @@ let BasicAuthenticationChecker = class BasicAuthenticationChecker {
         if (!basicAuth) {
             return null;
         }
-        const [username, password] = this.bufferManager
-            .decodeBase64(basicAuth)
-            .split(':');
-        this.logger.trace('Credentials', { password, username });
+        const decoded = this.bufferManager.decodeBase64(basicAuth);
+        const sepIdx = decoded.indexOf(':');
+        const username = sepIdx >= 0 ? decoded.slice(0, sepIdx) : decoded;
+        const password = sepIdx >= 0 ? decoded.slice(sepIdx + 1) : '';
+        this.logger.trace('Credentials', this.environmentManager.isProd()
+            ? { username }
+            : { password, username });
         if (!username || !password) {
             return null;
         }
-        const realPassword = this.s().server_basic_auth_entries[username];
+        const entries = this.s().server_basic_auth_entries;
+        if (!Object.hasOwn(entries, username)) {
+            return null;
+        }
+        const realPassword = entries[username];
         if (!realPassword) {
             return null;
         }
-        const passwordsMatch = password === realPassword;
+        const passwordsMatch = safeEqual(password, realPassword);
         if (!passwordsMatch) {
             return null;
         }
@@ -63,8 +72,9 @@ let BasicAuthenticationChecker = class BasicAuthenticationChecker {
 BasicAuthenticationChecker = __decorate([
     injectable(),
     __param(0, inject('BufferManager')),
-    __param(1, inject('Logger')),
-    __param(2, inject('SettingsManager')),
-    __metadata("design:paramtypes", [Object, Object, Object])
+    __param(1, inject('EnvironmentManager')),
+    __param(2, inject('Logger')),
+    __param(3, inject('SettingsManager')),
+    __metadata("design:paramtypes", [Object, Object, Object, Object])
 ], BasicAuthenticationChecker);
 export { BasicAuthenticationChecker };

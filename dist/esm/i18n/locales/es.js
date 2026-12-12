@@ -9,6 +9,7 @@ export const I18nES = {
     dt_YesNo_N_label: 'No',
     dt_YesNo_Y_desc: '',
     dt_YesNo_Y_label: 'Sí',
+    err_body_too_large: 'Solicitud demasiado grande',
     err_forbidden: 'Prohibido',
     err_illegal_argument: 'Inválido',
     err_invalid_file: 'Archivo no válido',

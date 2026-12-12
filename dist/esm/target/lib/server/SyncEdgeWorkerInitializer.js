@@ -11,20 +11,26 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
+import { checkSettings, } from '../../../std/index.js';
 import { ucTransportContract, } from '../../../uc/index.js';
 import { shouldMountUC } from './funcs.js';
 let SyncEdgeWorkerInitializer = class SyncEdgeWorkerInitializer {
+    environmentManager;
     i18nManager;
     jobManager;
     logger;
     serverManager;
-    constructor(i18nManager, jobManager, logger, serverManager) {
+    settings;
+    constructor(environmentManager, i18nManager, jobManager, logger, serverManager, settings) {
+        this.environmentManager = environmentManager;
         this.i18nManager = i18nManager;
         this.jobManager = jobManager;
         this.logger = logger;
         this.serverManager = serverManager;
+        this.settings = settings;
     }
     exec({ autoMountUCs = true, ucs }) {
+        checkSettings(this.settings, this.environmentManager.isProd());
         this.logger.info('Initializing i18n manager');
         this.i18nManager.initSync();
         // Not available as a sync method yet
@@ -67,10 +73,12 @@ let SyncEdgeWorkerInitializer = class SyncEdgeWorkerInitializer {
 };
 SyncEdgeWorkerInitializer = __decorate([
     injectable(),
-    __param(0, inject('I18nManager')),
-    __param(1, inject('JobManager')),
-    __param(2, inject('Logger')),
-    __param(3, inject('ServerManager')),
-    __metadata("design:paramtypes", [Object, Object, Object, Object])
+    __param(0, inject('EnvironmentManager')),
+    __param(1, inject('I18nManager')),
+    __param(2, inject('JobManager')),
+    __param(3, inject('Logger')),
+    __param(4, inject('ServerManager')),
+    __param(5, inject('Settings')),
+    __metadata("design:paramtypes", [Object, Object, Object, Object, Object, Object])
 ], SyncEdgeWorkerInitializer);
 export { SyncEdgeWorkerInitializer };

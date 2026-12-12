@@ -13,10 +13,13 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 import { inject, injectable } from 'inversify';
 import { UnauthorizedError } from '../../../error/index.js';
 import { DEFAULT_UC_SEC_PAKCT, } from '../../../uc/index.js';
+import { safeEqual } from '../../../utils/index.js';
 let PublicApiKeyChecker = class PublicApiKeyChecker {
+    environmentManager;
     logger;
     settingsManager;
-    constructor(logger, settingsManager) {
+    constructor(environmentManager, logger, settingsManager) {
+        this.environmentManager = environmentManager;
         this.logger = logger;
         this.settingsManager = settingsManager;
     }
@@ -26,7 +29,9 @@ let PublicApiKeyChecker = class PublicApiKeyChecker {
         };
     }
     async exec({ checkType = DEFAULT_UC_SEC_PAKCT, value, }) {
-        this.logger.trace('Checking apiKey', { checkType, value });
+        this.logger.trace('Checking apiKey', this.environmentManager.isProd()
+            ? { checkType }
+            : { checkType, value });
         let allowed = false; // By default it's not allowed
         switch (checkType) {
             case 'off':
@@ -34,8 +39,7 @@ let PublicApiKeyChecker = class PublicApiKeyChecker {
                 break;
             case 'on':
                 if (value && !Array.isArray(value)) {
-                    const exists = this.s().server_public_api_key_entries.find((key) => key === value);
-                    allowed = exists !== undefined;
+                    allowed = this.s().server_public_api_key_entries.reduce((acc, key) => safeEqual(key, value) || acc, false);
                 }
                 break;
             default:
@@ -48,8 +52,9 @@ let PublicApiKeyChecker = class PublicApiKeyChecker {
 };
 PublicApiKeyChecker = __decorate([
     injectable(),
-    __param(0, inject('Logger')),
-    __param(1, inject('SettingsManager')),
-    __metadata("design:paramtypes", [Object, Object])
+    __param(0, inject('EnvironmentManager')),
+    __param(1, inject('Logger')),
+    __param(2, inject('SettingsManager')),
+    __metadata("design:paramtypes", [Object, Object, Object])
 ], PublicApiKeyChecker);
 export { PublicApiKeyChecker };

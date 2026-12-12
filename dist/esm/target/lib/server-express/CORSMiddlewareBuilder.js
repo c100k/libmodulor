@@ -33,12 +33,11 @@ let CORSMiddlewareBuilder = class CORSMiddlewareBuilder {
                 this.s().server_public_api_key_header_name,
             ]));
             res.header('Access-Control-Allow-Methods', this.fmt(this.s().server_cors_methods));
+            res.vary('Origin');
             const { origin } = req.headers;
-            if (origin) {
-                const electedOrigin = this.s().server_cors_origins.find((o) => o.startsWith(origin));
-                if (electedOrigin) {
-                    res.header('Access-Control-Allow-Origin', electedOrigin);
-                }
+            if (origin &&
+                this.s().server_cors_origins.includes(origin)) {
+                res.header('Access-Control-Allow-Origin', origin);
             }
             next();
         };

@@ -1,5 +1,5 @@
 import type { AppManifest } from '../../../app/index.js';
-import type { ApiKey, DirPath, FilePath, HostPort, HTTPMethod, Password, URL, URLPath, Username } from '../../../dt/index.js';
+import type { ApiKey, DirPath, FilePath, HostPort, HTTPMethod, Password, UIntQuantity, URL, URLPath, Username } from '../../../dt/index.js';
 import type { ProductUCsLoaderOutput } from '../../../product/index.js';
 import type { Settings } from '../../../std/index.js';
 import type { UCDef, UCInput, UCManager, UCOPIBase, UCTransportContract } from '../../../uc/index.js';
@@ -8,12 +8,19 @@ import type { HTTPCookieSameSite, HTTPHeaderName, Initializable } from '../../..
 import type { OpenAPISpec } from '../openapi/types.js';
 import type { AuthCookieName, PublicApiKeyHeaderName } from '../shared.js';
 export interface ServerManagerAuthSettings {
+    /**
+     * The `admin` username is granted the `admin` role, any other username gets the `regular` role
+     */
     server_basic_auth_entries: Record<Username, Password>;
+    /**
+     * Every private api key is granted the `admin` role
+     */
     server_private_api_key_entries: ApiKey[];
     server_public_api_key_entries: ApiKey[];
 }
 export interface ServerManagerSettings extends ServerManagerAuthSettings, Settings {
     server_binding_host: 'localhost' | '0.0.0.0';
+    server_req_body_max_bytes: UIntQuantity;
     server_binding_port: HostPort;
     server_cookies_http_only: boolean;
     server_cookies_name_auth: AuthCookieName;

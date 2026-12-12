@@ -3,6 +3,7 @@ import type { AppManifest } from '../../../app/index.js';
 import type { FilePath, HTTPMethod, JSONString, URLPath } from '../../../dt/index.js';
 import { CustomError } from '../../../error/index.js';
 import { type UCDef, type UCInput, type UCManager, type UCOPIBase, type UCTransportContract } from '../../../uc/index.js';
+import type { ServerManagerSettings } from '../server/ServerManager.js';
 import type { ServerRequestHandler, ServerRequestHandlerReq, ServerRequestHandlerRes } from '../server/ServerRequestHandler.js';
 import type { RouteKey, Router } from './types.js';
 export type IncomingMessageEnhanced = IncomingMessage & {
@@ -13,7 +14,7 @@ export type IncomingMessageEnhanced = IncomingMessage & {
 export declare function assertIncomingMessageEnhanced(req: IncomingMessage): asserts req is IncomingMessageEnhanced;
 export declare function buildHandler<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(appManifest: AppManifest, ucd: UCDef<I, OPI0, OPI1>, contract: UCTransportContract, serverRequestHandler: ServerRequestHandler, ucManager: UCManager): RequestListener;
 export declare function buildRes(res: object | string | CustomError): JSONString;
-export declare function enhanceIncomingMessage(req: IncomingMessage): Promise<void>;
+export declare function enhanceIncomingMessage(req: IncomingMessage, serverReqBodyMaxBytes: ServerManagerSettings['server_req_body_max_bytes']): Promise<void>;
 export declare function init(): void;
 export declare function mountHandler(contract: UCTransportContract, router: Router, handler: RequestListener): void;
 export declare function mountStaticDir(dirPath: FilePath, router: Router): Promise<void>;

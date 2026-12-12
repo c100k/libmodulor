@@ -25,17 +25,24 @@ let MCPHTTPNodeCoreProtocolRequestHandlerBuilder = class MCPHTTPNodeCoreProtocol
     productManifest;
     serverRequestChecker;
     serverRequestHandler;
+    settingsManager;
     wordingManager;
-    constructor(logger, productManifest, serverRequestChecker, serverRequestHandler, wordingManager) {
+    constructor(logger, productManifest, serverRequestChecker, serverRequestHandler, settingsManager, wordingManager) {
         this.logger = logger;
         this.productManifest = productManifest;
         this.serverRequestChecker = serverRequestChecker;
         this.serverRequestHandler = serverRequestHandler;
+        this.settingsManager = settingsManager;
         this.wordingManager = wordingManager;
+    }
+    s() {
+        return {
+            server_req_body_max_bytes: this.settingsManager.get()('server_req_body_max_bytes'),
+        };
     }
     exec({ ucs, ucManager, }) {
         return async (req, res) => {
-            await enhanceIncomingMessage(req);
+            await enhanceIncomingMessage(req, this.s().server_req_body_max_bytes);
             assertIncomingMessageEnhanced(req);
             const { status } = await this.serverRequestChecker.exec({
                 req: toReq(req),
@@ -95,9 +102,9 @@ MCPHTTPNodeCoreProtocolRequestHandlerBuilder = __decorate([
     __param(1, inject('ProductManifest')),
     __param(2, inject(MCPServerRequestChecker)),
     __param(3, inject(MCPServerRequestHandler)),
-    __param(4, inject(WordingManager)),
+    __param(4, inject('SettingsManager')),
+    __param(5, inject(WordingManager)),
     __metadata("design:paramtypes", [Object, Object, MCPServerRequestChecker,
-        MCPServerRequestHandler,
-        WordingManager])
+        MCPServerRequestHandler, Object, WordingManager])
 ], MCPHTTPNodeCoreProtocolRequestHandlerBuilder);
 export { MCPHTTPNodeCoreProtocolRequestHandlerBuilder };

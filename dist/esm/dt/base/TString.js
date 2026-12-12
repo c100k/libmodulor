@@ -41,12 +41,6 @@ export class TString extends TBase {
     isPotentiallyLong() {
         return false;
     }
-    removeFormatConstraint() {
-        if (!this.constraints?.format) {
-            return;
-        }
-        this.constraints.format = undefined;
-    }
     validate() {
         const validation = super.validate();
         if (!validation.isOK()) {

@@ -8,12 +8,12 @@ import type { MCPHTTPRequestHandlerBuilder } from '../lib/mcp-server/http/MCPHTT
 import type { OpenAPISpec } from '../lib/openapi/types.js';
 import { CustomerFacingErrorBuilder } from '../lib/server/CustomerFacingErrorBuilder.js';
 import { EntrypointsBuilder } from '../lib/server/EntrypointsBuilder.js';
-import type { ServerManager } from '../lib/server/ServerManager.js';
+import type { ServerManager, ServerManagerSettings } from '../lib/server/ServerManager.js';
 import { ServerRequestHandler } from '../lib/server/ServerRequestHandler.js';
 import { ServerSSLCertLoader } from '../lib/server/ServerSSLCertLoader.js';
 import { CORSMiddlewareBuilder } from '../lib/server-hono/CORSMiddlewareBuilder.js';
 import type { ListenSettings, Server, StopSettings } from '../lib/server-node/types.js';
-type S = ListenSettings & StopSettings;
+type S = ListenSettings & Pick<ServerManagerSettings, 'server_req_body_max_bytes'> & StopSettings;
 export declare class NodeHonoServerManager implements Configurable<S>, ServerManager {
     private corsMiddlewareBuilder;
     private customerFacingErrorBuilder;

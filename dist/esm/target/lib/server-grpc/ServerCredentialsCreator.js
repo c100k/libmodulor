@@ -27,12 +27,16 @@ let ServerCredentialsCreator = class ServerCredentialsCreator {
     s() {
         return {
             server_binding_port: this.settingsManager.get()('server_binding_port'),
+            server_ssl_fullchain_path: this.settingsManager.get()('server_ssl_fullchain_path'),
+            server_ssl_key_path: this.settingsManager.get()('server_ssl_key_path'),
         };
     }
     async exec(_input) {
         const port = this.s().server_binding_port;
+        const hasSSL = !!this.s().server_ssl_fullchain_path ||
+            !!this.s().server_ssl_key_path;
         let creds;
-        if (port !== 443) {
+        if (port !== 443 && !hasSSL) {
             this.logger.info('Creating insecure creds', { port });
             creds = ServerCredentials.createInsecure();
         }

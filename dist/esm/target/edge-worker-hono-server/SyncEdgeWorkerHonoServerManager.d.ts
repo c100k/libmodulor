@@ -6,13 +6,13 @@ import type { Configurable, SettingsManager } from '../../std/index.js';
 import type { UCDataStore, UCDef, UCInput, UCManager, UCOPIBase, UCTransportContract } from '../../uc/index.js';
 import type { OpenAPISpec } from '../lib/openapi/types.js';
 import { CustomerFacingErrorBuilder } from '../lib/server/CustomerFacingErrorBuilder.js';
-import type { ServerManager } from '../lib/server/ServerManager.js';
+import type { ServerManager, ServerManagerSettings } from '../lib/server/ServerManager.js';
 import { ServerRequestHandler } from '../lib/server/ServerRequestHandler.js';
 import { CORSMiddlewareBuilder } from '../lib/server-hono/CORSMiddlewareBuilder.js';
 export interface SyncEdgeWorkerHonoServerManagerSettings {
     sewhsm_bindings_uc_data_store: string | null;
 }
-type S = SyncEdgeWorkerHonoServerManagerSettings;
+type S = SyncEdgeWorkerHonoServerManagerSettings & Pick<ServerManagerSettings, 'server_req_body_max_bytes'>;
 export declare class SyncEdgeWorkerHonoServerManager implements Configurable<S>, ServerManager {
     private corsMiddlewareBuilder;
     private customerFacingErrorBuilder;
@@ -22,7 +22,7 @@ export declare class SyncEdgeWorkerHonoServerManager implements Configurable<S>,
     private ucManager;
     protected hono: Hono;
     constructor(corsMiddlewareBuilder: CORSMiddlewareBuilder, customerFacingErrorBuilder: CustomerFacingErrorBuilder, serverRequestHandler: ServerRequestHandler, settingsManager: SettingsManager<S>, ucDataStore: UCDataStore, ucManager: UCManager);
-    s(): SyncEdgeWorkerHonoServerManagerSettings;
+    s(): S;
     overrideUCManager(ucManager: UCManager): void;
     init(): Promise<void>;
     initSync(): void;

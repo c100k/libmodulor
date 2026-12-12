@@ -52,6 +52,7 @@ let NodeCoreHTTPServerManager = class NodeCoreHTTPServerManager {
             logger_level: this.settingsManager.get()('logger_level'),
             server_binding_host: this.settingsManager.get()('server_binding_host'),
             server_binding_port: this.settingsManager.get()('server_binding_port'),
+            server_req_body_max_bytes: this.settingsManager.get()('server_req_body_max_bytes'),
             server_stop_mode: this.settingsManager.get()('server_stop_mode'),
             server_tmp_path: this.settingsManager.get()('server_tmp_path'),
         };
@@ -101,7 +102,7 @@ let NodeCoreHTTPServerManager = class NodeCoreHTTPServerManager {
     mainListener() {
         return async (req, res) => {
             try {
-                await enhanceIncomingMessage(req);
+                await enhanceIncomingMessage(req, this.s().server_req_body_max_bytes);
                 assertIncomingMessageEnhanced(req);
                 const method = req.method;
                 const path = req.fullURL?.pathname;
@@ -122,7 +123,7 @@ let NodeCoreHTTPServerManager = class NodeCoreHTTPServerManager {
                     req.bodyRaw) {
                     JSON.parse(req.bodyRaw);
                 }
-                route(req, res);
+                await route(req, res);
             }
             catch (err) {
                 const { error } = this.customerFacingErrorBuilder.exec({

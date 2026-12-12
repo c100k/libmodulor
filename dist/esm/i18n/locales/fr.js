@@ -9,6 +9,7 @@ export const I18nFR = {
     dt_YesNo_N_label: 'Non',
     dt_YesNo_Y_desc: '',
     dt_YesNo_Y_label: 'Oui',
+    err_body_too_large: 'Requête trop volumineuse',
     err_forbidden: 'Interdit',
     err_illegal_argument: 'Invalide',
     err_invalid_file: 'Fichier invalide',

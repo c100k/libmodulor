@@ -14,7 +14,7 @@ import { CORSMiddlewareBuilder } from '../lib/server-express/CORSMiddlewareBuild
 import { HelmetMiddlewareBuilder } from '../lib/server-express/HelmetMiddlewareBuilder.js';
 import { NodeHTTPServerCreator } from '../lib/server-node/NodeHTTPServerCreator.js';
 import type { ListenSettings, Server, StopSettings } from '../lib/server-node/types.js';
-type S = ListenSettings & Pick<LoggerSettings, 'logger_level'> & Pick<ServerManagerSettings, 'server_tmp_path'> & StopSettings;
+type S = ListenSettings & Pick<LoggerSettings, 'logger_level'> & Pick<ServerManagerSettings, 'server_req_body_max_bytes' | 'server_tmp_path'> & StopSettings;
 export declare class NodeExpressServerManager implements Configurable<S>, ServerManager {
     private corsMiddlewareBuilder;
     private customerFacingErrorBuilder;

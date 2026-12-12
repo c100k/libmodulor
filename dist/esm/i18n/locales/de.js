@@ -9,6 +9,7 @@ export const I18nDE = {
     dt_YesNo_N_label: 'Nein',
     dt_YesNo_Y_desc: '',
     dt_YesNo_Y_label: 'Ja',
+    err_body_too_large: 'Anfrage zu groß',
     err_forbidden: 'Verboten',
     err_illegal_argument: 'Ungültig',
     err_invalid_file: 'Ungültige Datei',

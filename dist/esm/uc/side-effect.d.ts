@@ -11,6 +11,9 @@ export declare const UCOutputSideEffectType: {
      * Indeed, in most servers, once you redirect, you cannot do more with the `req`/`res` (e.g. on `express`).
      *
      * It expects a field `redirect: URL` in `output.parts._0.items[0]`.
+     *
+     * WARNING : The redirect is performed as is. Never set `redirect` from unvalidated user input (e.g. a `?next=` param)
+     * without checking it against the destinations you trust, otherwise it becomes an open redirect.
      */
     readonly REDIRECT: "REDIRECT";
     /**

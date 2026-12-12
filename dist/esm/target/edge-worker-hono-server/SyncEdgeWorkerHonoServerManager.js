@@ -34,6 +34,7 @@ let SyncEdgeWorkerHonoServerManager = class SyncEdgeWorkerHonoServerManager {
     }
     s() {
         return {
+            server_req_body_max_bytes: this.settingsManager.get()('server_req_body_max_bytes'),
             sewhsm_bindings_uc_data_store: this.settingsManager.get()('sewhsm_bindings_uc_data_store'),
         };
     }
@@ -44,7 +45,7 @@ let SyncEdgeWorkerHonoServerManager = class SyncEdgeWorkerHonoServerManager {
         throw new NotCallableError('init', 'initSync', 'sync-only');
     }
     initSync() {
-        this.hono = init(this.corsMiddlewareBuilder, this.customerFacingErrorBuilder);
+        this.hono = init(this.corsMiddlewareBuilder, this.customerFacingErrorBuilder, this.s().server_req_body_max_bytes);
     }
     async mount(_appManifest, _ucd, _contract) {
         throw new NotCallableError('mount', 'mountSync', 'sync-only');

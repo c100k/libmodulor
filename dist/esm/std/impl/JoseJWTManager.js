@@ -37,15 +37,28 @@ let JoseJWTManager = class JoseJWTManager {
         try {
             const { alg } = decodeProtectedHeader(value);
             assertIsDefined(alg, 'alg');
-            const secret = opts?.secret || this.s().jwt_manager_secret;
-            if (alg.startsWith('HS')) {
-                return (await jwtVerify(value, new TextEncoder().encode(secret))).payload;
+            if (opts?.spki) {
+                if (!alg.startsWith('RS')) {
+                    throw new UnauthorizedError();
+                }
+                const publicKey = await importSPKI(opts.spki, alg);
+                return (await jwtVerify(value, publicKey, { algorithms: [alg] })).payload;
             }
-            if (alg.startsWith('RS')) {
-                assertIsDefined(opts?.spki, 'opts.spki');
-                const publicKey = await importSPKI(opts?.spki, alg);
-                return (await jwtVerify(value, publicKey)).payload;
+            if (opts?.secret) {
+                if (!alg.startsWith('HS')) {
+                    throw new UnauthorizedError();
+                }
+                return (await jwtVerify(value, new TextEncoder().encode(opts.secret), { algorithms: [alg] })).payload;
             }
+            if (alg !== this.s().jwt_manager_algorithm ||
+                !alg.startsWith('HS')) {
+                throw new UnauthorizedError();
+            }
+            return (await jwtVerify(value, new TextEncoder().encode(this.s().jwt_manager_secret), {
+                algorithms: [this.s().jwt_manager_algorithm],
+                audience: this.s().jwt_manager_audience,
+                issuer: this.s().jwt_manager_issuer,
+            })).payload;
         }
         catch (err) {
             if (err instanceof JWSSignatureVerificationFailed) {

@@ -24,6 +24,7 @@ export { defaultStreamOnClose } from './streams/funcs.js';
 export type { StreamConfig, StreamOnClose, StreamOnData, StreamOnDone, } from './streams/types.js';
 export { capitalize, isCapitalized } from './strings/capitalize.js';
 export { humanize } from './strings/humanize.js';
+export { safeEqual } from './strings/safeEqual.js';
 export { truncate } from './strings/truncate.js';
 export { fmtBold, fmtCommand, fmtPadEndFor, fmtSection, } from './terminal/fmt.js';
 export { type OSC7501Input, osc7501_isBase64able, } from './terminal/osc-7501.js';

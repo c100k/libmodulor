@@ -13,7 +13,7 @@ import { ServerRequestHandler } from '../lib/server/ServerRequestHandler.js';
 import { NodeHTTPServerCreator } from '../lib/server-node/NodeHTTPServerCreator.js';
 import type { ListenSettings, Server, StopSettings } from '../lib/server-node/types.js';
 import type { Router } from '../lib/server-node-core/types.js';
-type S = ListenSettings & Pick<LoggerSettings, 'logger_level'> & Pick<ServerManagerSettings, 'server_tmp_path'> & StopSettings;
+type S = ListenSettings & Pick<LoggerSettings, 'logger_level'> & Pick<ServerManagerSettings, 'server_req_body_max_bytes' | 'server_tmp_path'> & StopSettings;
 /**
  * This server must not be used in production.
  * It's not fully safe.

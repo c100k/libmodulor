@@ -50,6 +50,7 @@ let NodeHonoServerManager = class NodeHonoServerManager {
         return {
             server_binding_host: this.settingsManager.get()('server_binding_host'),
             server_binding_port: this.settingsManager.get()('server_binding_port'),
+            server_req_body_max_bytes: this.settingsManager.get()('server_req_body_max_bytes'),
             server_stop_mode: this.settingsManager.get()('server_stop_mode'),
         };
     }
@@ -57,7 +58,7 @@ let NodeHonoServerManager = class NodeHonoServerManager {
         this.ucManager = ucManager;
     }
     async init() {
-        this.hono = init(this.corsMiddlewareBuilder, this.customerFacingErrorBuilder);
+        this.hono = init(this.corsMiddlewareBuilder, this.customerFacingErrorBuilder, this.s().server_req_body_max_bytes);
         await this.createServer();
     }
     initSync() {

@@ -33,7 +33,7 @@ let CORSMiddlewareBuilder = class CORSMiddlewareBuilder {
                 this.s().server_public_api_key_header_name,
             ],
             allowMethods: this.s().server_cors_methods,
-            credentials: true,
+            credentials: this.s().server_cors_credentials,
             origin: this.s().server_cors_origins,
         });
     }

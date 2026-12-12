@@ -73,13 +73,15 @@ export function buildHandler(appManifest, ucd, contract, serverRequestHandler, u
     };
     return handler;
 }
-export function init(corsMB, helmetMB, loggerLevel, serverTmpPath) {
+export function init(corsMB, helmetMB, loggerLevel, serverReqBodyMaxBytes, serverTmpPath) {
     const app = express();
     app.use(helmetMB.exec({}));
     app.use(corsMB.exec({}));
     app.use(fileUpload({
+        abortOnLimit: true,
         createParentPath: false,
         debug: loggerLevel === 'trace',
+        limits: { fileSize: serverReqBodyMaxBytes },
         tempFileDir: serverTmpPath,
         useTempFiles: false,
     }));

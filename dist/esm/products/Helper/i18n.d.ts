@@ -141,6 +141,7 @@ export declare const I18n: {
         uc_i_submit_changing: string;
         uc_i_submit_initializing: string;
         uc_i_submit_submitting: string;
+        err_body_too_large: string;
         err_unreachable: string;
         res_200: string;
         res_204: string;

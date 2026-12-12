@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { CustomError } from '../../../error/index.js';
+import { CustomError, IllegalArgumentError } from '../../../error/index.js';
 import { ucTransportType, } from '../../../uc/index.js';
 import { defaultStreamOnClose, fmtSingleDataMsg, fmtSSEError, isError, SSE_HEADERS, } from '../../../utils/index.js';
 import { DEFAULT_RES_HEADERS } from './consts.js';
@@ -88,9 +88,15 @@ export function buildRes(res) {
     }
     return JSON.stringify(res);
 }
-export async function enhanceIncomingMessage(req) {
+export async function enhanceIncomingMessage(req, serverReqBodyMaxBytes) {
     const chunks = [];
+    let size = 0;
     for await (const chunk of req) {
+        size += chunk.length;
+        if (size > serverReqBodyMaxBytes) {
+            req.destroy();
+            throw new IllegalArgumentError('err_body_too_large');
+        }
         chunks.push(Buffer.from(chunk));
     }
     req.bodyRaw =
@@ -129,7 +135,7 @@ export async function mountStaticDir(dirPath, router) {
     for (const f of publicFiles) {
         const handler = async (_req, res) => {
             const ext = f.slice(f.lastIndexOf('.'));
-            const contentType = PUBLIC_FILE_CONTENT_TYPES[ext] ?? 'text/html';
+            const contentType = PUBLIC_FILE_CONTENT_TYPES[ext] ?? 'application/octet-stream';
             res.writeHead(200, {
                 ...DEFAULT_RES_HEADERS,
                 'Content-Type': contentType,
@@ -194,7 +200,10 @@ function readCookies(req) {
         if (!name) {
             continue;
         }
-        cookies[name] = decodeURIComponent(rest.join('='));
+        try {
+            cookies[name] = decodeURIComponent(rest.join('='));
+        }
+        catch { }
     }
     return cookies;
 }
@@ -247,9 +256,13 @@ async function readPublicFiles(dirPath) {
     const entries = await readdir(dirPath, {
         withFileTypes: true,
     });
-    const files = await Promise.all(entries.map((entry) => {
+    const files = await Promise.all(entries
+        .filter((entry) => !entry.name.startsWith('.'))
+        .map((entry) => {
         const fullPath = join(dirPath, entry.name);
-        return entry.isDirectory() ? readPublicFiles(fullPath) : fullPath;
+        return entry.isDirectory()
+            ? readPublicFiles(fullPath)
+            : fullPath;
     }));
     return files.flat();
 }

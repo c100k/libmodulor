@@ -34,7 +34,10 @@ let CSPDirectivesBuilder = class CSPDirectivesBuilder {
     }
     exec({ defaultDirectives }) {
         this.logger.info('Default CSP directives', defaultDirectives);
-        const directives = { ...defaultDirectives };
+        const directives = Object.fromEntries(Object.entries(defaultDirectives).map(([k, v]) => [
+            k,
+            v ? [...v] : v,
+        ]));
         if (!this.environmentManager.isProd()) {
             // In dev mode, we allow ourselves to remove this directive.
             // It is necessary when testing from an external device and accessing the server via 192.168.x.x for example

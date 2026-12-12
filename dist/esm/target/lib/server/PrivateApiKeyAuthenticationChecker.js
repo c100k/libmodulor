@@ -11,7 +11,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
-import { capitalize } from '../../../utils/index.js';
+import { capitalize, safeEqual } from '../../../utils/index.js';
 let PrivateApiKeyAuthenticationChecker = class PrivateApiKeyAuthenticationChecker {
     settingsManager;
     constructor(settingsManager) {
@@ -27,7 +27,7 @@ let PrivateApiKeyAuthenticationChecker = class PrivateApiKeyAuthenticationChecke
         if (!value) {
             return null;
         }
-        const exists = this.s().server_private_api_key_entries.find((key) => key === value);
+        const exists = this.s().server_private_api_key_entries.reduce((acc, key) => safeEqual(key, value) || acc, false);
         if (!exists) {
             return null;
         }
