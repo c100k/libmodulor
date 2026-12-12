@@ -60,7 +60,7 @@ export function buildHandler(appManifest, ucd, contract, serverRequestHandler, u
                 return;
             case 'stream': {
                 if (isError(status)) {
-                    res.write(fmtSSEError({
+                    res.end(fmtSSEError({
                         message: body.message,
                         status,
                     }));

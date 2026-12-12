@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.39.0 (unreleased)
+
+See all the changes here : https://github.com/c100k/libmodulor/compare/v0.38.0...master
+
 ## v0.38.0 (2026-12-12)
 
 ### 🔒 Security

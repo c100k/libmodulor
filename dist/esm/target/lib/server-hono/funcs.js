@@ -14,6 +14,15 @@ export function buildHandler(appManifest, ucd, contract, serverRequestHandler, u
         let execOpts;
         let stream;
         let controller;
+        const encoder = new TextEncoder();
+        let closed = false;
+        const close = () => {
+            if (closed) {
+                return;
+            }
+            controller?.close();
+            closed = true;
+        };
         switch (transportType) {
             case 'standard':
                 // Nothing to do
@@ -22,14 +31,6 @@ export function buildHandler(appManifest, ucd, contract, serverRequestHandler, u
                 stream = new ReadableStream({
                     start: (ctrl) => {
                         controller = ctrl;
-                        let closed = false;
-                        const close = () => {
-                            if (closed) {
-                                return;
-                            }
-                            ctrl.close();
-                            closed = true;
-                        };
                         let streamedOnce = false;
                         execOpts = {
                             stream: {
@@ -39,7 +40,7 @@ export function buildHandler(appManifest, ucd, contract, serverRequestHandler, u
                                     if (!output || closed) {
                                         return;
                                     }
-                                    ctrl.enqueue(fmtSingleDataMsg(output));
+                                    ctrl.enqueue(encoder.encode(fmtSingleDataMsg(output)));
                                 },
                                 onDone: async () => {
                                     close();
@@ -73,11 +74,12 @@ export function buildHandler(appManifest, ucd, contract, serverRequestHandler, u
             case 'standard':
                 return c.json(body, status);
             case 'stream': {
-                if (isError(status)) {
-                    controller?.enqueue(fmtSSEError({
+                if (isError(status) && !closed) {
+                    controller?.enqueue(encoder.encode(fmtSSEError({
                         message: body.message,
                         status,
-                    }));
+                    })));
+                    close();
                 }
                 return new Response(stream, {
                     headers: SSE_HEADERS,
