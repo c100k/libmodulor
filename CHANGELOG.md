@@ -1,6 +1,31 @@
 # CHANGELOG
 
-## v0.38.0 (unreleased)
+## v0.38.0 (2026-12-12)
+
+### 🔒 Security
+
+- Apply a security audit across **Std** (JWT, crypto) and the server targets (auth, CORS, static files, gRPC). Upgrading is recommended
+- **Target server**: Introduce the `server_req_body_max_bytes` setting (default `10 MB`) to limit the request body size
+- **Utils**: Introduce `safeEqual()` for constant-time string comparison
+
+### ⚠️ Breaking changes
+
+- **DT**: `TURL` now accepts `localhost` URLs directly in its format, so `TString.removeFormatConstraint()` was removed
+- **Std**: `NodeCryptoManager` and `WebCryptoManager` no longer take a `RandManager` in their constructor
+- **Target server**: `AuthenticationChecker`, `BasicAuthenticationChecker`, `PublicApiKeyChecker` and `SyncEdgeWorkerInitializer` now inject `EnvironmentManager` (and `Settings` for the latter). This only matters if you instantiate them manually
+
+### 🐛 Fixes
+
+- **Target server**: Ignore malformed cookies instead of failing the request
+- **Target server**: Prevent the CSP directives builder from mutating the default directives
+
+### 📦 Dependencies
+
+- Bump minor and patch dependencies (including `hono`, `jose`, `helmet`, `react-native` and `vite`)
+
+### 📖 Docs
+
+- Add a getting started guide to the README
 
 See all the changes here : https://github.com/c100k/libmodulor/compare/v0.37.0...master
 
