@@ -57,7 +57,7 @@ let TypeScriptLibSrcCodeEditor = class TypeScriptLibSrcCodeEditor {
         }
         const indent = `${this.lineIndent(src, obj.getStart())}${INDENT}`;
         const lines = entries.map(([k, v]) => `${indent}${INDENT}${this.keyText(k)}: ${typeof v === 'string' ? this.quote(v) : String(v)},`);
-        return this.insertProp(src, constName, path, key, `{\n${lines.join('\n')}\n${indent}}`);
+        return this.insertProp(src, constName, path, key, lines.length > 0 ? `{\n${lines.join('\n')}\n${indent}}` : '{}');
     }
     async insertProp(src, constName, path, key, valueText) {
         const obj = this.findObject(this.parse(src), constName, path);
