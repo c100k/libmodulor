@@ -28,6 +28,7 @@ export declare class MCPStdioRequestHandler implements Worker<Input, Promise<Out
     exec<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>({ appManifest, server, toolInput, ucd, ucManager, }: Input<I, OPI0, OPI1>): Promise<Output>;
     private auth;
     private applySideEffects;
+    private outputWithoutJWT;
     private applyClearAuthSideEffect;
     private applyRedirectSideEffect;
     private applySetAuthSideEffect;

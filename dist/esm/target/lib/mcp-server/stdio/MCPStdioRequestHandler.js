@@ -14,6 +14,7 @@ import { inject, injectable } from 'inversify';
 import { WordingManager } from '../../../../i18n/index.js';
 import { UCBuilder, UCOutputSideEffectType, ucNeedsClientConfirm, } from '../../../../uc/index.js';
 import { resAborted, resError, resObj } from '../funcs.js';
+import { JWT_STORED } from './consts.js';
 let MCPStdioRequestHandler = class MCPStdioRequestHandler {
     authDataStore;
     jwtManager;
@@ -58,7 +59,7 @@ let MCPStdioRequestHandler = class MCPStdioRequestHandler {
             }
             const ucor = await ucManager.execClient(uc);
             await this.applySideEffects(ucor);
-            return resObj(ucor.output());
+            return resObj(this.outputWithoutJWT(ucor));
         }
         catch (err) {
             return resError(err);
@@ -98,6 +99,26 @@ let MCPStdioRequestHandler = class MCPStdioRequestHandler {
                     (type);
             }
         }
+    }
+    outputWithoutJWT(ucor) {
+        const output = ucor.output();
+        const setsAuth = ucor
+            .ucd()
+            .io.o?.sideEffects?.some((se) => se.type === UCOutputSideEffectType.SET_AUTH);
+        if (!output || !setsAuth) {
+            return output;
+        }
+        const { _0 } = output.parts;
+        return {
+            ...output,
+            parts: {
+                ...output.parts,
+                _0: {
+                    ..._0,
+                    items: _0.items.map((item) => 'jwt' in item ? { ...item, jwt: JWT_STORED } : item),
+                },
+            },
+        };
     }
     async applyClearAuthSideEffect() {
         await this.authDataStore.set(null);
