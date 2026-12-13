@@ -182,26 +182,25 @@ let TypeScriptLibUCDefASTParser = class TypeScriptLibUCDefASTParser {
         }
     }
     processConstType(node, onInputType, onOPIType) {
-        let idx = 0;
-        forEachChild(node, (node2) => {
-            if (isTypeReferenceNode(node2)) {
-                forEachChild(node2, (node3) => {
-                    if (isIdentifier(node3)) {
-                        const typeName = node3.getText();
-                        const fields = this.getTypeFields(node3);
-                        if (idx === 0) {
-                            onInputType(typeName, fields);
-                        }
-                        else if (idx === 1 || idx === 2) {
-                            onOPIType(typeName, fields, (idx - 1));
-                        }
-                        else {
-                            throw new Error(ERR_UCD_TOO_MANY_GENERICS());
-                        }
-                    }
-                });
-                idx += 1;
+        node.typeArguments?.forEach((node2, idx) => {
+            if (idx > 2) {
+                throw new Error(ERR_UCD_TOO_MANY_GENERICS());
             }
+            if (!isTypeReferenceNode(node2)) {
+                return;
+            }
+            forEachChild(node2, (node3) => {
+                if (isIdentifier(node3)) {
+                    const typeName = node3.getText();
+                    const fields = this.getTypeFields(node3);
+                    if (idx === 0) {
+                        onInputType(typeName, fields);
+                    }
+                    else {
+                        onOPIType(typeName, fields, (idx - 1));
+                    }
+                }
+            });
         });
     }
     processLifecycleMain(lifecycle, node, onMainStep) {
