@@ -35,6 +35,7 @@ export * from './target/index.js';
 export * from './target/lib/cli/CLIManager.js';
 export * from './target/lib/client/AuthDataStore.js';
 export * from './target/lib/client/consts.js';
+export * from './target/lib/client/impl/FSAuthDataStore.js';
 export * from './target/lib/client/impl/InMemoryAuthDataStore.js';
 export * from './target/lib/client/impl/MixedServerClientManager.js';
 export * from './target/lib/client/ServerClientManager.js';

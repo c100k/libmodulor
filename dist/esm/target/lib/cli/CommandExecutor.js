@@ -11,18 +11,20 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 var CommandExecutor_1;
-import { inject, injectable } from 'inversify';
+import { inject, injectable, optional } from 'inversify';
 import { TFile, } from '../../../dt/index.js';
 import { WordingManager } from '../../../i18n/index.js';
 import { FSManagerItemInfoType, } from '../../../std/index.js';
-import { ucifMustBeFilledManually, ucNeedsClientConfirm, } from '../../../uc/index.js';
+import { UCOutputSideEffectType, ucifMustBeFilledManually, ucNeedsClientConfirm, } from '../../../uc/index.js';
 import { OSC7501Reporter } from './OSC7501Reporter.js';
 import { print, printError } from './renderer.js';
 let CommandExecutor = class CommandExecutor {
     static { CommandExecutor_1 = this; }
+    authDataStore;
     fsManager;
     fileMetadataManager;
     i18nManager;
+    jwtManager;
     osc7501Reporter;
     promptManager;
     ucManager;
@@ -31,10 +33,12 @@ let CommandExecutor = class CommandExecutor {
     static VERSION_FILE_NAME = 'package.json';
     static VERSION_FETCH_MAX_TRIES = 10;
     static VERSION_FETCH_START_PATH = import.meta.dirname;
-    constructor(fsManager, fileMetadataManager, i18nManager, osc7501Reporter, promptManager, ucManager, wordingManager) {
+    constructor(authDataStore, fsManager, fileMetadataManager, i18nManager, jwtManager, osc7501Reporter, promptManager, ucManager, wordingManager) {
+        this.authDataStore = authDataStore;
         this.fsManager = fsManager;
         this.fileMetadataManager = fileMetadataManager;
         this.i18nManager = i18nManager;
+        this.jwtManager = jwtManager;
         this.osc7501Reporter = osc7501Reporter;
         this.promptManager = promptManager;
         this.ucManager = ucManager;
@@ -45,6 +49,7 @@ let CommandExecutor = class CommandExecutor {
             await this.osc7501Reporter.exec({
                 state: 'working',
             });
+            uc.auth = await this.auth();
             await this.promptForSensitiveFields(uc);
             if (ucNeedsClientConfirm(uc.def)) {
                 await this.osc7501Reporter.exec({
@@ -72,6 +77,7 @@ let CommandExecutor = class CommandExecutor {
                     onDone: async () => { },
                 },
             });
+            await this.applySideEffects(ucor);
             const output = ucor.output();
             if (output) {
                 print(JSON.stringify(output));
@@ -118,6 +124,35 @@ let CommandExecutor = class CommandExecutor {
         catch (_err) {
             return CommandExecutor_1.DEFAULT_VERSION;
         }
+    }
+    async applySideEffects(ucor) {
+        for (const { type } of ucor.ucd().io.o?.sideEffects ?? []) {
+            switch (type) {
+                case UCOutputSideEffectType.CLEAR_AUTH:
+                    await this.authDataStore?.set(null);
+                    break;
+                case UCOutputSideEffectType.REDIRECT:
+                    break;
+                case UCOutputSideEffectType.SET_AUTH: {
+                    const item = ucor.canItem00()
+                        ? ucor.item00().item
+                        : undefined;
+                    if (item && 'jwt' in item && typeof item.jwt === 'string') {
+                        await this.authDataStore?.set(item.jwt);
+                    }
+                    break;
+                }
+                default:
+                    (type);
+            }
+        }
+    }
+    async auth() {
+        const jwt = await this.authDataStore?.get();
+        if (!jwt || !this.jwtManager) {
+            return null;
+        }
+        return this.jwtManager.decodeUnsafe(jwt);
     }
     async formatFilePathToFile(path) {
         let name = 'tmp-1'; // Fine if not unique because never saved as is
@@ -179,13 +214,17 @@ let CommandExecutor = class CommandExecutor {
 };
 CommandExecutor = CommandExecutor_1 = __decorate([
     injectable(),
-    __param(0, inject('FSManager')),
-    __param(1, inject('FileMetadataManager')),
-    __param(2, inject('I18nManager')),
-    __param(3, inject(OSC7501Reporter)),
-    __param(4, inject('PromptManager')),
-    __param(5, inject('UCManager')),
-    __param(6, inject(WordingManager)),
-    __metadata("design:paramtypes", [Object, Object, Object, OSC7501Reporter, Object, Object, WordingManager])
+    __param(0, inject('AuthDataStore')),
+    __param(0, optional()),
+    __param(1, inject('FSManager')),
+    __param(2, inject('FileMetadataManager')),
+    __param(3, inject('I18nManager')),
+    __param(4, inject('JWTManager')),
+    __param(4, optional()),
+    __param(5, inject(OSC7501Reporter)),
+    __param(6, inject('PromptManager')),
+    __param(7, inject('UCManager')),
+    __param(8, inject(WordingManager)),
+    __metadata("design:paramtypes", [Object, Object, Object, Object, Object, OSC7501Reporter, Object, Object, WordingManager])
 ], CommandExecutor);
 export { CommandExecutor };
