@@ -76,7 +76,7 @@ You need [Node.js](https://nodejs.org), [pnpm](https://pnpm.io) and [Bun](https:
 ### Project
 
 ```sh
-pnpx libmodulor CreateProject --projectName link-shortener
+pnpm dlx libmodulor CreateProject --projectName link-shortener
 cd link-shortener
 ```
 
