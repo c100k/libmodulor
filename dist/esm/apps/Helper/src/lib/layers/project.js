@@ -140,6 +140,8 @@ export default defineConfig({
         coverage: {
             enabled: true,
             exclude: [
+                '/**/*.css',
+                '/**/*.html',
                 '/**/*.md',
                 '/**/*.test.ts',
                 '/**/*/.gitkeep',
