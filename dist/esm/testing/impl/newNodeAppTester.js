@@ -5,7 +5,7 @@ import { STD_DEFAULT_JWT_MANAGER_SETTINGS, } from '../../std/index.js';
 import { MCPHTTPNodeCoreFakeRequestHandlerBuilder } from '../../target/lib/mcp-server/http/node-core/MCPHTTPNodeCoreFakeRequestHandlerBuilder.js';
 import { TARGET_DEFAULT_SERVER_MANAGER_SETTINGS } from '../../target/lib/server/consts.js';
 import { NodeCoreHTTPServerManager } from '../../target/node-core-http-server/NodeCoreHTTPServerManager.js';
-import { FAKE_USER_ADMIN, FAKE_USER_REGULAR } from '../../uc/index.js';
+import { FAKE_USER_ADMIN, FAKE_USER_REGULAR, } from '../../uc/index.js';
 import { CONTAINER_OPTS } from '../../utils/index.js';
 import { bindCommon, updateSettings } from '../../utils/ioc/bindCommon.js';
 import { bindNodeCore } from '../../utils/ioc/bindNodeCore.js';
@@ -57,6 +57,16 @@ export async function newNodeAppTester(serverPortRangeStart, idx, args) {
     const jwtManager = container.get('JWTManager');
     const apiKey = settings.server_private_api_key_entries[0];
     const [basicAuth] = Object.entries(settings.server_basic_auth_entries);
+    const asConfig = await configurator.authSettersConfig();
+    const jwts = {
+        admin: await jwtManager.encode(FAKE_USER_ADMIN),
+        regular: await jwtManager.encode(FAKE_USER_REGULAR),
+    };
+    for (const auth of Object.values(asConfig?.add ?? {})) {
+        if (auth) {
+            jwts[auth.role] = await jwtManager.encode(auth);
+        }
+    }
     const basic = basicAuth
         ? { password: basicAuth[1], username: basicAuth[0] }
         : undefined;
@@ -66,10 +76,7 @@ export async function newNodeAppTester(serverPortRangeStart, idx, args) {
             server_cookies_name_auth: settings.server_cookies_name_auth,
             server_dangerously_set_api_key: apiKey,
             server_dangerously_set_basic: basic,
-            server_dangerously_set_jwts: {
-                admin: await jwtManager.encode(FAKE_USER_ADMIN),
-                regular: await jwtManager.encode(FAKE_USER_REGULAR),
-            },
+            server_dangerously_set_jwts: jwts,
             server_public_api_key: settings.server_public_api_key_entries[0] || null,
             server_public_api_key_header_name: settings.server_public_api_key_header_name,
             server_public_url: `http://${settings.server_binding_host}:${settings.server_binding_port}`,
