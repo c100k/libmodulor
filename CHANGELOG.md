@@ -1,6 +1,24 @@
 # CHANGELOG
 
-## v0.39.0 (unreleased)
+## v0.39.0 (2026-12-13)
+
+### 🔒 Security
+
+- Apply a second security audit across the server targets (Express, Next.js, node-core), MCP, file uploads and the bundler plugins. Upgrading is recommended
+
+### ⚠️ Breaking changes
+
+- **Target server**: Express and Next.js reject `multipart/form-data` requests without a `Content-Length` header. Next.js also rejects JSON bodies without one
+- **UC**: `SimpleAggregateOwnershipChecker` throws when `scope` is an empty array (it used to check nothing)
+
+### 🐛 Fixes
+
+- **Target server**: Handle errors thrown by streamed use cases (Express, Hono)
+- **Target server**: Stop corrupting binary files uploaded via form-data (node-core)
+- **Target server**: Return a proper response instead of a `500` when the `Host` header is malformed (node-core)
+- **Target server**: Let `/.well-known/acme-challenge/*` through over plain HTTP on all targets, not only Express
+- **Target server**: Only strip the `Basic`, `Bearer` and `JWT` prefixes at the start of the `Authorization` header
+- **Target MCP**: Show the confirmation title and message along with the hint (they were overwritten)
 
 See all the changes here : https://github.com/c100k/libmodulor/compare/v0.38.0...master
 

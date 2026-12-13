@@ -1,7 +1,7 @@
 {
     "name": "libmodulor",
     "description": "Write a use case once in TypeScript. Get an HTTP API, a CLI, an MCP server and a UI, with validation, tests and docs generated.",
-    "version": "0.38.0",
+    "version": "0.39.0",
     "license": "LGPL-3.0",
     "author": "Chafik H'nini <chafik.hnini@gmail.com>",
     "homepage": "https://libmodulor.c100k.eu",
