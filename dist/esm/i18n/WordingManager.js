@@ -24,7 +24,10 @@ let WordingManager = class WordingManager {
         if (!isBlank(val)) {
             const tName = type.tName();
             desc = this.tOrNull(`dt_${tName}_${val}_desc`);
-            if (type.shouldTranslateOptions()) {
+            if (typeof val === 'boolean') {
+                label = this.t(`dt_YesNo_${val ? 'Y' : 'N'}_label`);
+            }
+            else if (type.shouldTranslateOptions()) {
                 label = this.t(`dt_${tName}_${val}_label`);
             }
             else {
