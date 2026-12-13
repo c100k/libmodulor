@@ -32,14 +32,14 @@ export function htmlInputDef(field, disabled, errMsg) {
         def.spec.step = fType.getStep();
     }
     else if (fType instanceof TBoolean) {
-        def.internal.checked = fType.getInitialValue() === true;
+        def.internal.checked = field.getValue() === true;
     }
     else if (fType instanceof TFile) {
         const constraints = fType.getFileConstraints();
         def.spec.accept = constraints.accept.join(',');
     }
     if (!(fType instanceof TBoolean)) {
-        def.internal.value = fType.getInitialValue()?.toString() || '';
+        def.internal.value = field.getValue()?.toString() || '';
     }
     def.spec.placeholder = ucifHint(fDef);
     def.spec.required = ucifIsMandatory(fDef);
