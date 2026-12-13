@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { UCInputOptionsLoader, } from '../../../uc/index.js';
 import { isBlank } from '../../../utils/index.js';
 import { useDIContext } from './DIContextProvider.js';
 export function useOptions(f, { onCleared, uc } = {}) {
-    const { container } = useDIContext();
+    const { container, wordingManager } = useDIContext();
     const { type } = f.def;
     const isFromUC = type.hasOptionsFromUC();
     const [err, setErr] = useState(null);
@@ -51,5 +51,9 @@ export function useOptions(f, { onCleared, uc } = {}) {
             cancelled = true;
         };
     }, [container, f, isFromUC, type, uc]);
-    return { err, loading, options };
+    const translated = useMemo(() => options?.map((o) => ({
+        ...o,
+        label: wordingManager.dtOption(type, o),
+    })), [options, type, wordingManager]);
+    return { err, loading, options: translated };
 }

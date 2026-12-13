@@ -1,4 +1,4 @@
-import type { DataType, TBase, TName } from '../dt/index.js';
+import type { DataType, Option, TBase, TName } from '../dt/index.js';
 import type { ProductWording } from '../product/index.js';
 import type { I18nManager } from '../std/index.js';
 import type { UCClientConfirmConfig, UCDef, UCExecState, UCFieldKey, UCInput, UCInputField, UCName, UCOPIBase, UCOutputPartIdx, UCOutputPartWording, UCWording } from '../uc/index.js';
@@ -24,6 +24,7 @@ export declare class WordingManager {
     constructor(i18nManager: I18nManager);
     dt<DT extends DataType>(type: TBase<DT>): UCWording;
     dtConstr<DT extends DataType>(type: TBase<DT>): string[] | null;
+    dtOption<DT extends DataType>(type: TBase<DT>, option: Option<DT>): string;
     p(): ProductWording;
     uc<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(def: UCDef<I, OPI0, OPI1>): UCWording;
     ucClientConfirm<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(def: UCDef<I, OPI0, OPI1>): UCClientConfirmConfig;

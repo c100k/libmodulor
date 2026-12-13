@@ -63,6 +63,12 @@ let WordingManager = class WordingManager {
         }
         return parts;
     }
+    dtOption(type, option) {
+        if (!type.shouldTranslateOptions()) {
+            return option.label;
+        }
+        return this.t(`dt_${type.tName()}_${option.value}_label`, option.label);
+    }
     p() {
         return {
             desc: this.tOrNull('p_desc'),
@@ -86,6 +92,10 @@ let WordingManager = class WordingManager {
         };
     }
     ucISubmit(def, state, ellipsis = '...') {
+        // Do not fall back to the use case label (e.g. when the use case has no field to fill manually).
+        // It works for the idle state ("Reactivate user") but there is no way to derive the other states from it ("Reactivating user..."),
+        // so the button would switch from a specific label to a generic one ("Saving...") while submitting.
+        // Define `uc_${name}_i_submit_${state}` for each state instead.
         const val = this.tOr(`uc_${def.metadata.name}_i_submit_${state}`, `uc_i_submit_${state}`);
         return state.endsWith('ing') ? `${val}${ellipsis}` : val;
     }
