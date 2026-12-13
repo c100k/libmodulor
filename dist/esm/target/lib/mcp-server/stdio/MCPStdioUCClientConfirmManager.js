@@ -22,9 +22,9 @@ let MCPStdioUCClientConfirmManager = class MCPStdioUCClientConfirmManager {
         const { message, title } = this.wordingManager.ucClientConfirm(ucd);
         let m = title;
         if (message) {
-            m = `\n${message}`;
+            m += `\n${message}`;
         }
-        m = `\n${UC_CONFIRM_HINT}`;
+        m += `\n${UC_CONFIRM_HINT}`;
         throw new Error(m);
     }
 };

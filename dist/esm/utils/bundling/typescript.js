@@ -14,6 +14,7 @@ function transformer() {
     return (context) => {
         return (sourceFile) => {
             const { factory } = context;
+            const serverIdentifiers = new Set();
             function visit(node) {
                 if (!isUCDDeclaration(sourceFile, node)) {
                     return ts.visitEachChild(node, visit, context);
@@ -28,6 +29,7 @@ function transformer() {
                 if (!server) {
                     return ts.visitEachChild(node, visit, context);
                 }
+                collectIdentifiers(server.initializer, serverIdentifiers);
                 // Nodes are immutable so we need to re-create the whole tree
                 const newServer = factory.updatePropertyAssignment(server, server.name, factory.createTrue());
                 const newLifecycleObj = factory.updateObjectLiteralExpression(lifecycleObj, lifecycleObj.properties.map((p) => p === server ? newServer : p));
@@ -35,9 +37,48 @@ function transformer() {
                 const newRootObj = factory.updateObjectLiteralExpression(rootObj, rootObj.properties.map((p) => p === lifecycle ? newLifecycle : p));
                 return factory.updateVariableDeclaration(node, node.name, node.exclamationToken, node.type, newRootObj);
             }
-            return ts.visitNode(sourceFile, visit);
+            const visited = ts.visitNode(sourceFile, visit);
+            if (serverIdentifiers.size === 0) {
+                return visited;
+            }
+            const used = new Set();
+            for (const st of visited.statements) {
+                if (!ts.isImportDeclaration(st)) {
+                    collectIdentifiers(st, used);
+                }
+            }
+            const statements = visited.statements.flatMap((st) => {
+                const clause = ts.isImportDeclaration(st)
+                    ? st.importClause
+                    : undefined;
+                const bindings = clause?.namedBindings;
+                if (!ts.isImportDeclaration(st) ||
+                    !clause ||
+                    !bindings ||
+                    !ts.isNamedImports(bindings)) {
+                    return [st];
+                }
+                const elements = bindings.elements.filter((e) => !serverIdentifiers.has(e.name.text) ||
+                    used.has(e.name.text));
+                if (elements.length === bindings.elements.length) {
+                    return [st];
+                }
+                if (elements.length === 0 && !clause.name) {
+                    return [];
+                }
+                return [
+                    factory.updateImportDeclaration(st, st.modifiers, factory.updateImportClause(clause, clause.phaseModifier, clause.name, factory.updateNamedImports(bindings, elements)), st.moduleSpecifier, st.attributes),
+                ];
+            });
+            return factory.updateSourceFile(visited, statements);
         };
     };
+}
+function collectIdentifiers(node, identifiers) {
+    if (ts.isIdentifier(node)) {
+        identifiers.add(node.text);
+    }
+    ts.forEachChild(node, (child) => collectIdentifiers(child, identifiers));
 }
 function isUCDDeclaration(sourceFile, node) {
     if (!ts.isVariableDeclaration(node)) {

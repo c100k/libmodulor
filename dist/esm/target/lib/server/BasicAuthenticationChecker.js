@@ -29,7 +29,7 @@ let BasicAuthenticationChecker = class BasicAuthenticationChecker {
         };
     }
     async exec({ rawValue }) {
-        const basicAuth = rawValue?.replace('Basic ', '');
+        const basicAuth = rawValue?.replace(/^Basic /, '');
         if (!basicAuth) {
             return null;
         }

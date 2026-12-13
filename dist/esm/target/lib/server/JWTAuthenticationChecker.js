@@ -35,7 +35,9 @@ let JWTAuthenticationChecker = class JWTAuthenticationChecker {
     async exec({ rawValue }) {
         let value = rawValue;
         for (const p of JWTAuthenticationChecker_1.PREFIXES) {
-            value = value?.replaceAll(`${p} `, '');
+            if (value?.startsWith(`${p} `)) {
+                value = value.slice(p.length + 1);
+            }
         }
         if (!value) {
             return null;

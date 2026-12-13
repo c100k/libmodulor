@@ -11,6 +11,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
+import { logDevWarning } from '../../../error/index.js';
 import { ProductUCsLoader, } from '../../../product/index.js';
 import { ucTransportContract, } from '../../../uc/index.js';
 import { OpenAPISpecBuilder } from '../openapi/OpenAPISpecBuilder.js';
@@ -18,6 +19,7 @@ import { shouldMountUC } from './funcs.js';
 import { ServerInstaller } from './ServerInstaller.js';
 let ServerBooter = class ServerBooter {
     emailManager;
+    environmentManager;
     fsManager;
     i18nManager;
     jobManager;
@@ -28,8 +30,9 @@ let ServerBooter = class ServerBooter {
     serverInstaller;
     settingsManager;
     ucManager;
-    constructor(emailManager, fsManager, i18nManager, jobManager, openAPISpecBuilder, logger, productUCsLoader, serverManager, serverInstaller, settingsManager, ucManager) {
+    constructor(emailManager, environmentManager, fsManager, i18nManager, jobManager, openAPISpecBuilder, logger, productUCsLoader, serverManager, serverInstaller, settingsManager, ucManager) {
         this.emailManager = emailManager;
+        this.environmentManager = environmentManager;
         this.fsManager = fsManager;
         this.i18nManager = i18nManager;
         this.jobManager = jobManager;
@@ -52,6 +55,9 @@ let ServerBooter = class ServerBooter {
         };
     }
     async exec({ appsRootPath, autoMountUCs = true, srcImporter, }) {
+        if (!this.environmentManager.isProd()) {
+            logDevWarning('NODE_ENV is not production');
+        }
         this.logger.info('Initializing i18n manager');
         await this.i18nManager.init();
         this.logger.info('Installing');
@@ -133,16 +139,17 @@ let ServerBooter = class ServerBooter {
 ServerBooter = __decorate([
     injectable(),
     __param(0, inject('EmailManager')),
-    __param(1, inject('FSManager')),
-    __param(2, inject('I18nManager')),
-    __param(3, inject('JobManager')),
-    __param(4, inject(OpenAPISpecBuilder)),
-    __param(5, inject('Logger')),
-    __param(6, inject(ProductUCsLoader)),
-    __param(7, inject('ServerManager')),
-    __param(8, inject(ServerInstaller)),
-    __param(9, inject('SettingsManager')),
-    __param(10, inject('UCManager')),
-    __metadata("design:paramtypes", [Object, Object, Object, Object, OpenAPISpecBuilder, Object, ProductUCsLoader, Object, ServerInstaller, Object, Object])
+    __param(1, inject('EnvironmentManager')),
+    __param(2, inject('FSManager')),
+    __param(3, inject('I18nManager')),
+    __param(4, inject('JobManager')),
+    __param(5, inject(OpenAPISpecBuilder)),
+    __param(6, inject('Logger')),
+    __param(7, inject(ProductUCsLoader)),
+    __param(8, inject('ServerManager')),
+    __param(9, inject(ServerInstaller)),
+    __param(10, inject('SettingsManager')),
+    __param(11, inject('UCManager')),
+    __metadata("design:paramtypes", [Object, Object, Object, Object, Object, OpenAPISpecBuilder, Object, ProductUCsLoader, Object, ServerInstaller, Object, Object])
 ], ServerBooter);
 export { ServerBooter };

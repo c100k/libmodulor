@@ -14,17 +14,25 @@ import { inject, injectable } from 'inversify';
 import { cookies, headers } from 'next/headers.js';
 import { redirect } from 'next/navigation.js';
 import { NextResponse } from 'next/server.js';
+import { IllegalArgumentError } from '../../error/index.js';
 import { UCBuilder, ucTransportContract, } from '../../uc/index.js';
 import { fromFormData, fromQueryParams } from '../../utils/index.js';
 import { ServerRequestHandler, } from '../lib/server/ServerRequestHandler.js';
 let NextJSAPIRouteHandler = class NextJSAPIRouteHandler {
     serverRequestHandler;
+    settingsManager;
     ucBuilder;
     ucManager;
-    constructor(serverRequestHandler, ucBuilder, ucManager) {
+    constructor(serverRequestHandler, settingsManager, ucBuilder, ucManager) {
         this.serverRequestHandler = serverRequestHandler;
+        this.settingsManager = settingsManager;
         this.ucBuilder = ucBuilder;
         this.ucManager = ucManager;
+    }
+    s() {
+        return {
+            server_req_body_max_bytes: this.settingsManager.get()('server_req_body_max_bytes'),
+        };
     }
     async exec({ appManifest, req, ucd }) {
         const uc = this.ucBuilder.exec({ appManifest, auth: null, def: ucd });
@@ -47,9 +55,24 @@ let NextJSAPIRouteHandler = class NextJSAPIRouteHandler {
         };
     }
     toReq(req) {
+        const assertBodySize = () => {
+            const length = req.headers.get('content-length');
+            if (length === null && req.body !== null) {
+                throw new IllegalArgumentError();
+            }
+            if (Number(length) > this.s().server_req_body_max_bytes) {
+                throw new IllegalArgumentError('err_body_too_large');
+            }
+        };
         return {
-            bodyFromFormData: async () => fromFormData((await req.formData())),
-            bodyFromJSON: () => req.json(),
+            bodyFromFormData: async () => {
+                assertBodySize();
+                return fromFormData((await req.formData()));
+            },
+            bodyFromJSON: () => {
+                assertBodySize();
+                return req.json();
+            },
             bodyFromQueryParams: async () => fromQueryParams(req.nextUrl),
             bodyRaw: req.body,
             cookie: async (name) => (await cookies()).get(name)?.value,
@@ -74,9 +97,9 @@ let NextJSAPIRouteHandler = class NextJSAPIRouteHandler {
 NextJSAPIRouteHandler = __decorate([
     injectable(),
     __param(0, inject(ServerRequestHandler)),
-    __param(1, inject(UCBuilder)),
-    __param(2, inject('UCManager')),
-    __metadata("design:paramtypes", [ServerRequestHandler,
-        UCBuilder, Object])
+    __param(1, inject('SettingsManager')),
+    __param(2, inject(UCBuilder)),
+    __param(3, inject('UCManager')),
+    __metadata("design:paramtypes", [ServerRequestHandler, Object, UCBuilder, Object])
 ], NextJSAPIRouteHandler);
 export { NextJSAPIRouteHandler };

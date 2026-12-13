@@ -1,9 +1,9 @@
-import type { URL } from '../../../dt/index.js';
+import type { URL as URLString } from '../../../dt/index.js';
 import type { Configurable, EnvironmentManager, Logger, SettingsManager, Worker } from '../../../std/index.js';
 import type { ServerManagerSettings } from './ServerManager.js';
 interface Input {
     secure: boolean;
-    url: URL;
+    url: URLString;
     xForwardedProtoHeader: string | undefined;
 }
 type S = Pick<ServerManagerSettings, 'server_binding_port'>;

@@ -23,7 +23,7 @@ let PrivateApiKeyAuthenticationChecker = class PrivateApiKeyAuthenticationChecke
         };
     }
     async exec({ rawValue }) {
-        const value = rawValue?.replace('Bearer ', '');
+        const value = rawValue?.replace(/^Bearer /, '');
         if (!value) {
             return null;
         }

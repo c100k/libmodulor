@@ -1,6 +1,7 @@
 import cookieParser from 'cookie-parser';
 import express, {} from 'express';
 import fileUpload from 'express-fileupload';
+import { IllegalArgumentError } from '../../../error/index.js';
 import { ucTransportType, } from '../../../uc/index.js';
 import { defaultStreamOnClose, fmtSingleDataMsg, fmtSSEError, isError, SSE_HEADERS, } from '../../../utils/index.js';
 export function buildHandler(appManifest, ucd, contract, serverRequestHandler, ucManager) {
@@ -77,6 +78,18 @@ export function init(corsMB, helmetMB, loggerLevel, serverReqBodyMaxBytes, serve
     const app = express();
     app.use(helmetMB.exec({}));
     app.use(corsMB.exec({}));
+    app.use((req, _res, next) => {
+        const length = req.headers['content-length'];
+        if (length === undefined && req.is('multipart/form-data')) {
+            next(new IllegalArgumentError());
+            return;
+        }
+        if (Number(length) > serverReqBodyMaxBytes) {
+            next(new IllegalArgumentError('err_body_too_large'));
+            return;
+        }
+        next();
+    });
     app.use(fileUpload({
         abortOnLimit: true,
         createParentPath: false,
@@ -113,24 +126,20 @@ export function toReq(req) {
     return {
         bodyFromFormData: async () => {
             // Since express v5, if the request contains only a file, `req.body` is `undefined`, hence the fallback on `{}`
-            const input = req.body ?? {};
+            const fields = { ...(req.body ?? {}) };
             // files is present when using express-fileupload
             if ('files' in req && req.files) {
                 for (const [field, value] of Object.entries(req.files)) {
-                    input[field] = Array.isArray(value)
+                    fields[field] = Array.isArray(value)
                         ? value.map(toFile)
                         : toFile(value);
                 }
             }
-            for (const [k, v] of Object.entries(input)) {
+            const input = Object.create(null);
+            for (const [k, v] of Object.entries(fields)) {
                 const isMultiple = k.endsWith('[]'); // e.g. 'tags[]': 'Electronic'
                 const key = isMultiple ? k.replaceAll('[]', '') : k;
-                if (isMultiple) {
-                    input[key] = Array.isArray(v) ? v : [v];
-                }
-                else {
-                    input[key] = v;
-                }
+                input[key] = isMultiple && !Array.isArray(v) ? [v] : v;
             }
             return input;
         },

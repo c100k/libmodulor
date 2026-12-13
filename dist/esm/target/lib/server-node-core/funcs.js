@@ -2,7 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { CustomError, IllegalArgumentError } from '../../../error/index.js';
 import { ucTransportType, } from '../../../uc/index.js';
-import { defaultStreamOnClose, fmtSingleDataMsg, fmtSSEError, isError, SSE_HEADERS, } from '../../../utils/index.js';
+import { defaultStreamOnClose, fmtSingleDataMsg, fmtSSEError, fromFormData, isError, SSE_HEADERS, } from '../../../utils/index.js';
 import { DEFAULT_RES_HEADERS } from './consts.js';
 export function assertIncomingMessageEnhanced(req) {
     if (!('bodyRaw' in req)) {
@@ -99,12 +99,17 @@ export async function enhanceIncomingMessage(req, serverReqBodyMaxBytes) {
         }
         chunks.push(Buffer.from(chunk));
     }
-    req.bodyRaw =
-        Buffer.concat(chunks).toString('utf-8');
+    const bodyBuffer = Buffer.concat(chunks);
+    req.bodyBuffer = bodyBuffer;
+    req.bodyRaw = bodyBuffer.toString('utf-8');
     // @ts-expect-error : not typed correctly (the field is present only when https, but https doesn't expose a dedicated IncomingRequest)
     const secure = req.socket.encrypted !== undefined;
     const protocol = secure ? 'https' : 'http';
-    req.fullURL = new URL(`${protocol}://${req.headers.host ?? 'localhost'}${req.url}`);
+    const fullURL = new URL(`${protocol}://localhost${req.url ?? '/'}`);
+    if (req.headers.host) {
+        fullURL.host = req.headers.host;
+    }
+    req.fullURL = fullURL;
     req.secure = secure;
 }
 export function init() {
@@ -191,7 +196,7 @@ export function toRes(res) {
 }
 function readCookies(req) {
     const header = req.headers.cookie;
-    const cookies = {};
+    const cookies = Object.create(null);
     if (!header) {
         return cookies;
     }
@@ -208,49 +213,14 @@ function readCookies(req) {
     return cookies;
 }
 async function readFormData(req) {
-    const { bodyRaw } = req;
-    if (!bodyRaw) {
+    const { bodyBuffer } = req;
+    if (!bodyBuffer || bodyBuffer.length === 0) {
         return {};
     }
-    const type = req.headers['content-type'] ?? '';
-    const boundary = `--${type.split('boundary=')[1]}`;
-    const result = {};
-    for (const part of bodyRaw.split(boundary).slice(1, -1)) {
-        const [head, value] = part.split('\r\n\r\n');
-        if (!head || !value) {
-            continue;
-        }
-        let name = head.match(/name="([^"]+)"/)?.[1];
-        if (!name) {
-            continue;
-        }
-        const multiple = name.endsWith('[]');
-        if (multiple) {
-            name = name.slice(0, -2);
-        }
-        const filename = head.match(/filename="([^"]*)"/)?.[1];
-        let file;
-        if (filename) {
-            const type = head.match(/Content-Type:\s*(.+)/)?.[1] ??
-                'application/octet-stream';
-            file = new File([Buffer.from(value.slice(0, -2))], filename, {
-                type,
-            });
-        }
-        const data = file ?? value.slice(0, -2);
-        if (multiple) {
-            if (Array.isArray(result[name])) {
-                result[name].push(data);
-            }
-            else {
-                result[name] = [data];
-            }
-        }
-        else {
-            result[name] = data;
-        }
-    }
-    return result;
+    const fd = await new Response(new Uint8Array(bodyBuffer), {
+        headers: { 'Content-Type': req.headers['content-type'] ?? '' },
+    }).formData();
+    return fromFormData(fd);
 }
 async function readPublicFiles(dirPath) {
     const entries = await readdir(dirPath, {

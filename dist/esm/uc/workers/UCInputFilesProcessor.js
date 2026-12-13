@@ -11,10 +11,20 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
-import { TFile } from '../../dt/index.js';
+import { TFile, } from '../../dt/index.js';
 import { IllegalArgumentError } from '../../error/index.js';
 import { ucifRepeatability } from '../input-field.js';
 import { rVal0, rValArr } from '../utils/rVal.js';
+const ACTIVE_CONTENT_EXTENSIONS = {
+    htm: 'text/html',
+    html: 'text/html',
+    js: 'application/javascript',
+    mjs: 'application/javascript',
+    svg: 'image/svg+xml',
+    xht: 'application/xhtml+xml',
+    xhtml: 'application/xhtml+xml',
+    xml: 'application/xml',
+};
 let UCInputFilesProcessor = class UCInputFilesProcessor {
     clockManager;
     cryptoManager;
@@ -64,7 +74,8 @@ let UCInputFilesProcessor = class UCInputFilesProcessor {
         const prefix = this.clockManager.nowToKey();
         let fileName = `${prefix}-${this.cryptoManager.randomUUID()}`; // => 20230110143732-155eb8d3-9af5-430e-b856-248007859df1
         const ext = this.fsManager.fileExtension(file.name);
-        if (ext) {
+        const extType = ACTIVE_CONTENT_EXTENSIONS[ext];
+        if (ext && (!extType || extType === file.type)) {
             fileName = `${fileName}.${ext}`; // => 20230110143732-155eb8d3-9af5-430e-b856-248007859df1.jpg
         }
         const fileNameRef = `${this.s().uc_file_ref_prefix}${fileName}`; // => $ref:20230110143732-155eb8d3-9af5-430e-b856-248007859df1.jpg

@@ -89,6 +89,7 @@ let NodeMCPStdioServerManager = class NodeMCPStdioServerManager {
         const config = toolConfig(uc, 'client', wording);
         this.mcpServer.registerTool(mountingPoint, config, (toolInput) => this.requestHandler.exec({
             appManifest,
+            server: this.mcpServer.server,
             toolInput,
             ucd,
             ucManager: this.ucManager,

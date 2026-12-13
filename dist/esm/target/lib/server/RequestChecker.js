@@ -30,7 +30,7 @@ let RequestChecker = class RequestChecker {
         const isSecure = secure; // https://localhost:8443
         const isSecureForwarded = xForwardedProtoHeader === 'https'; // https://domain.com => http://localhost:8080
         const isNotProd = !this.environmentManager.isProd(); // http://localhost:8443
-        const isSSLCertificateCheck = !!url.match(/^\/\.well-known\/acme-challenge\/(.*)/); // http://localhost:8443/.well-known/acme-challenge/ywml7k8e8qxdjwFf1pN4hIKWJ1Jrc0CvAP3t9PSmnzw
+        const isSSLCertificateCheck = new URL(url, 'http://localhost').pathname.startsWith('/.well-known/acme-challenge/'); // http://localhost:8443/.well-known/acme-challenge/ywml7k8e8qxdjwFf1pN4hIKWJ1Jrc0CvAP3t9PSmnzw
         this.logger.trace('Request checker', {
             isNotProd,
             isSecure,

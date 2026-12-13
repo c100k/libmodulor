@@ -7,8 +7,11 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 import { injectable } from 'inversify';
 import { ForbiddenAsNotFoundError } from '../../error/index.js';
 let SimpleAggregateOwnershipChecker = class SimpleAggregateOwnershipChecker {
-    async exec({ record, scope = ['organization', 'user'], uc, }) {
+    async exec({ record, scope, uc }) {
         const { auth } = uc;
+        if (scope?.length === 0) {
+            throw new Error('scope must not be empty');
+        }
         if (this.checkOrg(scope)) {
             const organizationId = auth?.organization.id;
             if (!organizationId || record.organizationId !== organizationId) {

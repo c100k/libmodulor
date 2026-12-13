@@ -1,5 +1,5 @@
 import { ProductUCsLoader } from '../../../product/index.js';
-import type { Configurable, EmailManager, FSManager, I18nManager, JobManager, Logger, SettingsManager, Worker } from '../../../std/index.js';
+import type { Configurable, EmailManager, EnvironmentManager, FSManager, I18nManager, JobManager, Logger, SettingsManager, Worker } from '../../../std/index.js';
 import { type UCManager } from '../../../uc/index.js';
 import type { TargetEntrypointInput } from '../entrypoint.js';
 import { OpenAPISpecBuilder } from '../openapi/OpenAPISpecBuilder.js';
@@ -11,6 +11,7 @@ type Input = TargetEntrypointInput & {
 };
 export declare class ServerBooter implements Configurable<S>, Worker<Input, Promise<void>> {
     private emailManager;
+    private environmentManager;
     private fsManager;
     private i18nManager;
     private jobManager;
@@ -21,7 +22,7 @@ export declare class ServerBooter implements Configurable<S>, Worker<Input, Prom
     private serverInstaller;
     private settingsManager;
     private ucManager;
-    constructor(emailManager: EmailManager, fsManager: FSManager, i18nManager: I18nManager, jobManager: JobManager, openAPISpecBuilder: OpenAPISpecBuilder, logger: Logger, productUCsLoader: ProductUCsLoader, serverManager: ServerManager, serverInstaller: ServerInstaller, settingsManager: SettingsManager<S>, ucManager: UCManager);
+    constructor(emailManager: EmailManager, environmentManager: EnvironmentManager, fsManager: FSManager, i18nManager: I18nManager, jobManager: JobManager, openAPISpecBuilder: OpenAPISpecBuilder, logger: Logger, productUCsLoader: ProductUCsLoader, serverManager: ServerManager, serverInstaller: ServerInstaller, settingsManager: SettingsManager<S>, ucManager: UCManager);
     s(): S;
     exec({ appsRootPath, autoMountUCs, srcImporter, }: Input): Promise<void>;
     private mountUC;

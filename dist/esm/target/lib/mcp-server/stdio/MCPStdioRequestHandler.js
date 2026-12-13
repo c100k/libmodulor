@@ -11,18 +11,21 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
-import { UCBuilder, UCOutputSideEffectType, } from '../../../../uc/index.js';
+import { WordingManager } from '../../../../i18n/index.js';
+import { UCBuilder, UCOutputSideEffectType, ucNeedsClientConfirm, } from '../../../../uc/index.js';
 import { resAborted, resError, resObj } from '../funcs.js';
 let MCPStdioRequestHandler = class MCPStdioRequestHandler {
     authDataStore;
     jwtManager;
     ucBuilder;
-    constructor(authDataStore, jwtManager, ucBuilder) {
+    wordingManager;
+    constructor(authDataStore, jwtManager, ucBuilder, wordingManager) {
         this.authDataStore = authDataStore;
         this.jwtManager = jwtManager;
         this.ucBuilder = ucBuilder;
+        this.wordingManager = wordingManager;
     }
-    async exec({ appManifest, toolInput, ucd, ucManager, }) {
+    async exec({ appManifest, server, toolInput, ucd, ucManager, }) {
         try {
             const auth = await this.auth();
             const uc = this.ucBuilder.exec({
@@ -30,10 +33,22 @@ let MCPStdioRequestHandler = class MCPStdioRequestHandler {
                 auth,
                 def: ucd,
             });
+            const { _reserved, ...rest } = toolInput ?? {};
             if (toolInput) {
-                const { _reserved, ...rest } = toolInput;
                 uc.fill(rest);
-                if (_reserved?.confirmed === undefined) {
+            }
+            if (ucNeedsClientConfirm(ucd)) {
+                if (server.getClientCapabilities()?.elicitation) {
+                    const { message, title } = this.wordingManager.ucClientConfirm(ucd);
+                    const { action } = await server.elicitInput({
+                        message: [title, message].filter(Boolean).join('\n'),
+                        requestedSchema: { properties: {}, type: 'object' },
+                    });
+                    if (action !== 'accept') {
+                        return resAborted();
+                    }
+                }
+                else if (_reserved?.confirmed === undefined) {
                     await ucManager.confirmClient(uc);
                     // ... throws an error
                 }
@@ -103,6 +118,8 @@ MCPStdioRequestHandler = __decorate([
     __param(0, inject('AuthDataStore')),
     __param(1, inject('JWTManager')),
     __param(2, inject(UCBuilder)),
-    __metadata("design:paramtypes", [Object, Object, UCBuilder])
+    __param(3, inject(WordingManager)),
+    __metadata("design:paramtypes", [Object, Object, UCBuilder,
+        WordingManager])
 ], MCPStdioRequestHandler);
 export { MCPStdioRequestHandler };

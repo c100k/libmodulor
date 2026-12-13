@@ -1,11 +1,14 @@
+import type { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import type { AppManifest } from '../../../../app/index.js';
+import { WordingManager } from '../../../../i18n/index.js';
 import type { JWTManager, Worker } from '../../../../std/index.js';
 import { UCBuilder, type UCDef, type UCInput, type UCManager, type UCOPIBase } from '../../../../uc/index.js';
 import type { AuthDataStore } from '../../client/AuthDataStore.js';
 import type { StdioToolInput } from './input.js';
 interface Input<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined> {
     appManifest: AppManifest;
+    server: Server;
     toolInput: StdioToolInput<I>;
     ucd: UCDef<I, OPI0, OPI1>;
     /**
@@ -20,8 +23,9 @@ export declare class MCPStdioRequestHandler implements Worker<Input, Promise<Out
     private authDataStore;
     private jwtManager;
     private ucBuilder;
-    constructor(authDataStore: AuthDataStore, jwtManager: JWTManager, ucBuilder: UCBuilder);
-    exec<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>({ appManifest, toolInput, ucd, ucManager, }: Input<I, OPI0, OPI1>): Promise<Output>;
+    private wordingManager;
+    constructor(authDataStore: AuthDataStore, jwtManager: JWTManager, ucBuilder: UCBuilder, wordingManager: WordingManager);
+    exec<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>({ appManifest, server, toolInput, ucd, ucManager, }: Input<I, OPI0, OPI1>): Promise<Output>;
     private auth;
     private applySideEffects;
     private applyClearAuthSideEffect;

@@ -7,6 +7,7 @@ import type { ServerManagerSettings } from '../server/ServerManager.js';
 import type { ServerRequestHandler, ServerRequestHandlerReq, ServerRequestHandlerRes } from '../server/ServerRequestHandler.js';
 import type { RouteKey, Router } from './types.js';
 export type IncomingMessageEnhanced = IncomingMessage & {
+    bodyBuffer?: Buffer;
     bodyRaw?: string;
     fullURL?: URL;
     secure?: boolean;

@@ -10,7 +10,7 @@ interface Input<I extends UCInput | undefined = undefined, D extends UCData | nu
     uc: UC<any, any, any>;
 }
 export declare class SimpleAggregateOwnershipChecker implements Worker<Input, Promise<void>> {
-    exec<I extends UCInput | undefined = undefined, D extends UCData | null = null>({ record, scope, uc, }: Input<I, D>): Promise<void>;
+    exec<I extends UCInput | undefined = undefined, D extends UCData | null = null>({ record, scope, uc }: Input<I, D>): Promise<void>;
     private checkOrg;
     private checkUser;
 }
