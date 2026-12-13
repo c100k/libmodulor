@@ -3,7 +3,47 @@
 [![npm version](https://img.shields.io/npm/v/libmodulor.svg?style=for-the-badge&color=blue)](https://www.npmjs.com/package/libmodulor)
 [![license](https://img.shields.io/badge/license-LGPL-green.svg?style=for-the-badge)](https://github.com/c100k/libmodulor/blob/master/LICENSE)
 
-A TypeScript library to create platform-agnostic applications.
+**Write a use case once. Get an HTTP API, a CLI, an MCP server and a UI.**
+
+`libmodulor` is a TypeScript library. You describe what your users can do, one action at a time (e.g. _Shorten a URL_), with its input, output and access rules.
+Then you expose it on any platform without rewriting it.
+
+The same `ShortenURL` use case, as an HTTP API :
+
+```sh
+curl -X POST -H "Content-Type: application/json" -H "X-API-Key: UNSAFE_CHANGE_ME" -d '{"url":"not-a-url"}' http://localhost:7443/api/v1/Links_ShortenURL
+# ❌ {"message":"Url must be a valid URL"}
+```
+
+As a CLI :
+
+```sh
+bun src/products/LinkShortener/targets/node-core-cli/index.ts Links_ShortenURL --url https://github.com/c100k/libmodulor
+# ✅ {"parts":{"_0":{"items":[{"code":"fzmo2z", ...}],"total":1}}}
+```
+
+As an MCP tool, in Claude or any MCP client :
+
+```text
+Can you shorten https://github.com/c100k/libmodulor for me ?
+```
+
+It also runs on Next.js, Hono (Node.js or edge workers), gRPC, React on the web and React Native on mobile. See [Targets](https://libmodulor.c100k.eu/docs/references/targets).
+
+## What you get for free
+
+- **Validation** : the input is checked with the same rules on the client and on the server
+- **Tests** : a test suite is generated and run for every use case, with every kind of user and with random inputs
+- **Documentation** : a README with a sequence diagram for every use case, and OpenAPI specs for server targets
+- **AI-ready** : every use case is an MCP tool, without writing any glue code
+
+## When to use it
+
+- You build a SaaS, an internal tool or a business application and want the logic in one place
+- You want to expose an existing domain to AI agents through MCP
+- You need the same features on several platforms (API, CLI, web, mobile)
+
+It is not a UI kit nor a full-stack framework that decides everything for you. You keep your stack, `libmodulor` keeps your business logic independent from it.
 
 > [!WARNING]
 > The project is still in active development. Although already used in pilot projects, it's not suitable for all production scenarios yet.
