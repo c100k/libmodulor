@@ -34,8 +34,11 @@ export function resError(err) {
     };
 }
 export function resObj(obj) {
+    if (obj === undefined) {
+        return { content: [] };
+    }
     return {
-        content: [],
+        content: [{ text: JSON.stringify(obj), type: 'text' }],
         structuredContent: obj,
     };
 }
