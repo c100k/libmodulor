@@ -11,17 +11,18 @@
 ### CreateActivity
 
 - **Type** : `Client only`
-- **Client Policy** : `Nobody`
+- **Client Policy** : `Everybody`
 - **Server Policy** : -
 
 #### Input (I)
 
-| #   | name          | humanized   | dataType        |
-| --- | ------------- | ----------- | --------------- |
-| 1   | `date`        | Date        | `DateISO8601`   |
-| 2   | `description` | Description | `FreeTextLong`  |
-| 3   | `title`       | Title       | `FreeTextShort` |
-| 4   | `type`        | Type        | `ActivityType`  |
+| #   | name                | humanized           | dataType        |
+| --- | ------------------- | ------------------- | --------------- |
+| 1   | `date`              | Date                | `DateISO8601`   |
+| 2   | `description`       | Description         | `FreeTextLong`  |
+| 3   | `soundtrackAlbumId` | Soundtrack Album Id | `UUID`          |
+| 4   | `title`             | Title               | `FreeTextShort` |
+| 5   | `type`              | Type                | `ActivityType`  |
 
 #### Output (O)
 
@@ -40,9 +41,9 @@ None
 ```mermaid
 sequenceDiagram
     actor User
-    User->>+Client: ✏️ Fill<br/>date: DateISO8601<br/>description: FreeTextLong<br/>title: FreeTextShort<br/>type: ActivityType
+    User->>+Client: ✏️ Fill<br/>date: DateISO8601<br/>description: FreeTextLong<br/>soundtrackAlbumId: UUID<br/>title: FreeTextShort<br/>type: ActivityType
     User->>Client: ↩️ Submit
-    Client->>Client: 🔐 Check policy "Nobody"
+    Client->>Client: 🔐 Check policy "Everybody"
     break when any validation fails
         Client-->User: show failure
     end
@@ -53,6 +54,6 @@ sequenceDiagram
 
 ## Technical Summary
 
-| #   | filePath                       | constName         | metadataName   | metadataAction | metadataBeta | metadataIcon | metadataNew | metadataSensitive | externalImports | internalImports                                                                                              | ioI                 | ioIFields                                                                                                                                                                                                | ioOPI0             | ioOPI0Fields | ioOPI1 | ioOPI1Fields | lifecycleClientPolicy | lifecycleServerPolicy |
-| --- | ------------------------------ | ----------------- | -------------- | -------------- | ------------ | ------------ | ----------- | ----------------- | --------------- | ------------------------------------------------------------------------------------------------------------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------ | ------ | ------------ | --------------------- | --------------------- |
-| 1   | /src/ucds/CreateActivityUCD.ts | CreateActivityUCD | CreateActivity | Create         |              | circle-plus  |             |                   | inversify       | ../../../../../dist/esm/index.js<br>../lib/ActivityProcessor.js<br>../lib/TActivityType.js<br>../manifest.js | CreateActivityInput | date: UCInputFieldValue&#60;DateISO8601&#62;<br>description: UCInputFieldValue&#60;FreeTextLong&#62;<br>title: UCInputFieldValue&#60;FreeTextShort&#62;<br>type: UCInputFieldValue&#60;ActivityType&#62; | CreateActivityOPI0 | id: UUID     |        |              | Nobody                |                       |
+| #   | filePath                       | constName         | metadataName   | metadataAction | metadataBeta | metadataIcon | metadataNew | metadataSensitive | externalImports | internalImports                                                                                                                           | ioI                 | ioIFields                                                                                                                                                                                                                                                      | ioOPI0             | ioOPI0Fields | ioOPI1 | ioOPI1Fields | lifecycleClientPolicy | lifecycleServerPolicy |
+| --- | ------------------------------ | ----------------- | -------------- | -------------- | ------------ | ------------ | ----------- | ----------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------ | ------ | ------------ | --------------------- | --------------------- |
+| 1   | /src/ucds/CreateActivityUCD.ts | CreateActivityUCD | CreateActivity | Create         |              | circle-plus  |             |                   | inversify       | ../../../../../dist/esm/index.js<br>../../../Spotify/index.js<br>../lib/ActivityProcessor.js<br>../lib/TActivityType.js<br>../manifest.js | CreateActivityInput | date: UCInputFieldValue&#60;DateISO8601&#62;<br>description: UCInputFieldValue&#60;FreeTextLong&#62;<br>soundtrackAlbumId: UCInputFieldValue&#60;UUID&#62;<br>title: UCInputFieldValue&#60;FreeTextShort&#62;<br>type: UCInputFieldValue&#60;ActivityType&#62; | CreateActivityOPI0 | id: UUID     |        |              | Everybody             |                       |

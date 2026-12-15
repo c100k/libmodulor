@@ -1,5 +1,6 @@
+import type { AppManifest } from '../../app/index.js';
 import type { IconCode } from '../../icon/index.js';
-import type { UCDef, UCOPIBase } from '../../uc/index.js';
+import type { AggregateInput, UCDef, UCOPIBase } from '../../uc/index.js';
 import type { DataType } from '../DataType.js';
 import type { Color } from '../final/TColor.js';
 import type { JSONSchemaType } from '../targets/json-schema.js';
@@ -26,10 +27,16 @@ export type SemanticsMapping = Record<string, // corresponds to T.toString()
 SemanticsValue>;
 export type SemanticsPredicate<T> = (value: T) => SemanticsValue;
 export interface OptionsFromUC<T, OPI0 extends UCOPIBase = any> {
+    app?: AppManifest;
     map: (item: OPI0) => Option<T>;
     ucd: UCDef<any, OPI0, any>;
 }
+export interface OptionsCheckUC<OPI0 extends UCOPIBase = any> {
+    app?: AppManifest;
+    ucd: UCDef<AggregateInput, OPI0, any>;
+}
 export interface OptionsOpts<T = DataType, OPI0 extends UCOPIBase = any> {
+    checkUC?: OptionsCheckUC<OPI0>;
     fromUC?: OptionsFromUC<T, OPI0>;
     shouldTranslateLabels?: boolean;
     strict?: boolean;
@@ -56,6 +63,7 @@ export declare abstract class TBase<T extends DataType> {
     getConstraintsForHuman(): ConstraintsForHuman | null;
     getInitialValue(): T | undefined;
     getOptions(): Option<T>[] | undefined;
+    getOptionsCheckUC(): OptionsCheckUC | undefined;
     getOptionsFromUC(): OptionsFromUC<T> | undefined;
     getSemanticsMapping(): SemanticsMapping | undefined;
     getSemanticsPredicate(): SemanticsPredicate<T> | undefined;

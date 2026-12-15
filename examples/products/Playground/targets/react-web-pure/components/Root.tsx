@@ -9,6 +9,7 @@ import type { Logger } from '../../../../../../dist/esm/index.js';
 import { useDIContext } from '../../../../../../dist/esm/index.react.js';
 import AuthApp from './apps/Auth/AuthApp.js';
 import SpotifyApp from './apps/Spotify/SpotifyApp.js';
+import StravaApp from './apps/Strava/StravaApp.js';
 import TradingApp from './apps/Trading/TradingApp.js';
 import { GlobalContextProvider } from './GlobalContext.js';
 import Header from './Header.js';
@@ -78,6 +79,7 @@ export default function Root(): ReactElement {
                             <p style={LABEL}>Apps</p>
                             <AuthApp />
                             <SpotifyApp />
+                            <StravaApp />
                             <TradingApp />
                         </main>
                     </div>

@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOUS' and input 'ALL_CORRECT_BUT_BAD_TITLE' > hash = d17d9d70898b35943773de7768f5319c57ad1dee21ad056bbb2df53d774a41ed 1`] = `
+exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOUS' and input 'ALL_CORRECT_BUT_BAD_TITLE' > hash = 97e663a56d52d9c408bcf90f532496af53e563b49be44716bab65d6f20484793 1`] = `
 {
   "args": {
     "auth": null,
@@ -8,25 +8,47 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOU
     "inputFiller": [Function],
     "inputFillerName": "ALL_CORRECT_BUT_BAD_TITLE",
   },
-  "err": [ForbiddenError: err_forbidden],
-  "hash": "d17d9d70898b35943773de7768f5319c57ad1dee21ad056bbb2df53d774a41ed",
+  "err": [IllegalArgumentError: validation_format_NotSeriousTitle],
+  "hash": "97e663a56d52d9c408bcf90f532496af53e563b49be44716bab65d6f20484793",
   "io": {
     "i": {
       "date": "2022-07-14",
       "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
       "title": "toto",
       "type": "Trail",
     },
     "o": null,
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
   "status": "warning",
 }
 `;
 
-exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOUS' and input 'ALL_CORRECT_BUT_BAD_TYPE' > hash = 0e2bdf087c0649efc34c5027140691436a7a8d201cc8956639b3b8bf63cf6e0a 1`] = `
+exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOUS' and input 'ALL_CORRECT_BUT_BAD_TYPE' > hash = 9013bd7f2d5f7857cc760597c9155f7560d8f9488640eb96b0544e64450e7726 1`] = `
 {
   "args": {
     "auth": null,
@@ -34,25 +56,95 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOU
     "inputFiller": [Function],
     "inputFillerName": "ALL_CORRECT_BUT_BAD_TYPE",
   },
-  "err": [ForbiddenError: err_forbidden],
-  "hash": "0e2bdf087c0649efc34c5027140691436a7a8d201cc8956639b3b8bf63cf6e0a",
+  "err": [IllegalArgumentError: Type validation_format_ActivityType],
+  "hash": "9013bd7f2d5f7857cc760597c9155f7560d8f9488640eb96b0544e64450e7726",
   "io": {
     "i": {
       "date": "2022-07-14",
       "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
       "title": "Morning Run",
       "type": "toto",
     },
     "o": null,
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
   "status": "warning",
 }
 `;
 
-exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = f6e44d547b3013b361119def08278f75bf2213017749f1a00806f61c6e77ca5e 1`] = `
+exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOUS' and input 'ALL_CORRECT_BUT_UNKNOWN_ALBUM' > hash = d2d579cc1519f050c498a308d7b6eef8b496ed5ff1fb91975b8b55e9834b5370 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_CORRECT_BUT_UNKNOWN_ALBUM",
+  },
+  "err": [IllegalArgumentError: Soundtrack must be one of the elements of the list],
+  "hash": "d2d579cc1519f050c498a308d7b6eef8b496ed5ff1fb91975b8b55e9834b5370",
+  "io": {
+    "i": {
+      "date": "2022-07-14",
+      "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": "0b5e2a4c-3f1d-4e6a-9b7c-8d9e0f1a2b3c",
+      "title": "Morning Run",
+      "type": "Trail",
+    },
+    "o": null,
+  },
+  "sideEffects": Map {
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
+  },
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = da7db31a398177352c344a6659f19a757a8406effc5f8e7ed2807f2662f98fc8 1`] = `
 {
   "args": {
     "auth": null,
@@ -60,21 +152,44 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOU
     "inputFiller": [Function],
     "inputFillerName": "ALL_WITH_EXAMPLES",
   },
-  "err": [ForbiddenError: err_forbidden],
-  "hash": "f6e44d547b3013b361119def08278f75bf2213017749f1a00806f61c6e77ca5e",
+  "err": null,
+  "hash": "da7db31a398177352c344a6659f19a757a8406effc5f8e7ed2807f2662f98fc8",
   "io": {
     "i": {
       "date": "2022-07-14",
       "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
       "title": "Morning Run",
       "type": "Trail",
     },
-    "o": null,
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "a6b4b3ce-8729-4123-88df-1ede18d1ffc3",
+            },
+          ],
+          "total": 1,
+        },
+      },
+    },
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
-  "status": "warning",
+  "status": "success",
 }
 `;
 
@@ -86,21 +201,54 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOU
     "inputFiller": [Function],
     "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
   },
-  "err": [ForbiddenError: err_forbidden],
+  "err": null,
   "hash": "e9d50920e1252ff229a2b2a443f238ed8becd175ac48aa5c048d8819004b36cd",
   "io": {
     "i": {
       "date": "2022-07-14",
       "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": undefined,
       "title": "Morning Run",
       "type": "Trail",
     },
-    "o": null,
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "a6b4b3ce-8729-4123-88df-1ede18d1ffc3",
+            },
+          ],
+          "total": 1,
+        },
+      },
+    },
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
-  "status": "warning",
+  "status": "success",
 }
 `;
 
@@ -112,25 +260,47 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'ANONYMOU
     "inputFiller": [Function],
     "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
   },
-  "err": [ForbiddenError: err_forbidden],
+  "err": [IllegalArgumentError: Date must be filled],
   "hash": "ce43904a9cb1a8973c72aa3bf91e233c9552a285fedd301654f9a0d6ddd8c15d",
   "io": {
     "i": {
       "date": undefined,
       "description": undefined,
+      "soundtrackAlbumId": undefined,
       "title": undefined,
       "type": undefined,
     },
     "o": null,
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
   "status": "warning",
 }
 `;
 
-exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' and input 'ALL_CORRECT_BUT_BAD_TITLE' > hash = 19eddbf32913df7c31befcb91aee679a4886be945fdc396aa58ac647a4545fdd 1`] = `
+exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' and input 'ALL_CORRECT_BUT_BAD_TITLE' > hash = 2ebf446b0aa3c78de59da49f8efa4e57c4e8da4183a1685c152c5d4545b3d2bc 1`] = `
 {
   "args": {
     "auth": {
@@ -148,25 +318,67 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' 
     "inputFiller": [Function],
     "inputFillerName": "ALL_CORRECT_BUT_BAD_TITLE",
   },
-  "err": [ForbiddenError: err_forbidden],
-  "hash": "19eddbf32913df7c31befcb91aee679a4886be945fdc396aa58ac647a4545fdd",
+  "err": [IllegalArgumentError: validation_format_NotSeriousTitle],
+  "hash": "2ebf446b0aa3c78de59da49f8efa4e57c4e8da4183a1685c152c5d4545b3d2bc",
   "io": {
     "i": {
       "date": "2022-07-14",
       "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
       "title": "toto",
       "type": "Trail",
     },
     "o": null,
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
   "status": "warning",
 }
 `;
 
-exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' and input 'ALL_CORRECT_BUT_BAD_TYPE' > hash = ce1e8d345c7966af172e8fec92ab42ec902051f673db3e7bf02555c2451f8a62 1`] = `
+exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' and input 'ALL_CORRECT_BUT_BAD_TYPE' > hash = 0bbf9a08aea3ee786b5a7d83c1324568e058dee64f8cf3458fc6aae4afc666b6 1`] = `
 {
   "args": {
     "auth": {
@@ -184,25 +396,145 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' 
     "inputFiller": [Function],
     "inputFillerName": "ALL_CORRECT_BUT_BAD_TYPE",
   },
-  "err": [ForbiddenError: err_forbidden],
-  "hash": "ce1e8d345c7966af172e8fec92ab42ec902051f673db3e7bf02555c2451f8a62",
+  "err": [IllegalArgumentError: Type validation_format_ActivityType],
+  "hash": "0bbf9a08aea3ee786b5a7d83c1324568e058dee64f8cf3458fc6aae4afc666b6",
   "io": {
     "i": {
       "date": "2022-07-14",
       "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
       "title": "Morning Run",
       "type": "toto",
     },
     "o": null,
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
   "status": "warning",
 }
 `;
 
-exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' and input 'ALL_WITH_EXAMPLES' > hash = 1d95d3f09e8d4f294dd0a823012d114da70485e5ab8f29e1e39414440f36e23b 1`] = `
+exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' and input 'ALL_CORRECT_BUT_UNKNOWN_ALBUM' > hash = 4f8a22269bd7b7d0b32dddd55e7d927d72e8da427d74c41febb8ec9df3b0a719 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "viewer",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "VIEWER",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_CORRECT_BUT_UNKNOWN_ALBUM",
+  },
+  "err": [IllegalArgumentError: Soundtrack must be one of the elements of the list],
+  "hash": "4f8a22269bd7b7d0b32dddd55e7d927d72e8da427d74c41febb8ec9df3b0a719",
+  "io": {
+    "i": {
+      "date": "2022-07-14",
+      "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": "0b5e2a4c-3f1d-4e6a-9b7c-8d9e0f1a2b3c",
+      "title": "Morning Run",
+      "type": "Trail",
+    },
+    "o": null,
+  },
+  "sideEffects": Map {
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
+  },
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' and input 'ALL_WITH_EXAMPLES' > hash = 6f723bd31c0092eafde1f51cab84d2d3df9388072409710a49b48575e989a794 1`] = `
 {
   "args": {
     "auth": {
@@ -220,21 +552,64 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' 
     "inputFiller": [Function],
     "inputFillerName": "ALL_WITH_EXAMPLES",
   },
-  "err": [ForbiddenError: err_forbidden],
-  "hash": "1d95d3f09e8d4f294dd0a823012d114da70485e5ab8f29e1e39414440f36e23b",
+  "err": null,
+  "hash": "6f723bd31c0092eafde1f51cab84d2d3df9388072409710a49b48575e989a794",
   "io": {
     "i": {
       "date": "2022-07-14",
       "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
       "title": "Morning Run",
       "type": "Trail",
     },
-    "o": null,
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "a6b4b3ce-8729-4123-88df-1ede18d1ffc3",
+            },
+          ],
+          "total": 1,
+        },
+      },
+    },
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
-  "status": "warning",
+  "status": "success",
 }
 `;
 
@@ -256,21 +631,74 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' 
     "inputFiller": [Function],
     "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
   },
-  "err": [ForbiddenError: err_forbidden],
+  "err": null,
   "hash": "2c2560ea6371042dfe0559d94def3d52e2c86d7ea0d9fcaea00cac98f92a862b",
   "io": {
     "i": {
       "date": "2022-07-14",
       "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+      "soundtrackAlbumId": undefined,
       "title": "Morning Run",
       "type": "Trail",
     },
-    "o": null,
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "a6b4b3ce-8729-4123-88df-1ede18d1ffc3",
+            },
+          ],
+          "total": 1,
+        },
+      },
+    },
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
-  "status": "warning",
+  "status": "success",
 }
 `;
 
@@ -292,19 +720,61 @@ exports[`Run > Use Cases > 'CreateActivity' > should execute with auth 'VIEWER' 
     "inputFiller": [Function],
     "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
   },
-  "err": [ForbiddenError: err_forbidden],
+  "err": [IllegalArgumentError: Date must be filled],
   "hash": "91cbedbbec11be9219e5e58a7bd1937516ea44cd9e4db01c9b33f46e0a6f0a25",
   "io": {
     "i": {
       "date": undefined,
       "description": undefined,
+      "soundtrackAlbumId": undefined,
       "title": undefined,
       "type": undefined,
     },
     "o": null,
   },
   "sideEffects": Map {
-    "acitivtiesDispatched" => [],
+    "acitivtiesDispatched" => [
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+      {
+        "i": {
+          "date": "2022-07-14",
+          "description": "On est jeunes et ambitieux. Parfois vicieux. Faut qu'tu te dises que. Tu peux être le prince de la ville si tu veux (si tu veux). Où tu veux (où tu veux) quand tu veux (quand tu veux).",
+          "soundtrackAlbumId": undefined,
+          "title": "Morning Run",
+          "type": "Trail",
+        },
+        "o": undefined,
+      },
+    ],
   },
   "status": "warning",
 }

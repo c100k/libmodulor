@@ -11,6 +11,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
+import { ForbiddenError, IllegalArgumentError, NotFoundError, } from '../../error/index.js';
 import { UC } from '../UC.js';
 export function ucifDependenciesValues(
 // biome-ignore lint/suspicious/noExplicitAny: can be any use case
@@ -32,14 +33,52 @@ let UCInputOptionsLoader = class UCInputOptionsLoader {
         if (!uc) {
             throw new Error(`${f.key} : the use case is required to load its options from ${fromUC.ucd.metadata.name}`);
         }
-        const input = ucifDependenciesValues(uc, f);
+        const source = new UC(fromUC.app ?? uc.appManifest, fromUC.ucd, uc.auth);
+        source.fill(ucifDependenciesValues(uc, f));
+        const output = await this.execute(source, lifecycle);
+        return (output?.parts._0.items ?? []).map(fromUC.map);
+    }
+    async check({ f, lifecycle, uc, values, }) {
+        const { type } = f.def;
+        const checkUC = type.getOptionsCheckUC();
+        const fromUC = type.getOptionsFromUC();
+        if (!checkUC || !fromUC) {
+            return null;
+        }
+        if (!uc) {
+            throw new Error(`${f.key} : the use case is required to check its values with ${checkUC.ucd.metadata.name}`);
+        }
+        const options = [];
+        for (const value of values) {
+            const source = new UC(checkUC.app ?? uc.appManifest, checkUC.ucd, uc.auth);
+            source.fill({ id: value });
+            try {
+                const output = await this.execute(source, lifecycle);
+                const option = (output?.parts._0.items ?? [])
+                    .map(fromUC.map)
+                    .find((o) => o.value === value);
+                if (option) {
+                    options.push(option);
+                }
+            }
+            catch (err) {
+                if (err instanceof ForbiddenError ||
+                    err instanceof IllegalArgumentError ||
+                    err instanceof NotFoundError) {
+                    continue;
+                }
+                throw err;
+            }
+        }
+        return options;
+    }
+    async execute(
+    // biome-ignore lint/suspicious/noExplicitAny: can be any use case
+    source, lifecycle) {
         const ucManager = await this.ucManagerFactory();
-        const source = new UC(uc.appManifest, fromUC.ucd, uc.auth);
-        source.fill(input);
-        const output = lifecycle === 'server'
+        return lifecycle === 'server'
             ? await ucManager.execServer(source)
             : (await ucManager.execClient(source)).output();
-        return (output?.parts._0.items ?? []).map(fromUC.map);
     }
 };
 UCInputOptionsLoader = __decorate([

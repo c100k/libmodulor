@@ -48,6 +48,9 @@ export class TBase {
     getOptions() {
         return this.options;
     }
+    getOptionsCheckUC() {
+        return this.optionsOpts?.checkUC;
+    }
     getOptionsFromUC() {
         return this.optionsOpts?.fromUC;
     }

@@ -4,14 +4,15 @@ import {
     type AggregateOPI0,
     AggregateOutputDef,
     type DateISO8601,
+    EverybodyUCPolicy,
     type FreeTextLong,
     type FreeTextShort,
     IllegalArgumentError,
-    NobodyUCPolicy,
     rInput,
     TDateISO8601,
     TFreeTextLong,
     TFreeTextShort,
+    TUUID,
     type UCDef,
     type UCInput,
     type UCInputFieldValue,
@@ -19,7 +20,9 @@ import {
     type UCMainInput,
     type UCOutput,
     UCOutputBuilder,
+    type UUID,
 } from '../../../../../dist/esm/index.js';
+import { ALBUM_OPTIONS } from '../../../Spotify/index.js';
 import type { ActivityProcessor } from '../lib/ActivityProcessor.js';
 import { type ActivityType, TActivityType } from '../lib/TActivityType.js';
 import { Manifest } from '../manifest.js';
@@ -27,6 +30,7 @@ import { Manifest } from '../manifest.js';
 export interface CreateActivityInput extends UCInput {
     date: UCInputFieldValue<DateISO8601>;
     description: UCInputFieldValue<FreeTextLong>;
+    soundtrackAlbumId: UCInputFieldValue<UUID>;
     title: UCInputFieldValue<FreeTextShort>;
     type: UCInputFieldValue<ActivityType>;
 }
@@ -75,6 +79,12 @@ export const CreateActivityUCD: UCDef<CreateActivityInput, CreateActivityOPI0> =
                     description: {
                         type: new TFreeTextLong(),
                     },
+                    soundtrackAlbumId: {
+                        cardinality: {
+                            min: 0,
+                        },
+                        type: new TUUID().setOptions([], ALBUM_OPTIONS),
+                    },
                     title: {
                         type: new TFreeTextShort().setExamples(['Morning Run']),
                     },
@@ -88,7 +98,7 @@ export const CreateActivityUCD: UCDef<CreateActivityInput, CreateActivityOPI0> =
         lifecycle: {
             client: {
                 main: CreateActivityClientMain,
-                policy: NobodyUCPolicy,
+                policy: EverybodyUCPolicy,
             },
         },
         metadata: Manifest.ucReg.CreateActivity,

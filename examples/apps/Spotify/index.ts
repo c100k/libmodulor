@@ -2,6 +2,7 @@
 
 export { I18n } from './src/i18n.js';
 export type { AlbumOPI0 } from './src/lib/album.js';
+export { ALBUM_OPTIONS } from './src/lib/albumOptions.js';
 export { Manifest } from './src/manifest.js';
 export type { Settings } from './src/settings.js';
 export {

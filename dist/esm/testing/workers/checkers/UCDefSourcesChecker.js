@@ -11,7 +11,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
-import { APP_SRC_DIR_NAME, APP_SRC_UCDS_DIR_NAME, UC_DEF_FILE_NAME_SUFFIX, UC_DEF_SUFFIX, UC_INPUT_FIELD_PATTERN, UC_INPUT_SUFFIX, UC_OPI_SUFFIX, UC_POLICY_SUFFIX_FULL, } from '../../../convention.js';
+import { APP_INDEX_FILE_NAME_FOR_IMPORT, APP_ROOT_FROM_UCD, APP_SRC_DIR_NAME, APP_SRC_UCDS_DIR_NAME, UC_DEF_FILE_NAME_SUFFIX, UC_DEF_SUFFIX, UC_INPUT_FIELD_PATTERN, UC_INPUT_SUFFIX, UC_OPI_SUFFIX, UC_POLICY_SUFFIX_FULL, } from '../../../convention.js';
 import { optsAllSet } from '../../opts.js';
 import { initOutputItem, } from '../../UCDefASTParser.js';
 const ERR_UCD_CONST_NAME = (name) => `The UCD const name '${name}' must follow the convention`;
@@ -21,6 +21,7 @@ const ERR_UCD_IMPORTS_INTERNAL_MAX_DEPTH = (maxDepth) => `Internal imports must 
 const ERR_UCD_INPUT_FIELD_DECLARATION = (raw) => `The input field def must match 'name: UCInputFieldValue<DataType>' (Got '${raw}')`;
 const ERR_UCD_INPUT_TYPE_NAME = (ucName) => `The input type must be named ${ucName}${UC_INPUT_SUFFIX}`;
 const ERR_UCD_OPI_TYPE_NAME = (ucName, idx) => `The OPI must be named ${ucName}${UC_OPI_SUFFIX}${idx}`;
+const OTHER_APP_INDEX_IMPORT = new RegExp(`^${[...APP_ROOT_FROM_UCD, '[A-Z][A-Za-z0-9]*', APP_INDEX_FILE_NAME_FOR_IMPORT].join('/').replaceAll('.', '\\.')}$`);
 // TODO : Improve the check* methods that look a little bit hacky
 let UCDefSourcesChecker = class UCDefSourcesChecker {
     fsManager;
@@ -71,7 +72,8 @@ let UCDefSourcesChecker = class UCDefSourcesChecker {
         if (isInternal) {
             const { maxDepth } = internal;
             item.internalImports?.push({
-                err: !name.startsWith(maxDepth)
+                err: !name.startsWith(maxDepth) ||
+                    OTHER_APP_INDEX_IMPORT.test(name)
                     ? null
                     : ERR_UCD_IMPORTS_INTERNAL_MAX_DEPTH(maxDepth),
                 value: name,

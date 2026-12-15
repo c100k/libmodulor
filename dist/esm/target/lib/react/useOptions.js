@@ -19,21 +19,35 @@ export function useOptions(f, { onCleared, uc } = {}) {
         setLoading(true);
         (async () => {
             try {
-                const res = await container
-                    .get(UCInputOptionsLoader)
-                    .exec({ f, lifecycle: 'client', uc });
+                const loader = container.get(UCInputOptionsLoader);
+                const res = await loader.exec({ f, lifecycle: 'client', uc });
                 if (cancelled) {
                     return;
                 }
-                setOptions(res);
                 const value = f.getValue();
-                if (type.hasStrictOptions() && !isBlank(value)) {
-                    const values = Array.isArray(value) ? value : [value];
-                    const allowed = (res ?? []).map((o) => o.value);
-                    if (!values.every((v) => allowed.includes(v))) {
-                        f.clear();
-                        onCleared?.();
-                    }
+                const values = isBlank(value)
+                    ? []
+                    : (Array.isArray(value) ? value : [value]);
+                const loaded = (res ?? []).map((o) => o.value);
+                const missing = values.filter((v) => !loaded.includes(v));
+                const checked = missing.length > 0
+                    ? await loader.check({
+                        f,
+                        lifecycle: 'client',
+                        uc,
+                        values: missing,
+                    })
+                    : null;
+                if (cancelled) {
+                    return;
+                }
+                setOptions(checked && checked.length > 0
+                    ? [...(res ?? []), ...checked]
+                    : res);
+                const found = checked?.length ?? 0;
+                if (type.hasStrictOptions() && found < missing.length) {
+                    f.clear();
+                    onCleared?.();
                 }
             }
             catch (e) {

@@ -12,7 +12,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 import { inject, injectable } from 'inversify';
 import { I18nEN } from '../i18n/locales/en.js';
-import { FAKE_USER_ADMIN, UCBuilder, ucTransportContract, } from '../uc/index.js';
+import { FAKE_USER_ADMIN, formatFQUCName, UCBuilder, ucTransportContract, } from '../uc/index.js';
 // We inject directly the implementation because we'll generate all the reports and not only the one that is bound to the interface.
 // We can plan a setting à la Vitest where we specify the types of reports to generate though.
 import { SimpleHTMLAppTestReportEmitter } from './impl/SimpleHTMLAppTestReportEmitter.js';
@@ -278,13 +278,25 @@ let AppTester = class AppTester {
         this.ctx = ctx;
         this.ctx.opts = await configurator.opts();
         await this.configurator.bindImplementations(this.ctx);
-        await this.configurator.seed(this.ctx);
+        await this.bindOtherApps();
         await this.bindI18n();
         await this.bindServerClientSettings(serverClientSettings);
+        await this.configurator.seed(this.ctx);
     }
     async initForUCExec() {
         await this.initI18n();
         await this.initServer();
+    }
+    async bindOtherApps() {
+        const { container } = this.ctx;
+        const productManifest = container.get('ProductManifest');
+        const appReg = [...productManifest.appReg];
+        for (const { appManifest } of this.otherAppsUCDs()) {
+            if (!appReg.some((a) => a.name === appManifest.name)) {
+                appReg.push({ name: appManifest.name });
+            }
+        }
+        (await container.rebind('ProductManifest')).toConstantValue({ ...productManifest, appReg });
     }
     async bindI18n() {
         const { appI18n, container } = this.ctx;
@@ -318,6 +330,30 @@ let AppTester = class AppTester {
             logger_level: opts.logger_level,
         });
     }
+    otherAppsUCDs() {
+        const { appManifest: tested, ucdRefs } = this.ctx;
+        const found = new Map();
+        for (const { source } of ucdRefs) {
+            const [ucdKey] = Object.keys(source);
+            const ucd = ucdKey ? source[ucdKey] : undefined;
+            for (const f of Object.values(ucd?.io.i?.fields ?? {})) {
+                const { type } = f;
+                for (const ref of [
+                    type.getOptionsFromUC(),
+                    type.getOptionsCheckUC(),
+                ]) {
+                    if (!ref?.app || ref.app.name === tested.name) {
+                        continue;
+                    }
+                    found.set(formatFQUCName(ref.app.name, ref.ucd.metadata.name), {
+                        appManifest: ref.app,
+                        ucd: ref.ucd,
+                    });
+                }
+            }
+        }
+        return [...found.values()];
+    }
     async initI18n() {
         await this.ctx.container.get('I18nManager').init();
     }
@@ -339,6 +375,14 @@ let AppTester = class AppTester {
                 def: ucd,
             });
             await this.serverManager.mount(uc.appManifest, ucd, ucTransportContract(uc));
+        }
+        for (const { appManifest, ucd } of this.otherAppsUCDs()) {
+            const uc = this.ucBuilder.exec({
+                appManifest,
+                auth: null,
+                def: ucd,
+            });
+            await this.serverManager.mount(appManifest, ucd, ucTransportContract(uc));
         }
         await this.serverManager.warmUp();
         await this.serverManager.start();

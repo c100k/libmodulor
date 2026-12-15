@@ -63,8 +63,10 @@ export declare class AppTester {
     getUCD<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(ucName: UCName): UCDef<I, OPI0, OPI1>;
     init({ appPath, configurator, serverClientSettings, srcImporter, }: AppTesterInitArgs): Promise<void>;
     initForUCExec(): Promise<void>;
+    private bindOtherApps;
     private bindI18n;
     private bindServerClientSettings;
+    private otherAppsUCDs;
     private initI18n;
     private initServer;
 }

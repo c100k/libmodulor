@@ -34,11 +34,13 @@ let UCInputOptionsChecker = class UCInputOptionsChecker {
         for (const f of fields) {
             const value = f.getValue();
             const values = Array.isArray(value) ? value : [value];
-            const options = await this.ucInputOptionsLoader.exec({
+            const options = (await this.ucInputOptionsLoader.check({
                 f,
                 lifecycle,
                 uc,
-            });
+                values,
+            })) ??
+                (await this.ucInputOptionsLoader.exec({ f, lifecycle, uc }));
             const allowed = (options ?? []).map((o) => o.value);
             if (values.every((v) => allowed.includes(v))) {
                 continue;

@@ -53,11 +53,15 @@ let UCExecChecker = class UCExecChecker {
                 }
                 break;
             }
-            case 'server':
-                // Nothing specific for the moment as everything is checked in function of authentication
-                // @see AuthenticationChecker called in the request lifecycle
-                output.allowed = typeof server === 'object';
+            case 'server': {
+                if (typeof server !== 'object') {
+                    return output;
+                }
+                const policy = (await this.ucPolicyFactory(server.policy));
+                const { allowed } = await policy.exec({ uc });
+                output.allowed = allowed;
                 break;
+            }
             default:
                 lifecycle;
         }
