@@ -11,6 +11,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 import { inject, injectable } from 'inversify';
+import { UCExecMode } from '../exec.js';
 let UCExecChecker = class UCExecChecker {
     productManifest;
     settingsManager;
@@ -56,6 +57,11 @@ let UCExecChecker = class UCExecChecker {
             case 'server': {
                 if (typeof server !== 'object') {
                     return output;
+                }
+                // AUTO use cases are not exposed, so they are only executed internally
+                if (server.execMode === UCExecMode.AUTO) {
+                    output.allowed = true;
+                    break;
                 }
                 const policy = (await this.ucPolicyFactory(server.policy));
                 const { allowed } = await policy.exec({ uc });
