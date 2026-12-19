@@ -10,8 +10,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { inject, injectable } from 'inversify';
+var SimpleUCManager_1;
+import { Container, inject, injectable, optional, } from 'inversify';
 import { ForbiddenError } from '../../error/index.js';
+import { CONTAINER_OPTS } from '../../utils/ioc/container.js';
 import { ucNeedsClientConfirm, } from '../client.js';
 import { UCExecMode } from '../exec.js';
 import { UCOutputReader } from '../helpers/UCOutputReader.js';
@@ -20,9 +22,10 @@ import { UCExecChecker } from '../workers/UCExecChecker.js';
 import { UCInputFilesProcessor } from '../workers/UCInputFilesProcessor.js';
 import { UCInputOptionsChecker } from '../workers/UCInputOptionsChecker.js';
 import { UCInputValidator } from '../workers/UCInputValidator.js';
-let SimpleUCManager = class SimpleUCManager {
+let SimpleUCManager = SimpleUCManager_1 = class SimpleUCManager {
     ucClientConfirmManager;
     clockManager;
+    container;
     cryptoManager;
     logger;
     ucDataStore;
@@ -31,12 +34,13 @@ let SimpleUCManager = class SimpleUCManager {
     ucInputOptionsChecker;
     ucInputValidator;
     ucInitFactory;
-    ucMainFactory;
+    scoped;
     // WARNING : This property makes this class "thread unsafe". Be careful how you inject it into your components.
     tx;
-    constructor(ucClientConfirmManager, clockManager, cryptoManager, logger, ucDataStore, ucExecChecker, ucInputFilesProcessor, ucInputOptionsChecker, ucInputValidator, ucInitFactory, ucMainFactory) {
+    constructor(ucClientConfirmManager, clockManager, container, cryptoManager, logger, ucDataStore, ucExecChecker, ucInputFilesProcessor, ucInputOptionsChecker, ucInputValidator, ucInitFactory, scoped) {
         this.ucClientConfirmManager = ucClientConfirmManager;
         this.clockManager = clockManager;
+        this.container = container;
         this.cryptoManager = cryptoManager;
         this.logger = logger;
         this.ucDataStore = ucDataStore;
@@ -45,7 +49,7 @@ let SimpleUCManager = class SimpleUCManager {
         this.ucInputOptionsChecker = ucInputOptionsChecker;
         this.ucInputValidator = ucInputValidator;
         this.ucInitFactory = ucInitFactory;
-        this.ucMainFactory = ucMainFactory;
+        this.scoped = scoped;
         this.tx = undefined;
     }
     async commitTx() {
@@ -63,6 +67,9 @@ let SimpleUCManager = class SimpleUCManager {
         return this.ucClientConfirmManager.exec(def);
     }
     async execClient(uc, opts) {
+        if (!this.scoped) {
+            return this.scope().execClient(uc, opts);
+        }
         const { lifecycle, metadata } = uc.def;
         const { client, server } = lifecycle;
         if (!client) {
@@ -87,7 +94,7 @@ let SimpleUCManager = class SimpleUCManager {
         if (server === undefined) {
             await this.ucInputFilesProcessor.exec({ uc });
         }
-        const main = (await this.ucMainFactory(client.main));
+        const main = this.container.get(client.main);
         const streamOpts = opts?.stream;
         const output = await main.exec({
             opts: {
@@ -105,6 +112,9 @@ let SimpleUCManager = class SimpleUCManager {
         return new UCOutputReader(uc.def, output ?? undefined);
     }
     async execServer(uc, opts) {
+        if (!this.scoped) {
+            return this.scope().execServer(uc, opts);
+        }
         const { lifecycle, metadata } = uc.def;
         const { server } = lifecycle;
         if (typeof server !== 'object') {
@@ -124,7 +134,7 @@ let SimpleUCManager = class SimpleUCManager {
             uc,
         });
         await this.ucInputFilesProcessor.exec({ uc });
-        const main = (await this.ucMainFactory(server.main));
+        const main = this.container.get(server.main);
         const output = main.exec({
             opts: {
                 stream: opts?.stream,
@@ -179,23 +189,38 @@ let SimpleUCManager = class SimpleUCManager {
         await this.tx.ref.rollback();
         this.tx = undefined;
     }
+    scope() {
+        const child = new Container({
+            ...CONTAINER_OPTS,
+            parent: this.container,
+        });
+        child.bind('Container').toConstantValue(child);
+        child.bind('UCExecScoped').toConstantValue(true);
+        child
+            .bind('UCManager')
+            .to(SimpleUCManager_1)
+            .inSingletonScope();
+        return child.get('UCManager');
+    }
 };
-SimpleUCManager = __decorate([
+SimpleUCManager = SimpleUCManager_1 = __decorate([
     injectable(),
     __param(0, inject('UCClientConfirmManager')),
     __param(1, inject('ClockManager')),
-    __param(2, inject('CryptoManager')),
-    __param(3, inject('Logger')),
-    __param(4, inject('UCDataStore')),
-    __param(5, inject(UCExecChecker)),
-    __param(6, inject(UCInputFilesProcessor)),
-    __param(7, inject(UCInputOptionsChecker)),
-    __param(8, inject(UCInputValidator)),
-    __param(9, inject('Factory<UCInit>')),
-    __param(10, inject('Factory<UCMain>')),
-    __metadata("design:paramtypes", [Object, Object, Object, Object, Object, UCExecChecker,
+    __param(2, inject('Container')),
+    __param(3, inject('CryptoManager')),
+    __param(4, inject('Logger')),
+    __param(5, inject('UCDataStore')),
+    __param(6, inject(UCExecChecker)),
+    __param(7, inject(UCInputFilesProcessor)),
+    __param(8, inject(UCInputOptionsChecker)),
+    __param(9, inject(UCInputValidator)),
+    __param(10, inject('Factory<UCInit>')),
+    __param(11, inject('UCExecScoped')),
+    __param(11, optional()),
+    __metadata("design:paramtypes", [Object, Object, Container, Object, Object, Object, UCExecChecker,
         UCInputFilesProcessor,
         UCInputOptionsChecker,
-        UCInputValidator, Function, Function])
+        UCInputValidator, Function, Boolean])
 ], SimpleUCManager);
 export { SimpleUCManager };

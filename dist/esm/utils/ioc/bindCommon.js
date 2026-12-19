@@ -58,7 +58,6 @@ export function bindCommon(container) {
     container.bind('XMLManager').to(NoopXMLManager);
     // uc
     bindFactory(container, 'UCInit');
-    bindFactory(container, 'UCMain');
     bindFactory(container, 'UCPolicy');
     // Lazy to avoid the cycle SimpleUCManager -> UCInputOptionsChecker -> UCInputOptionsLoader -> UCManager
     container
@@ -71,6 +70,7 @@ export function bindCommon(container) {
         .bind('UCDataStore')
         .to(InMemoryUCDataStore)
         .inSingletonScope();
+    container.bind('Container').toConstantValue(container);
     container.bind('UCManager').to(SimpleUCManager).inRequestScope();
     container.bind('UCTransporter').to(HTTPUCTransporter);
 }

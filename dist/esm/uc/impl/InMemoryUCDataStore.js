@@ -27,6 +27,7 @@ let InMemoryUCDataStore = class InMemoryUCDataStore {
     // biome-ignore lint/suspicious/noExplicitAny: can be anything
     entries;
     tx;
+    txEntries = new WeakMap();
     constructor(settingsManager) {
         this.settingsManager = settingsManager;
         this.entries = [];
@@ -87,15 +88,19 @@ let InMemoryUCDataStore = class InMemoryUCDataStore {
     }
     async startTx() {
         this.tx = 'pending';
-        return {
+        const ref = {
             commit: async () => {
                 this.tx = 'committed';
+                this.entries.push(...(this.txEntries.get(ref) ?? []));
+                this.txEntries.delete(ref);
             },
             rollback: async () => {
                 this.tx = 'rollbacked';
-                this.entries = [];
+                this.txEntries.delete(ref);
             },
         };
+        this.txEntries.set(ref, []);
+        return ref;
     }
     supportedSpecificBindings() {
         return [];
@@ -103,12 +108,13 @@ let InMemoryUCDataStore = class InMemoryUCDataStore {
     async testKey() {
         // Nothing to do
     }
-    async write(record) {
-        this.writeBulk([record]);
+    async write(record, opts) {
+        await this.writeBulk([record], opts);
     }
-    async writeBulk(records) {
+    async writeBulk(records, opts) {
         assertCan('write', this.s().uc_data_store_mode);
-        this.entries.push(...records);
+        const txEntries = opts?.tx && this.txEntries.get(opts.tx.ref);
+        (txEntries ?? this.entries).push(...records);
     }
     async writeProjection() {
         assertCan('write', this.s().uc_data_store_mode);

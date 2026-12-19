@@ -1,4 +1,4 @@
-import { type Factory } from 'inversify';
+import { Container, type Factory } from 'inversify';
 import type { ClockManager, CryptoManager, Logger } from '../../std/index.js';
 import { type UCClientConfirmManager } from '../client.js';
 import type { UCData } from '../data.js';
@@ -6,7 +6,6 @@ import type { UCDataStore, UCDataStoreRecord } from '../data-store.js';
 import { UCOutputReader } from '../helpers/UCOutputReader.js';
 import type { UCInit } from '../init.js';
 import type { UCInput } from '../input.js';
-import type { UCMain } from '../main.js';
 import type { UCManager, UCManagerExecClientOpts, UCManagerExecServerOpts, UCManagerPersistOpts } from '../manager.js';
 import type { UCOPIBase } from '../opi.js';
 import type { UCOutputOrNothing } from '../output.js';
@@ -18,6 +17,7 @@ import { UCInputValidator } from '../workers/UCInputValidator.js';
 export declare class SimpleUCManager implements UCManager {
     private ucClientConfirmManager;
     private clockManager;
+    private container;
     private cryptoManager;
     private logger;
     private ucDataStore;
@@ -26,9 +26,9 @@ export declare class SimpleUCManager implements UCManager {
     private ucInputOptionsChecker;
     private ucInputValidator;
     private ucInitFactory;
-    private ucMainFactory;
+    private scoped?;
     private tx?;
-    constructor(ucClientConfirmManager: UCClientConfirmManager, clockManager: ClockManager, cryptoManager: CryptoManager, logger: Logger, ucDataStore: UCDataStore, ucExecChecker: UCExecChecker, ucInputFilesProcessor: UCInputFilesProcessor, ucInputOptionsChecker: UCInputOptionsChecker, ucInputValidator: UCInputValidator, ucInitFactory: Factory<UCInit>, ucMainFactory: Factory<UCMain>);
+    constructor(ucClientConfirmManager: UCClientConfirmManager, clockManager: ClockManager, container: Container, cryptoManager: CryptoManager, logger: Logger, ucDataStore: UCDataStore, ucExecChecker: UCExecChecker, ucInputFilesProcessor: UCInputFilesProcessor, ucInputOptionsChecker: UCInputOptionsChecker, ucInputValidator: UCInputValidator, ucInitFactory: Factory<UCInit>, scoped?: boolean | undefined);
     commitTx(): Promise<void>;
     confirmClient<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(uc: UC<I, OPI0, OPI1>): Promise<boolean>;
     execClient<I extends UCInput | undefined = undefined, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(uc: UC<I, OPI0, OPI1>, opts?: UCManagerExecClientOpts<I, OPI0, OPI1>): Promise<UCOutputReader<I, OPI0, OPI1>>;
@@ -38,4 +38,5 @@ export declare class SimpleUCManager implements UCManager {
     persist<I extends UCInput | undefined = undefined, D extends UCData | null = null, OPI0 extends UCOPIBase | undefined = undefined, OPI1 extends UCOPIBase | undefined = undefined>(uc: UC<I, OPI0, OPI1>, data?: D, opts?: UCManagerPersistOpts): Promise<UCDataStoreRecord<I, D>>;
     persistProjection<T extends object>(name: string, data: T): Promise<void>;
     rollbackTx(): Promise<void>;
+    private scope;
 }
