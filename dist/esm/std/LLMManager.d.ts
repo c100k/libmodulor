@@ -1,8 +1,16 @@
 import type { ApiKey, FreeTextLong } from '../dt/index.js';
 import type { StreamConfig } from '../utils/index.js';
+export type LLMManagerMaxTokens = number;
 export type LLMManagerModel = string;
 export type LLMManagerTemperature = number;
 export interface LLMManagerSendOpts {
+    /**
+     * Allow calling the provider directly from a browser, for the providers requiring an explicit opt-in (e.g. Anthropic).
+     * Beware : the API key is exposed to the user. Use it only when they provide their own.
+     *
+     * @defaultValue false
+     */
+    allowBrowser?: boolean;
     /**
      * By default, each implementation reads the auth from the settings.
      * If provided here, it takes precedence over the settings value.
@@ -10,6 +18,11 @@ export interface LLMManagerSendOpts {
     auth?: {
         apiKey?: ApiKey;
     };
+    /**
+     * Maximum number of tokens to generate.
+     * If not provided, the provider's default applies, or `STD_DEFAULT_LLM_MANAGER_MAX_TOKENS` when the provider requires a value.
+     */
+    maxTokens?: LLMManagerMaxTokens;
     /**
      * Callbacks used when `stream` is `true`
      */

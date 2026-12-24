@@ -43,7 +43,7 @@ let MistralAILLMManager = class MistralAILLMManager {
             },
             method: 'POST',
             req: {
-                builder: async () => req,
+                builder: async () => ({ ...req, max_tokens: opts?.maxTokens }),
                 envelope: 'json',
             },
             stream: {

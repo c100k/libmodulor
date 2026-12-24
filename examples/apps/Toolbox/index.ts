@@ -8,4 +8,5 @@ export { DecodeJWTUCD } from './src/ucds/DecodeJWTUCD.js';
 export { ExportAsanaUCD } from './src/ucds/ExportAsanaUCD.js';
 export { GenerateMiscDataUCD } from './src/ucds/GenerateMiscDataUCD.js';
 export { GeocodeAddressUCD } from './src/ucds/GeocodeAddressUCD.js';
+export { ListLLMModelsUCD } from './src/ucds/ListLLMModelsUCD.js';
 export { PromptLLMUCD } from './src/ucds/PromptLLMUCD.js';

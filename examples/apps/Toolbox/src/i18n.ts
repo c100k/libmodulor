@@ -18,8 +18,11 @@ export const I18n = {
             'Get the geolocation and Google Maps link for a French address (API adresse).',
         uc_GeocodeAddress_i_submit_idle: 'Geocode',
         uc_GeocodeAddress_i_submit_submitting: 'Geocoding',
+        uc_ListLLMModels_desc: 'List the models of an LLM provider.',
+        uc_ListLLMModels_i_submit_idle: 'List',
+        uc_ListLLMModels_i_submit_submitting: 'Listing',
         uc_PromptLLM_desc:
-            'Ask something about sports to an LLM (Mistral) and get a response back (BYOT (Bring Your Own Token)).',
+            'Ask something about sports to an LLM (Anthropic, Mistral, OpenAI) and get a response back (BYOT (Bring Your Own Token)).',
         uc_PromptLLM_i_submit_idle: 'Send',
         uc_PromptLLM_i_submit_submitting: 'Sending',
         ucif_jwt_label: 'JWT',

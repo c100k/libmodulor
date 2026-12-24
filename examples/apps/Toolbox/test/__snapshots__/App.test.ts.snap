@@ -1767,7 +1767,7 @@ exports[`Run > Use Cases > 'GeocodeAddress' > should execute with auth 'REGULAR'
 }
 `;
 
-exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and input 'ALL_WITH_EXAMPLES' > hash = 7ec47dd357212993952748c262cc7b0d6e1cb8ff635cead234af68b7efe6f4e6 1`] = `
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ADMIN' and input 'ALL_WITH_EXAMPLES' > hash = 04cbd9643d4f4cb45f5f40a7c56a6fbeec60b2ecc2437ab660b300a430b3187e 1`] = `
 {
   "args": {
     "auth": {
@@ -1786,13 +1786,10 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and in
     "inputFillerName": "ALL_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "7ec47dd357212993952748c262cc7b0d6e1cb8ff635cead234af68b7efe6f4e6",
+  "hash": "04cbd9643d4f4cb45f5f40a7c56a6fbeec60b2ecc2437ab660b300a430b3187e",
   "io": {
     "i": {
-      "apiKey": "pk_bxa2HCdsT7CKwVSdem8fjS8rW",
-      "modelName": "mistral-small-latest",
-      "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
-      "transportType": "standard",
+      "provider": "MistralAI",
     },
     "o": {
       "parts": {
@@ -1800,10 +1797,21 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and in
           "items": [
             {
               "id": "356a192b-7913-404c-9457-4d18c28d46e6",
-              "res": "I'm not able to process your request : {"messages":[{"content":"Answer only quick questions about Sports in general. Discard any other request.","role":"system"},{"content":"Who won the FIFA World Cup in 1998 and 2018 ?","role":"user"}],"model":"mistral-small-latest","stream":false}",
+              "name": "mistral-small-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
+              "name": "mistral-medium-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
+              "name": "mistral-large-latest",
+              "provider": "MistralAI",
             },
           ],
-          "total": 1,
+          "total": 3,
         },
       },
     },
@@ -1813,7 +1821,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and in
 }
 `;
 
-exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 8073381e2c6cfcd6fc4a673321db6945b1c33dae927286534d9d09b39505fa30 1`] = `
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ADMIN' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 011ac8e5d65199431b606c20888d26cdd226f263f94e2d79672708d261581289 1`] = `
 {
   "args": {
     "auth": {
@@ -1832,13 +1840,10 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and in
     "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "8073381e2c6cfcd6fc4a673321db6945b1c33dae927286534d9d09b39505fa30",
+  "hash": "011ac8e5d65199431b606c20888d26cdd226f263f94e2d79672708d261581289",
   "io": {
     "i": {
-      "apiKey": "pk_bxa2HCdsT7CKwVSdem8fjS8rW",
-      "modelName": "mistral-small-latest",
-      "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
-      "transportType": "standard",
+      "provider": "MistralAI",
     },
     "o": {
       "parts": {
@@ -1846,6 +1851,390 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and in
           "items": [
             {
               "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "name": "mistral-small-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
+              "name": "mistral-medium-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
+              "name": "mistral-large-latest",
+              "provider": "MistralAI",
+            },
+          ],
+          "total": 3,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ADMIN' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = 4ef79246ffd78ac9ca156dc429fe8df0abba88edac34d50766c76c76dc0f953d 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": [IllegalArgumentError: Provider must be filled],
+  "hash": "4ef79246ffd78ac9ca156dc429fe8df0abba88edac34d50766c76c76dc0f953d",
+  "io": {
+    "i": {
+      "provider": undefined,
+    },
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = e52125b0c6922321422cf0dc26a0f271ff405c0057ed530931f2cf86402fcb47 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "e52125b0c6922321422cf0dc26a0f271ff405c0057ed530931f2cf86402fcb47",
+  "io": {
+    "i": {
+      "provider": "MistralAI",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "name": "mistral-small-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
+              "name": "mistral-medium-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
+              "name": "mistral-large-latest",
+              "provider": "MistralAI",
+            },
+          ],
+          "total": 3,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ANONYMOUS' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 25329160c0948dcaaade3061031f1a868871ab4da0c2a4261267e5ffd2cac328 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "25329160c0948dcaaade3061031f1a868871ab4da0c2a4261267e5ffd2cac328",
+  "io": {
+    "i": {
+      "provider": "MistralAI",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "name": "mistral-small-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
+              "name": "mistral-medium-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
+              "name": "mistral-large-latest",
+              "provider": "MistralAI",
+            },
+          ],
+          "total": 3,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ANONYMOUS' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = 5fc5222742fb6e718be997ed4a75d89facf7e9f6dc3a39a6388ae6e224ccbdf7 1`] = `
+{
+  "args": {
+    "auth": null,
+    "authName": "ANONYMOUS",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": [IllegalArgumentError: Provider must be filled],
+  "hash": "5fc5222742fb6e718be997ed4a75d89facf7e9f6dc3a39a6388ae6e224ccbdf7",
+  "io": {
+    "i": {
+      "provider": undefined,
+    },
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'REGULAR' and input 'ALL_WITH_EXAMPLES' > hash = 986a7ecea6cbe656cc312290af8a7a0116849192324d99eb5a7ad84aa578970e 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "986a7ecea6cbe656cc312290af8a7a0116849192324d99eb5a7ad84aa578970e",
+  "io": {
+    "i": {
+      "provider": "MistralAI",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "name": "mistral-small-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
+              "name": "mistral-medium-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
+              "name": "mistral-large-latest",
+              "provider": "MistralAI",
+            },
+          ],
+          "total": 3,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'REGULAR' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 7bc340ff55a0c8b3f6f2a8d8ee01b09a6684ed63f662dbd68d5038960a9b9388 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "7bc340ff55a0c8b3f6f2a8d8ee01b09a6684ed63f662dbd68d5038960a9b9388",
+  "io": {
+    "i": {
+      "provider": "MistralAI",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "name": "mistral-small-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
+              "name": "mistral-medium-latest",
+              "provider": "MistralAI",
+            },
+            {
+              "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
+              "name": "mistral-large-latest",
+              "provider": "MistralAI",
+            },
+          ],
+          "total": 3,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'REGULAR' and input 'ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPL…' > hash = e47c371a2cd0b64f8ad5e9a36cdc2c98279d7a70ebdced6be70c4377356f5972 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "regular",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "REGULAR",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
+  },
+  "err": [IllegalArgumentError: Provider must be filled],
+  "hash": "e47c371a2cd0b64f8ad5e9a36cdc2c98279d7a70ebdced6be70c4377356f5972",
+  "io": {
+    "i": {
+      "provider": undefined,
+    },
+    "o": null,
+  },
+  "sideEffects": null,
+  "status": "warning",
+}
+`;
+
+exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and input 'ALL_WITH_EXAMPLES' > hash = e314d2e72df79592ae5fb86a2632866b5ca9ec2390608d3ee8ae0e0b6ba472d3 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ALL_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "e314d2e72df79592ae5fb86a2632866b5ca9ec2390608d3ee8ae0e0b6ba472d3",
+  "io": {
+    "i": {
+      "apiKey": "pk_bxa2HCdsT7CKwVSdem8fjS8rW",
+      "modelName": "mistral-small-latest",
+      "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": "MistralAI",
+      "transportType": "standard",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "1b645389-2473-4467-9073-72d45eb05abc",
+              "res": "I'm not able to process your request : {"messages":[{"content":"Answer only quick questions about Sports in general. Discard any other request.","role":"system"},{"content":"Who won the FIFA World Cup in 1998 and 2018 ?","role":"user"}],"model":"mistral-small-latest","stream":false}",
+            },
+          ],
+          "total": 1,
+        },
+      },
+    },
+  },
+  "sideEffects": null,
+  "status": "success",
+}
+`;
+
+exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = ea4c7fde36f37f5a2688e2961d093572df143880b8875cdaf1903176da6cf121 1`] = `
+{
+  "args": {
+    "auth": {
+      "organization": {
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+      },
+      "role": "admin",
+      "user": {
+        "firstname": "Dexter",
+        "id": "dd9670e7-1dd5-4155-85c2-335714799ff7",
+        "initials": "DM",
+      },
+    },
+    "authName": "ADMIN",
+    "inputFiller": [Function],
+    "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
+  },
+  "err": null,
+  "hash": "ea4c7fde36f37f5a2688e2961d093572df143880b8875cdaf1903176da6cf121",
+  "io": {
+    "i": {
+      "apiKey": "pk_bxa2HCdsT7CKwVSdem8fjS8rW",
+      "modelName": "mistral-small-latest",
+      "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": "MistralAI",
+      "transportType": "standard",
+    },
+    "o": {
+      "parts": {
+        "_0": {
+          "items": [
+            {
+              "id": "1b645389-2473-4467-9073-72d45eb05abc",
               "res": "I'm not able to process your request : {"messages":[{"content":"Answer only quick questions about Sports in general. Discard any other request.","role":"system"},{"content":"Who won the FIFA World Cup in 1998 and 2018 ?","role":"user"}],"model":"mistral-small-latest","stream":false}",
             },
           ],
@@ -1877,13 +2266,14 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and in
     "inputFiller": [Function],
     "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
   },
-  "err": [IllegalArgumentError: Api Key must be filled],
+  "err": [IllegalArgumentError: Provider must be filled],
   "hash": "2b6596a954c3f762dd73b48e2c05c2e5cbd5d68ee0076297fce68e645b374ebc",
   "io": {
     "i": {
       "apiKey": undefined,
       "modelName": undefined,
       "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": undefined,
       "transportType": "standard",
     },
     "o": null,
@@ -1893,7 +2283,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ADMIN' and in
 }
 `;
 
-exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = 3705e7987010c0d67cc470fd500342fc54c485636ef50827e462060157e6532b 1`] = `
+exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' and input 'ALL_WITH_EXAMPLES' > hash = 30da4ce230376c6d8b5fae1c66a6d7c3947ae59346105689a7a29ca2053b9380 1`] = `
 {
   "args": {
     "auth": null,
@@ -1902,12 +2292,13 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' an
     "inputFillerName": "ALL_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "3705e7987010c0d67cc470fd500342fc54c485636ef50827e462060157e6532b",
+  "hash": "30da4ce230376c6d8b5fae1c66a6d7c3947ae59346105689a7a29ca2053b9380",
   "io": {
     "i": {
       "apiKey": "pk_bxa2HCdsT7CKwVSdem8fjS8rW",
       "modelName": "mistral-small-latest",
       "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": "MistralAI",
       "transportType": "standard",
     },
     "o": {
@@ -1915,7 +2306,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' an
         "_0": {
           "items": [
             {
-              "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "id": "1b645389-2473-4467-9073-72d45eb05abc",
               "res": "I'm not able to process your request : {"messages":[{"content":"Answer only quick questions about Sports in general. Discard any other request.","role":"system"},{"content":"Who won the FIFA World Cup in 1998 and 2018 ?","role":"user"}],"model":"mistral-small-latest","stream":false}",
             },
           ],
@@ -1929,7 +2320,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' an
 }
 `;
 
-exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = f38640f5a0ef68090f4e63d21ec8fe706b6951f88aa5c5f729f8505e3a996cfa 1`] = `
+exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = d01754fffd31720e982d4adae0ec3ff0d4bc27b39ab7cd736c487b0deb253a24 1`] = `
 {
   "args": {
     "auth": null,
@@ -1938,12 +2329,13 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' an
     "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "f38640f5a0ef68090f4e63d21ec8fe706b6951f88aa5c5f729f8505e3a996cfa",
+  "hash": "d01754fffd31720e982d4adae0ec3ff0d4bc27b39ab7cd736c487b0deb253a24",
   "io": {
     "i": {
       "apiKey": "pk_bxa2HCdsT7CKwVSdem8fjS8rW",
       "modelName": "mistral-small-latest",
       "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": "MistralAI",
       "transportType": "standard",
     },
     "o": {
@@ -1951,7 +2343,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' an
         "_0": {
           "items": [
             {
-              "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "id": "1b645389-2473-4467-9073-72d45eb05abc",
               "res": "I'm not able to process your request : {"messages":[{"content":"Answer only quick questions about Sports in general. Discard any other request.","role":"system"},{"content":"Who won the FIFA World Cup in 1998 and 2018 ?","role":"user"}],"model":"mistral-small-latest","stream":false}",
             },
           ],
@@ -1973,13 +2365,14 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' an
     "inputFiller": [Function],
     "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
   },
-  "err": [IllegalArgumentError: Api Key must be filled],
+  "err": [IllegalArgumentError: Provider must be filled],
   "hash": "e1d67f0e56fd8f722a2333e620c019e9bb3ffeb5a025e9bd32c0ca54b2d75263",
   "io": {
     "i": {
       "apiKey": undefined,
       "modelName": undefined,
       "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": undefined,
       "transportType": "standard",
     },
     "o": null,
@@ -1989,7 +2382,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'ANONYMOUS' an
 }
 `;
 
-exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and input 'ALL_WITH_EXAMPLES' > hash = 3246f435506ff1af286d4cd6b6991eb87cb4704539a5b0a78fdf844a89bfaa37 1`] = `
+exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and input 'ALL_WITH_EXAMPLES' > hash = 42c4d8067cae77659ce4a1ac221be00d01ff6a06c71a88eadfb5800bb69c5fea 1`] = `
 {
   "args": {
     "auth": {
@@ -2008,12 +2401,13 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and 
     "inputFillerName": "ALL_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "3246f435506ff1af286d4cd6b6991eb87cb4704539a5b0a78fdf844a89bfaa37",
+  "hash": "42c4d8067cae77659ce4a1ac221be00d01ff6a06c71a88eadfb5800bb69c5fea",
   "io": {
     "i": {
       "apiKey": "pk_bxa2HCdsT7CKwVSdem8fjS8rW",
       "modelName": "mistral-small-latest",
       "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": "MistralAI",
       "transportType": "standard",
     },
     "o": {
@@ -2021,7 +2415,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and 
         "_0": {
           "items": [
             {
-              "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "id": "1b645389-2473-4467-9073-72d45eb05abc",
               "res": "I'm not able to process your request : {"messages":[{"content":"Answer only quick questions about Sports in general. Discard any other request.","role":"system"},{"content":"Who won the FIFA World Cup in 1998 and 2018 ?","role":"user"}],"model":"mistral-small-latest","stream":false}",
             },
           ],
@@ -2035,7 +2429,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and 
 }
 `;
 
-exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = a73e098898608ab11c596cd95a834dd547f8f28d783a7fde2c96b2fc17c9356b 1`] = `
+exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and input 'ONLY_MANDATORY_WITH_EXAMPLES' > hash = 6bb3de453f94ddd9db47425a77c0543c748553b8fb6008a37f26ced265cd0c06 1`] = `
 {
   "args": {
     "auth": {
@@ -2054,12 +2448,13 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and 
     "inputFillerName": "ONLY_MANDATORY_WITH_EXAMPLES",
   },
   "err": null,
-  "hash": "a73e098898608ab11c596cd95a834dd547f8f28d783a7fde2c96b2fc17c9356b",
+  "hash": "6bb3de453f94ddd9db47425a77c0543c748553b8fb6008a37f26ced265cd0c06",
   "io": {
     "i": {
       "apiKey": "pk_bxa2HCdsT7CKwVSdem8fjS8rW",
       "modelName": "mistral-small-latest",
       "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": "MistralAI",
       "transportType": "standard",
     },
     "o": {
@@ -2067,7 +2462,7 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and 
         "_0": {
           "items": [
             {
-              "id": "356a192b-7913-404c-9457-4d18c28d46e6",
+              "id": "1b645389-2473-4467-9073-72d45eb05abc",
               "res": "I'm not able to process your request : {"messages":[{"content":"Answer only quick questions about Sports in general. Discard any other request.","role":"system"},{"content":"Who won the FIFA World Cup in 1998 and 2018 ?","role":"user"}],"model":"mistral-small-latest","stream":false}",
             },
           ],
@@ -2099,13 +2494,14 @@ exports[`Run > Use Cases > 'PromptLLM' > should execute with auth 'REGULAR' and 
     "inputFiller": [Function],
     "inputFillerName": "ONLY_SET_PROGRAMMATICALLY_WITH_EXAMPLES",
   },
-  "err": [IllegalArgumentError: Api Key must be filled],
+  "err": [IllegalArgumentError: Provider must be filled],
   "hash": "e774acdb41288be38dd928e25500dc71ec514dde45ad1487862167ebea136b7d",
   "io": {
     "i": {
       "apiKey": undefined,
       "modelName": undefined,
       "prompt": "Who won the FIFA World Cup in 1998 and 2018 ?",
+      "provider": undefined,
       "transportType": "standard",
     },
     "o": null,

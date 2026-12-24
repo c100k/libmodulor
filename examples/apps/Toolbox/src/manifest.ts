@@ -24,6 +24,11 @@ export const Manifest = {
             icon: 'gear',
             name: 'GeocodeAddress',
         },
+        ListLLMModels: {
+            action: 'List',
+            icon: 'list',
+            name: 'ListLLMModels',
+        },
         PromptLLM: {
             action: 'Create',
             icon: 'gear',

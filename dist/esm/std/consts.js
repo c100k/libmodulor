@@ -18,6 +18,7 @@ export const STD_DEFAULT_JWT_MANAGER_SETTINGS = {
     jwt_manager_secret: unsafeDefaultSetting(),
     jwt_manager_subject: null,
 };
+export const STD_DEFAULT_LLM_MANAGER_MAX_TOKENS = 16_000;
 export const STD_DEFAULT_LOGGER_SETTINGS = {
     logger_level: 'debug',
 };

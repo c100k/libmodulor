@@ -1,9 +1,12 @@
 import { injectable } from 'inversify';
 
 import {
+    AnthropicLLMManager,
     type AppTesterCtx,
     FakeLLMManager,
     type LLMManager,
+    MistralAILLMManager,
+    OpenAILLMManager,
 } from '../../../../dist/esm/index.js';
 import { ExampleAppTesterConfigurator } from '../../../ExampleAppTesterConfigurator.js';
 import { FakeGeocodingManager } from '../src/lib/geocoding/FakeGeocodingManager.js';
@@ -21,6 +24,8 @@ export class Configurator extends ExampleAppTesterConfigurator {
         container
             .bind<GeocodingManager>('GeocodingManager')
             .to(FakeGeocodingManager);
-        container.bind<LLMManager>('LLMManager').to(FakeLLMManager);
+        container.bind<LLMManager>(AnthropicLLMManager).to(FakeLLMManager);
+        container.bind<LLMManager>(MistralAILLMManager).to(FakeLLMManager);
+        container.bind<LLMManager>(OpenAILLMManager).to(FakeLLMManager);
     }
 }

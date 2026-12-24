@@ -36,6 +36,7 @@ let OllamaLLMManager = class OllamaLLMManager {
             req: {
                 builder: async () => ({
                     model: req.model,
+                    options: { num_predict: opts?.maxTokens },
                     prompt: firstMessage.content,
                     stream: req.stream ?? false,
                 }),

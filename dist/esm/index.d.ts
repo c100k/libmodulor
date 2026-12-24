@@ -5,6 +5,7 @@ export * from './error/index.js';
 export * from './i18n/index.js';
 export * from './icon/index.js';
 export * from './product/index.js';
+export * from './std/impl/AnthropicLLMManager.js';
 export * from './std/impl/ConsoleLogger.js';
 export * from './std/impl/EnvSettingsManager.js';
 export * from './std/impl/FakeClockManager.js';

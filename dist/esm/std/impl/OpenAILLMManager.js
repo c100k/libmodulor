@@ -35,7 +35,10 @@ let OpenAILLMManager = class OpenAILLMManager {
             errBuilder: async (error) => error.error.message,
             method: 'POST',
             req: {
-                builder: async () => req,
+                builder: async () => ({
+                    ...req,
+                    max_completion_tokens: opts?.maxTokens,
+                }),
                 envelope: 'json',
             },
             stream: {

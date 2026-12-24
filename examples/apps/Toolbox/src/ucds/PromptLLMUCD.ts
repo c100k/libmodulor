@@ -1,17 +1,18 @@
 import { inject, injectable } from 'inversify';
 
 import {
+    AnthropicLLMManager,
     type ApiKey,
     buildSingleItemOutput,
     type CryptoManager,
     EverybodyUCPolicy,
     type FreeTextLong,
     type LLMManager,
-    type Slug,
+    MistralAILLMManager,
+    OpenAILLMManager,
     TApiKey,
     TFreeTextLong,
     type TransportType,
-    TSlug,
     TTransportType,
     type UCDef,
     type UCInput,
@@ -22,12 +23,23 @@ import {
     type UCOutput,
     UCOutputBuilder,
 } from '../../../../../dist/esm/index.js';
+import {
+    LLM_PROVIDER_FLAGS,
+    type LLMProvider,
+    TLLMProvider,
+} from '../lib/TLLMProvider.js';
+import {
+    type LLMProviderModel,
+    TLLMProviderModel,
+} from '../lib/TLLMProviderModel.js';
 import { Manifest } from '../manifest.js';
+import { ListLLMModelsUCD } from './ListLLMModelsUCD.js';
 
 export interface PromptLLMInput extends UCInput {
     apiKey: UCInputFieldValue<ApiKey>;
-    modelName: UCInputFieldValue<Slug>;
+    modelName: UCInputFieldValue<LLMProviderModel>;
     prompt: UCInputFieldValue<FreeTextLong>;
+    provider: UCInputFieldValue<LLMProvider>;
     transportType: UCInputFieldValue<TransportType>;
 }
 
@@ -38,8 +50,10 @@ export interface PromptLLMOPI0 extends UCOPIBase {
 @injectable()
 class PromptLLMClientMain implements UCMain<PromptLLMInput, PromptLLMOPI0> {
     constructor(
+        @inject(AnthropicLLMManager) private anthropic: LLMManager,
         @inject('CryptoManager') private cryptoManager: CryptoManager,
-        @inject('LLMManager') private llmManager: LLMManager,
+        @inject(MistralAILLMManager) private mistralAI: LLMManager,
+        @inject(OpenAILLMManager) private openAI: LLMManager,
     ) {}
 
     public async exec({
@@ -51,10 +65,11 @@ class PromptLLMClientMain implements UCMain<PromptLLMInput, PromptLLMOPI0> {
         const apiKey = uc.reqVal0('apiKey');
         const modelName = uc.reqVal0('modelName');
         const prompt = uc.reqVal0('prompt');
+        const provider = uc.reqVal0('provider');
         const transportType = uc.reqVal0('transportType');
 
         // We don't destructure `choices` because it can be undefined if `stream` is `true`.
-        const response = await this.llmManager.send(
+        const response = await this.llmManager(provider).send(
             {
                 messages: [
                     {
@@ -71,6 +86,7 @@ class PromptLLMClientMain implements UCMain<PromptLLMInput, PromptLLMOPI0> {
                 stream: transportType === 'stream',
             },
             {
+                allowBrowser: true,
                 auth: {
                     apiKey,
                 },
@@ -112,26 +128,39 @@ class PromptLLMClientMain implements UCMain<PromptLLMInput, PromptLLMOPI0> {
             })
             .get();
     }
-}
 
-const MODELS: Slug[] = [
-    'mistral-small-latest',
-    'mistral-medium-latest',
-    'mistral-large-latest',
-];
+    private llmManager(provider: LLMProvider): LLMManager {
+        switch (provider) {
+            case 'Anthropic':
+                return this.anthropic;
+            case 'MistralAI':
+                return this.mistralAI;
+            case 'OpenAI':
+                return this.openAI;
+        }
+    }
+}
 
 export const PromptLLMUCD: UCDef<PromptLLMInput, PromptLLMOPI0> = {
     io: {
         i: {
+            dependencies: {
+                modelName: ['provider'],
+            },
             fields: {
                 apiKey: {
                     type: new TApiKey(),
                 },
                 modelName: {
-                    // https://docs.mistral.ai/getting-started/models/models_overview
-                    type: new TSlug().setOptions(
-                        MODELS.map((m) => ({ label: m, value: m })),
-                    ),
+                    type: new TLLMProviderModel().setOptions([], {
+                        fromUC: {
+                            map: (m) => ({
+                                label: `${LLM_PROVIDER_FLAGS[m.provider]} ${m.name}`,
+                                value: m.name,
+                            }),
+                            ucd: ListLLMModelsUCD,
+                        },
+                    }),
                 },
                 prompt: {
                     type: new TFreeTextLong()
@@ -142,10 +171,20 @@ export const PromptLLMUCD: UCDef<PromptLLMInput, PromptLLMOPI0> = {
                             'Who won the FIFA World Cup in 1998 and 2018 ?',
                         ),
                 },
+                provider: {
+                    type: new TLLMProvider(),
+                },
                 transportType: {
                     type: new TTransportType().setInitialValue('standard'),
                 },
             },
+            order: [
+                'provider',
+                'modelName',
+                'apiKey',
+                'prompt',
+                'transportType',
+            ],
         },
         o: {
             parts: {
