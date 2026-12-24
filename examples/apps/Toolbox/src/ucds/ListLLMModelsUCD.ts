@@ -2,7 +2,9 @@ import { inject, injectable } from 'inversify';
 
 import {
     type CryptoManager,
+    type Emoji,
     EverybodyUCPolicy,
+    TEmoji,
     type UCDef,
     type UCInput,
     type UCInputFieldValue,
@@ -24,19 +26,34 @@ export interface ListLLMModelsInput extends UCInput {
 }
 
 export interface ListLLMModelsOPI0 extends UCOPIBase {
+    flag: Emoji;
     name: LLMProviderModel;
-    provider: LLMProvider;
 }
 
-const MODELS: Record<LLMProvider, LLMProviderModel[]> = {
-    Anthropic: ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'],
-    MistralAI: [
-        'mistral-small-latest',
-        'mistral-medium-latest',
-        'mistral-large-latest',
-    ],
-    OpenAI: ['gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.3-astra'],
-};
+const MODELS: Record<LLMProvider, Pick<ListLLMModelsOPI0, 'flag' | 'name'>[]> =
+    {
+        Anthropic: [
+            { flag: '🇺🇸', name: 'claude-haiku-5-5' },
+            { flag: '🇺🇸', name: 'claude-sonnet-5-6' },
+            { flag: '🇺🇸', name: 'claude-opus-5-6' },
+        ],
+        MistralAI: [
+            { flag: '🇫🇷', name: 'mistral-small-latest' },
+            { flag: '🇫🇷', name: 'mistral-medium-latest' },
+            { flag: '🇫🇷', name: 'mistral-large-latest' },
+        ],
+        OpenAI: [
+            { flag: '🇺🇸', name: 'gpt-6-luna' },
+            { flag: '🇺🇸', name: 'gpt-6.2-sol' },
+            { flag: '🇺🇸', name: 'gpt-6.3-astra' },
+        ],
+        OpenRouter: [
+            { flag: '🌍', name: 'openrouter/free' },
+            { flag: '🇺🇸', name: 'google/gemma-4-31b-it:free' },
+            { flag: '🇺🇸', name: 'nvidia/nemotron-3.5-lightning:free' },
+            { flag: '🇨🇳', name: 'z-ai/glm-5.3:free' },
+        ],
+    };
 
 @injectable()
 class ListLLMModelsClientMain
@@ -51,14 +68,11 @@ class ListLLMModelsClientMain
     }: UCMainInput<ListLLMModelsInput, ListLLMModelsOPI0>): Promise<
         UCOutput<ListLLMModelsOPI0>
     > {
-        const provider = uc.reqVal0('provider');
-
         return new UCOutputBuilder<ListLLMModelsOPI0>()
             .addAll(
-                MODELS[provider].map((name) => ({
+                MODELS[uc.reqVal0('provider')].map((m) => ({
+                    ...m,
                     id: this.cryptoManager.randomUUID(),
-                    name,
-                    provider,
                 })),
             )
             .get();
@@ -78,11 +92,11 @@ export const ListLLMModelsUCD: UCDef<ListLLMModelsInput, ListLLMModelsOPI0> = {
             parts: {
                 _0: {
                     fields: {
+                        flag: {
+                            type: new TEmoji(),
+                        },
                         name: {
                             type: new TLLMProviderModel(),
-                        },
-                        provider: {
-                            type: new TLLMProvider(),
                         },
                     },
                 },

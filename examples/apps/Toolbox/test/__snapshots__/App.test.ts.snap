@@ -1796,19 +1796,19 @@ exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ADMIN' an
         "_0": {
           "items": [
             {
+              "flag": "🇫🇷",
               "id": "356a192b-7913-404c-9457-4d18c28d46e6",
               "name": "mistral-small-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
               "name": "mistral-medium-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
               "name": "mistral-large-latest",
-              "provider": "MistralAI",
             },
           ],
           "total": 3,
@@ -1850,19 +1850,19 @@ exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ADMIN' an
         "_0": {
           "items": [
             {
+              "flag": "🇫🇷",
               "id": "356a192b-7913-404c-9457-4d18c28d46e6",
               "name": "mistral-small-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
               "name": "mistral-medium-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
               "name": "mistral-large-latest",
-              "provider": "MistralAI",
             },
           ],
           "total": 3,
@@ -1925,19 +1925,19 @@ exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ANONYMOUS
         "_0": {
           "items": [
             {
+              "flag": "🇫🇷",
               "id": "356a192b-7913-404c-9457-4d18c28d46e6",
               "name": "mistral-small-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
               "name": "mistral-medium-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
               "name": "mistral-large-latest",
-              "provider": "MistralAI",
             },
           ],
           "total": 3,
@@ -1969,19 +1969,19 @@ exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'ANONYMOUS
         "_0": {
           "items": [
             {
+              "flag": "🇫🇷",
               "id": "356a192b-7913-404c-9457-4d18c28d46e6",
               "name": "mistral-small-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
               "name": "mistral-medium-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
               "name": "mistral-large-latest",
-              "provider": "MistralAI",
             },
           ],
           "total": 3,
@@ -2044,19 +2044,19 @@ exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'REGULAR' 
         "_0": {
           "items": [
             {
+              "flag": "🇫🇷",
               "id": "356a192b-7913-404c-9457-4d18c28d46e6",
               "name": "mistral-small-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
               "name": "mistral-medium-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
               "name": "mistral-large-latest",
-              "provider": "MistralAI",
             },
           ],
           "total": 3,
@@ -2098,19 +2098,19 @@ exports[`Run > Use Cases > 'ListLLMModels' > should execute with auth 'REGULAR' 
         "_0": {
           "items": [
             {
+              "flag": "🇫🇷",
               "id": "356a192b-7913-404c-9457-4d18c28d46e6",
               "name": "mistral-small-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "da4b9237-bacc-4df1-9c07-60cab7aec4a8",
               "name": "mistral-medium-latest",
-              "provider": "MistralAI",
             },
             {
+              "flag": "🇫🇷",
               "id": "77de68da-ecd8-43ba-bbb5-8edb1c8e14d7",
               "name": "mistral-large-latest",
-              "provider": "MistralAI",
             },
           ],
           "total": 3,

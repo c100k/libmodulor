@@ -10,6 +10,7 @@ import {
     type LLMManager,
     MistralAILLMManager,
     OpenAILLMManager,
+    OpenRouterLLMManager,
     TApiKey,
     TFreeTextLong,
     type TransportType,
@@ -23,11 +24,7 @@ import {
     type UCOutput,
     UCOutputBuilder,
 } from '../../../../../dist/esm/index.js';
-import {
-    LLM_PROVIDER_FLAGS,
-    type LLMProvider,
-    TLLMProvider,
-} from '../lib/TLLMProvider.js';
+import { type LLMProvider, TLLMProvider } from '../lib/TLLMProvider.js';
 import {
     type LLMProviderModel,
     TLLMProviderModel,
@@ -54,6 +51,7 @@ class PromptLLMClientMain implements UCMain<PromptLLMInput, PromptLLMOPI0> {
         @inject('CryptoManager') private cryptoManager: CryptoManager,
         @inject(MistralAILLMManager) private mistralAI: LLMManager,
         @inject(OpenAILLMManager) private openAI: LLMManager,
+        @inject(OpenRouterLLMManager) private openRouter: LLMManager,
     ) {}
 
     public async exec({
@@ -137,6 +135,8 @@ class PromptLLMClientMain implements UCMain<PromptLLMInput, PromptLLMOPI0> {
                 return this.mistralAI;
             case 'OpenAI':
                 return this.openAI;
+            case 'OpenRouter':
+                return this.openRouter;
         }
     }
 }
@@ -155,7 +155,7 @@ export const PromptLLMUCD: UCDef<PromptLLMInput, PromptLLMOPI0> = {
                     type: new TLLMProviderModel().setOptions([], {
                         fromUC: {
                             map: (m) => ({
-                                label: `${LLM_PROVIDER_FLAGS[m.provider]} ${m.name}`,
+                                label: `${m.flag} ${m.name}`,
                                 value: m.name,
                             }),
                             ucd: ListLLMModelsUCD,

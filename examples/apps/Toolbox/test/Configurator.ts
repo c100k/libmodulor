@@ -7,6 +7,7 @@ import {
     type LLMManager,
     MistralAILLMManager,
     OpenAILLMManager,
+    OpenRouterLLMManager,
 } from '../../../../dist/esm/index.js';
 import { ExampleAppTesterConfigurator } from '../../../ExampleAppTesterConfigurator.js';
 import { FakeGeocodingManager } from '../src/lib/geocoding/FakeGeocodingManager.js';
@@ -27,5 +28,6 @@ export class Configurator extends ExampleAppTesterConfigurator {
         container.bind<LLMManager>(AnthropicLLMManager).to(FakeLLMManager);
         container.bind<LLMManager>(MistralAILLMManager).to(FakeLLMManager);
         container.bind<LLMManager>(OpenAILLMManager).to(FakeLLMManager);
+        container.bind<LLMManager>(OpenRouterLLMManager).to(FakeLLMManager);
     }
 }

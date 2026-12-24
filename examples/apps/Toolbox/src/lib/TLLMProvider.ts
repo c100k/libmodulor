@@ -1,26 +1,15 @@
 import { type TName, TString } from '../../../../../dist/esm/index.js';
 
-export type LLMProvider = 'Anthropic' | 'MistralAI' | 'OpenAI';
-
-export const LLM_PROVIDER_FLAGS: Record<LLMProvider, string> = {
-    Anthropic: '🇺🇸',
-    MistralAI: '🇫🇷',
-    OpenAI: '🇺🇸',
-};
+export type LLMProvider = 'Anthropic' | 'MistralAI' | 'OpenAI' | 'OpenRouter';
 
 export class TLLMProvider extends TString<LLMProvider> {
     constructor() {
         super();
         this.setOptions([
-            {
-                label: `${LLM_PROVIDER_FLAGS.MistralAI} Mistral AI`,
-                value: 'MistralAI',
-            },
-            {
-                label: `${LLM_PROVIDER_FLAGS.Anthropic} Anthropic`,
-                value: 'Anthropic',
-            },
-            { label: `${LLM_PROVIDER_FLAGS.OpenAI} OpenAI`, value: 'OpenAI' },
+            { label: '🇫🇷 Mistral AI', value: 'MistralAI' },
+            { label: '🇺🇸 Anthropic', value: 'Anthropic' },
+            { label: '🇺🇸 OpenAI', value: 'OpenAI' },
+            { label: '🇺🇸 OpenRouter', value: 'OpenRouter' },
         ]);
     }
 

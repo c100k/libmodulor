@@ -23,6 +23,7 @@ export * from './std/impl/NoopHTTPAPICallExecutorAgentBuilder.js';
 export * from './std/impl/NoopXMLManager.js';
 export * from './std/impl/OllamaLLMManager.js';
 export * from './std/impl/OpenAILLMManager.js';
+export * from './std/impl/OpenRouterLLMManager.js';
 export * from './std/impl/SettingsServerClientManager.js';
 export * from './std/impl/SimpleFileMetadataManager.js';
 export * from './std/impl/SimpleFormDataBuilder.js';
