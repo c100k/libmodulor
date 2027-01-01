@@ -87,14 +87,14 @@ export const PACKAGE_JSON = (name) => `{
         "reflect-metadata": "^0.2.2"
     },
     "devDependencies": {
-        "@biomejs/biome": "^2.6.10",
+        "@biomejs/biome": "^2.6.12",
         "@types/node": "^26.6.12",
         "@vitest/coverage-v8": "^4.1.12",
         "buffer": "^6.0.3",
-        "fast-check": "^4.11.0",
+        "fast-check": "^4.11.1",
         "jose": "^6.3.1",
         "typescript": "^6.0.3",
-        "vite": "^8.4.2",
+        "vite": "^8.4.6",
         "vitest": "^4.1.12"
     }
 }
